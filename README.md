@@ -78,9 +78,6 @@ Interactive ML web apps with clean UI and real-time predictions
 ## 🤝 Connect With Me
 
 <p>
-  <a href="https://www.linkedin.com/in/mohit-bhole-03a354298/" target="_blank">
-    <img src="https://skillicons.dev/icons?i=linkedin" />
-  </a>
   <a href="https://github.com/Mohit-Bhole" target="_blank">
     <img src="https://skillicons.dev/icons?i=github" />
   </a>
