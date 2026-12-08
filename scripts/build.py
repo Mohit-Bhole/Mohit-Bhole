@@ -1,4 +1,5 @@
 """Generates the SVG assets for the profile README (original artwork, no third-party images)."""
+import html
 import os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -36,10 +37,11 @@ def teeth(width, base, h, p, up, fill=RED, cls="chain"):
     return f'<g class="{cls}"><path d="{d}" fill="{fill}"/></g>'
 
 
-def svg(w, h, body, defs=""):
+def svg(w, h, body, defs="", extra_css=""):
+    css = CSS if not extra_css else CSS.replace("</style>", f"{extra_css}</style>")
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}">'
-        f"{CSS}<defs>{defs}</defs>{body}</svg>"
+        f"{css}<defs>{defs}</defs>{body}</svg>"
     )
 
 
@@ -91,8 +93,8 @@ def banner():
         )
     # text block
     body += (
-        f'<rect x="56" y="48" width="318" height="30" fill="{RED}"/>'
-        f'<text x="68" y="70" font-family="{FONT_M}" font-size="17" font-weight="700" fill="{INK}" letter-spacing="3">WAR DEVIL // DEV BUILD</text>'
+        f'<rect x="56" y="48" width="152" height="30" fill="{RED}"/>'
+        f'<text x="68" y="70" font-family="{FONT_M}" font-size="17" font-weight="700" fill="{INK}" letter-spacing="3">WAR DEVIL</text>'
     )
     for txt, y in (("MOHIT", 175), ("BHOLE", 268)):
         body += (
@@ -107,6 +109,52 @@ def banner():
     body += teeth(W, 0, 16, 28, up=False)
     body += teeth(W, H, 16, 28, up=True, cls="chain-r")
     write("banner.svg", svg(W, H, body, defs))
+
+
+# ---------------------------------------------------------------- typing animation
+def typing():
+    """Self-hosted animated tagline replacing readme-typing-svg."""
+    W, H = 720, 44
+    lines = [
+        "Devil hunter. Bug hunter discipline.",
+        "Next.js x Linux x Security x ML",
+        "Arch btw. Asa Mitaka.",
+        "Learning by doing, breaking, improving.",
+    ]
+    dur = 16  # total cycle seconds (4s per line)
+    extra_css = (
+        f".tline{{opacity:0;animation:tcycle {dur}s ease-in-out infinite}}"
+        f"@keyframes tcycle{{0%,3%{{opacity:0;transform:translateY(6px)}}"
+        f"6%,21%{{opacity:1;transform:translateY(0)}}"
+        f"24%,100%{{opacity:0;transform:translateY(-6px)}}}}"
+    )
+    body = ""
+    for idx, line in enumerate(lines):
+        delay = idx * 4
+        esc = html.escape(line)
+        body += (
+            f'<text class="tline" x="360" y="29" text-anchor="middle" '
+            f'font-family="{FONT_M}" font-size="22" font-weight="700" fill="{RED}" '
+            f'style="animation-delay:{delay}s">{esc}</text>'
+        )
+    write("typing.svg", svg(W, H, body, extra_css=extra_css))
+
+
+# ---------------------------------------------------------------- badges
+def badge(slug, left, right):
+    """Self-hosted for-the-badge style SVG."""
+    lw = max(72, len(left) * 11 + 24)
+    rw = max(72, len(right) * 11 + 24)
+    W, H = lw + rw, 30
+    body = (
+        f'<rect width="{lw}" height="{H}" fill="{INK}"/>'
+        f'<rect x="{lw}" width="{rw}" height="{H}" fill="{RED}"/>'
+        f'<text x="{lw / 2}" y="20" text-anchor="middle" font-family="{FONT_M}" '
+        f'font-size="12" font-weight="700" fill="{PAPER}" letter-spacing="1.5">{html.escape(left)}</text>'
+        f'<text x="{lw + rw / 2}" y="20" text-anchor="middle" font-family="{FONT_M}" '
+        f'font-size="12" font-weight="700" fill="{INK}" letter-spacing="1.5">{html.escape(right)}</text>'
+    )
+    write(f"badge-{slug}.svg", svg(W, H, body))
 
 
 # ---------------------------------------------------------------- divider
@@ -136,10 +184,10 @@ def contract():
     W, H = 1200, 368
     rows = [
         ("NAME", "Mohit Bhole"),
-        ("RANK", "BTech Computer Engineering · SPPU · 3rd year"),
+        ("RANK", "3rd year"),
         ("DEPARTMENT", "Web Development"),
-        ("TRAINING", "Machine Learning · R3 Systems"),
-        ("DAILY DRIVER", "Arch Linux + Hyprland"),
+        ("TRAINING", "Machine Learning"),
+        ("DAILY DRIVER", "Arch btw"),
         ("SPECIALTIES", "Next.js · Systems · Linux admin · Security"),
         ("RULE", "build → break → understand → fix"),
     ]
@@ -161,7 +209,7 @@ def contract():
         body += (
             f'<text x="60" y="{y}" font-family="{FONT_M}" font-size="19" font-weight="700" fill="{DEEP}" letter-spacing="2">{label}</text>'
             f'<line x1="{60 + len(label) * 15 + 12}" y1="{y - 5}" x2="318" y2="{y - 5}" stroke="{INK}" stroke-width="1" stroke-dasharray="2 5" opacity="0.5"/>'
-            f'<text x="330" y="{y}" font-family="{FONT_M}" font-size="21" fill="{INK}">{val}</text>'
+            f'<text x="330" y="{y}" font-family="{FONT_M}" font-size="21" fill="{INK}">{html.escape(val)}</text>'
         )
         y += 33
     # stamp
@@ -185,8 +233,8 @@ def footer():
     W, H = 1200, 170
     body = f'<rect width="{W}" height="{H}" fill="{INK}"/>'
     body += (
-        f'<text x="605" y="95" font-family="{FONT_H}" font-size="60" fill="{DEEP}" text-anchor="middle" letter-spacing="6">NO BUG SURVIVES.</text>'
-        f'<text x="600" y="90" font-family="{FONT_H}" font-size="60" fill="{PAPER}" text-anchor="middle" letter-spacing="6">NO BUG SURVIVES.</text>'
+        f'<text x="605" y="95" font-family="{FONT_H}" font-size="52" fill="{DEEP}" text-anchor="middle" letter-spacing="5">99% BUG EXTERMINATION RATE.</text>'
+        f'<text x="600" y="90" font-family="{FONT_H}" font-size="52" fill="{PAPER}" text-anchor="middle" letter-spacing="5">99% BUG EXTERMINATION RATE.</text>'
         f'<text x="600" y="128" font-family="{FONT_M}" font-size="17" font-weight="700" fill="{RED}" text-anchor="middle" letter-spacing="5">'
         f"KEEP BUILDING · KEEP BREAKING · KEEP SHIPPING</text>"
     )
@@ -197,11 +245,16 @@ def footer():
 
 if __name__ == "__main__":
     banner()
+    typing()
+    badge("rank", "DEVIL HUNTER", "3RD YEAR")
+    badge("os", "DAILY DRIVER", "ARCH BTW")
+    badge("location", "NASHIK", "INDIA")
     divider()
     for slug, en, jp in [
         ("contract", "CONTRACT", "契約"),
         ("arsenal", "ARSENAL", "武器"),
         ("missions", "MISSIONS", "任務"),
+        ("wallpapers", "WALLPAPERS", "壁紙"),
         ("record", "BATTLE RECORD", "戦績"),
         ("chain", "THE CHAIN", "鎖"),
     ]:

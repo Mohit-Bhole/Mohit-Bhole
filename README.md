@@ -1,26 +1,26 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/Mohit-Bhole/Mohit-Bhole/main/assets/banner.svg" width="100%" alt="Mohit Bhole - Web Developer, Systems, Linux, Security" />
+<img src="assets/banner.svg" width="100%" alt="Mohit Bhole - Web Developer, Systems, Linux, Security" />
 
 <a href="https://github.com/Mohit-Bhole">
-  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=700&size=22&duration=3000&pause=900&color=FF4D1F&center=true&vCenter=true&width=720&lines=Devil+hunter+energy.+Bug+hunter+discipline.;Next.js+x+Linux+x+Security+x+ML;Arch+btw.+Hyprland+rice+enjoyer.;Learning+by+doing%2C+breaking%2C+improving." alt="typing animation" />
+  <img src="assets/typing.svg" alt="typing animation" />
 </a>
 
 <br/>
 
-<img src="https://komarev.com/ghpvc/?username=Mohit-Bhole&label=VISITORS&color=FF4D1F&labelColor=0B0B0B&style=for-the-badge" alt="visitors" />
-<img src="https://img.shields.io/badge/BTECH-COMPUTER%20ENGINEERING-FF4D1F?labelColor=0B0B0B&style=for-the-badge" alt="degree" />
-<img src="https://img.shields.io/badge/NASHIK-INDIA-FF4D1F?labelColor=0B0B0B&style=for-the-badge" alt="location" />
+<img src="assets/badge-rank.svg" alt="3rd year" />
+<img src="assets/badge-os.svg" alt="Arch btw" />
+<img src="assets/badge-location.svg" alt="Nashik, India" />
 
 </div>
 
-<img src="https://raw.githubusercontent.com/Mohit-Bhole/Mohit-Bhole/main/assets/divider.svg" width="100%" alt="" />
+<img src="assets/divider.svg" width="100%" alt="" />
 
-<img src="https://raw.githubusercontent.com/Mohit-Bhole/Mohit-Bhole/main/assets/h-contract.svg" width="100%" alt="Contract" />
+<img src="assets/h-contract.svg" width="100%" alt="Contract" />
 
-<img src="https://raw.githubusercontent.com/Mohit-Bhole/Mohit-Bhole/main/assets/contract.svg" width="100%" alt="Devil hunter contract: Mohit Bhole, BTech Computer Engineering, web development, ML training, Arch Linux + Hyprland" />
+<img src="assets/contract.svg" width="100%" alt="Devil hunter contract: Mohit Bhole, 3rd year, web development, ML training, Arch btw" />
 
-<img src="https://raw.githubusercontent.com/Mohit-Bhole/Mohit-Bhole/main/assets/h-arsenal.svg" width="100%" alt="Arsenal" />
+<img src="assets/h-arsenal.svg" width="100%" alt="Arsenal" />
 
 <div align="center">
 
@@ -30,33 +30,53 @@
 
 </div>
 
-<img src="https://raw.githubusercontent.com/Mohit-Bhole/Mohit-Bhole/main/assets/h-missions.svg" width="100%" alt="Missions" />
+<img src="assets/h-missions.svg" width="100%" alt="Missions" />
 
 <div align="center">
 
-<a href="https://github.com/Mohit-Bhole/ASL-translator"><img src="https://github-readme-stats.vercel.app/api/pin/?username=Mohit-Bhole&repo=ASL-translator&title_color=FF4D1F&text_color=F1E7D0&icon_color=FF4D1F&bg_color=0B0B0B&border_color=FF4D1F&border_radius=0" width="32%" alt="ASL Translator" /></a>
-<a href="https://github.com/Mohit-Bhole/Loan-management-System"><img src="https://github-readme-stats.vercel.app/api/pin/?username=Mohit-Bhole&repo=Loan-management-System&title_color=FF4D1F&text_color=F1E7D0&icon_color=FF4D1F&bg_color=0B0B0B&border_color=FF4D1F&border_radius=0" width="32%" alt="Loan Management System" /></a>
-<a href="https://github.com/Mohit-Bhole/Attendance-management-system"><img src="https://github-readme-stats.vercel.app/api/pin/?username=Mohit-Bhole&repo=Attendance-management-system&title_color=FF4D1F&text_color=F1E7D0&icon_color=FF4D1F&bg_color=0B0B0B&border_color=FF4D1F&border_radius=0" width="32%" alt="Attendance Management System" /></a>
+<a href="https://github.com/Mohit-Bhole/ASL-translator"><img src="assets/pin-asl.svg" width="32%" alt="ASL Translator" /></a>
+<a href="https://github.com/Mohit-Bhole/Loan-management-System"><img src="assets/pin-loan.svg" width="32%" alt="Loan Management System" /></a>
+<a href="https://github.com/Mohit-Bhole/Caelestia-desktop-clock"><img src="assets/pin-clock.svg" width="32%" alt="Caelestia Desktop Clock" /></a>
+
+<br/>
+
+<a href="https://github.com/Mohit-Bhole/RofiBasedPackageManager"><img src="assets/pin-rofi.svg" width="32%" alt="Rofi Based Package Manager" /></a>
+<a href="https://github.com/Mohit-Bhole/Prometheus"><img src="assets/pin-prometheus.svg" width="32%" alt="Prometheus" /></a>
 
 </div>
 
-<img src="https://raw.githubusercontent.com/Mohit-Bhole/Mohit-Bhole/main/assets/h-record.svg" width="100%" alt="Battle record" />
+<img src="assets/h-wallpapers.svg" width="100%" alt="Wallpapers" />
+
+<!-- WALLPAPERS:START -->
+<div align="center">
+
+<a href="https://github.com/Mohit-Bhole/Wallpapers-hyprland/blob/main/wallpapers/1350935.jpeg"><img src="https://raw.githubusercontent.com/Mohit-Bhole/Wallpapers-hyprland/main/wallpapers/1350935.jpeg" width="31%" alt="1350935.jpeg" /></a> <a href="https://github.com/Mohit-Bhole/Wallpapers-hyprland/blob/main/wallpapers/294490.jpg"><img src="https://raw.githubusercontent.com/Mohit-Bhole/Wallpapers-hyprland/main/wallpapers/294490.jpg" width="31%" alt="294490.jpg" /></a> <a href="https://github.com/Mohit-Bhole/Wallpapers-hyprland/blob/main/wallpapers/1402520.jpg"><img src="https://raw.githubusercontent.com/Mohit-Bhole/Wallpapers-hyprland/main/wallpapers/1402520.jpg" width="31%" alt="1402520.jpg" /></a>
+<br/>
+<a href="https://github.com/Mohit-Bhole/Wallpapers-hyprland/blob/main/wallpapers/one-piece-gear-5-luffy-3840x2160-12504.png"><img src="https://raw.githubusercontent.com/Mohit-Bhole/Wallpapers-hyprland/main/wallpapers/one-piece-gear-5-luffy-3840x2160-12504.png" width="31%" alt="one-piece-gear-5-luffy-3840x2160-12504.png" /></a> <a href="https://github.com/Mohit-Bhole/Wallpapers-hyprland/blob/main/wallpapers/769152.jpg"><img src="https://raw.githubusercontent.com/Mohit-Bhole/Wallpapers-hyprland/main/wallpapers/769152.jpg" width="31%" alt="769152.jpg" /></a> <a href="https://github.com/Mohit-Bhole/Wallpapers-hyprland/blob/main/wallpapers/sakamoto-days-2025-3840x2160-23912.jpg"><img src="https://raw.githubusercontent.com/Mohit-Bhole/Wallpapers-hyprland/main/wallpapers/sakamoto-days-2025-3840x2160-23912.jpg" width="31%" alt="sakamoto-days-2025-3840x2160-23912.jpg" /></a>
+
+<p><sub>Rotating weekly showcase from <a href="https://github.com/Mohit-Bhole/Wallpapers-hyprland">Mohit-Bhole/Wallpapers-hyprland</a> (160 wallpapers)</sub></p>
+</div>
+<!-- WALLPAPERS:END -->
+
+<img src="assets/h-record.svg" width="100%" alt="Battle record" />
 
 <div align="center">
 
-<img src="https://github-readme-stats.vercel.app/api?username=Mohit-Bhole&show_icons=true&count_private=true&title_color=FF4D1F&text_color=F1E7D0&icon_color=FF4D1F&bg_color=0B0B0B&border_color=FF4D1F&border_radius=0" height="170" alt="stats" />
-<img src="https://github-readme-stats.vercel.app/api/top-langs/?username=Mohit-Bhole&layout=compact&title_color=FF4D1F&text_color=F1E7D0&bg_color=0B0B0B&border_color=FF4D1F&border_radius=0" height="170" alt="top languages" />
+<img src="assets/stats.svg" height="170" alt="stats" />
+<img src="assets/top-langs.svg" height="170" alt="top languages" />
 
-<img src="https://streak-stats.demolab.com?user=Mohit-Bhole&background=0B0B0B&border=FF4D1F&ring=FF4D1F&fire=FF4D1F&currStreakNum=F1E7D0&currStreakLabel=FF4D1F&sideNums=F1E7D0&sideLabels=F1E7D0&dates=888888&stroke=FF4D1F" alt="streak" />
+<br/>
 
-<img src="https://github-readme-activity-graph.vercel.app/graph?username=Mohit-Bhole&bg_color=0B0B0B&color=FF4D1F&line=FF4D1F&point=F1E7D0&area=true&area_color=FF4D1F&hide_border=true&title_color=FF4D1F" width="100%" alt="activity graph" />
+<img src="assets/streak.svg" alt="streak" />
+
+<img src="assets/activity-graph.svg" width="100%" alt="activity graph" />
 
 </div>
 
-<img src="https://raw.githubusercontent.com/Mohit-Bhole/Mohit-Bhole/main/assets/h-chain.svg" width="100%" alt="The chain" />
+<img src="assets/h-chain.svg" width="100%" alt="The chain" />
 
 <div align="center">
   <img src="https://raw.githubusercontent.com/Mohit-Bhole/Mohit-Bhole/output/github-snake.svg" width="100%" alt="contribution snake" />
 </div>
 
-<img src="https://raw.githubusercontent.com/Mohit-Bhole/Mohit-Bhole/main/assets/footer.svg" width="100%" alt="No bug survives." />
+<img src="assets/footer.svg" width="100%" alt="99% bug extermination rate." />

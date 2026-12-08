@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 70" width="1200" height="70">
+<style>
+.chain{animation:slide 1.1s linear infinite}
+.chain-r{animation:slide 1.1s linear infinite reverse}
+@keyframes slide{to{transform:translateX(28px)}}
+.flick{animation:flick 3.2s steps(1,end) infinite}
+@keyframes flick{0%,100%{opacity:.9}46%{opacity:.9}48%{opacity:.25}50%{opacity:.9}52%{opacity:.4}54%{opacity:.9}}
+.pulse{animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.75}50%{opacity:1}}
+</style>
+<defs></defs><rect width="1200" height="70" fill="#0b0b0b"/><polygon points="0,0 230,0 196,70 0,70" fill="#ff4d1f"/><text x="30" y="49" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP','Noto Sans CJK JP','Meiryo',sans-serif" font-size="36" font-weight="900" fill="#0b0b0b">壁紙</text><text x="262" y="49" font-family="Impact, 'Arial Black', 'Helvetica Neue', Arial, sans-serif" font-size="38" fill="#f1e7d0" letter-spacing="7">WALLPAPERS</text><rect x="0" y="66" width="1200" height="4" fill="#b3001b"/></svg>
