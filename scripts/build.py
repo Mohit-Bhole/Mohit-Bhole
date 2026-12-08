@@ -187,7 +187,7 @@ def contract():
         ("RANK", "3rd year"),
         ("DEPARTMENT", "Cyber Security"),
         ("TRAINING", "Machine Learning"),
-        ("DAILY DRIVER", "Linux fanboy"),
+        ("DAILY DRIVER", "Arch btw"),
         ("SPECIALTIES", "Systems · Linux admin · Security"),
         ("RULE", "build → break → understand → fix"),
     ]
@@ -268,7 +268,7 @@ def terminal():
 
     lines = [
         (0.2, 76, f'{prompt}<tspan fill="{PAPER}">whoami</tspan>'),
-        (0.6, 102, f'<tspan fill="{PAPER}">Mohit Bhole — 3rd year · Cyber Security · Linux &amp; ML</tspan>'),
+        (0.6, 102, f'<tspan fill="{PAPER}">Mohit Bhole</tspan>'),
         (1.2, 138, f'{prompt}<tspan fill="{PAPER}">ls ~/repos</tspan>'),
         (2.8, 296, f'{prompt}<tspan fill="{PAPER}">uname -a</tspan>'),
         (3.2, 322, f'<tspan fill="{PAPER}">Linux archlinux 6.12-zen #1 SMP PREEMPT_DYNAMIC x86_64 GNU/Linux</tspan>'),

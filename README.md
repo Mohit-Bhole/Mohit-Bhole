@@ -18,7 +18,7 @@
 
 <img src="assets/h-contract.svg" width="100%" alt="Contract" />
 
-<img src="assets/contract.svg" width="100%" alt="Devil hunter contract: Mohit Bhole, 3rd year, cyber security, ML training, Linux fanboy" />
+<img src="assets/contract.svg" width="100%" alt="Devil hunter contract: Mohit Bhole, 3rd year, cyber security, ML training, Arch btw" />
 
 <img src="assets/h-arsenal.svg" width="100%" alt="Arsenal" />
 
