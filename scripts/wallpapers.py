@@ -15,12 +15,12 @@ START_MARKER = "<!-- WALLPAPERS:START -->"
 END_MARKER = "<!-- WALLPAPERS:END -->"
 
 CURATED_WALLPAPERS = [
-    "wallpapers/chainsaw-man-the-3840x2160-22996.jpg",
-    "wallpapers/makima-devil-chainsaw-man-3840x2160-15442.jpg",
-    "wallpapers/asa-mitaka-city-rooftop-wallpaper-49228.jpg",
-    "wallpapers/miyamoto-musashi-5k-3840x2160-15210.jpg",
-    "wallpapers/30807-Porsche-911-Artwork-4K.jpg",
-    "wallpapers/reze-chainsaw-man-reze-arc-movie-8k-wallpaper-uhdpaper.com-87@5@i.jpg",
+    "wallpapers/red_eyes_yor_forger_with_red_rose_flower_4k_hd_spy_x_family-2560x1440-3528899075.jpg",
+    "wallpapers/sakamoto-days-2025-3840x2160-23912.jpg",
+    "wallpapers/gachiakuta-3840x2160-22842.jpg",
+    "wallpapers/makimaeyes.jpg",
+    "wallpapers/kusuriya-no-3840x2160-27222.jpg",
+    "wallpapers/509169-Anime-Rascal-Does-Not-Dream-of-Bunny-Girl-Senpai-700257097.jpg",
 ]
 
 
