@@ -20,10 +20,6 @@
 
 <img src="assets/contract.svg" width="100%" alt="Devil hunter contract: Mohit Bhole, 3rd year, cyber security, ML training, Linux fanboy" />
 
-<img src="assets/h-terminal.svg" width="100%" alt="Terminal" />
-
-<img src="assets/terminal.svg" width="100%" alt="asamitaka@archlinux terminal" />
-
 <img src="assets/h-arsenal.svg" width="100%" alt="Arsenal" />
 
 <div align="center">
@@ -35,6 +31,8 @@
 </div>
 
 <img src="assets/h-missions.svg" width="100%" alt="Missions" />
+
+<img src="assets/terminal.svg" width="100%" alt="asamitaka@archlinux terminal" />
 
 <div align="center">
 

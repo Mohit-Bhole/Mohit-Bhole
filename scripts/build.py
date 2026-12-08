@@ -323,7 +323,6 @@ if __name__ == "__main__":
     divider()
     for slug, en, jp in [
         ("contract", "CONTRACT", "契約"),
-        ("terminal", "TERMINAL", "端末"),
         ("arsenal", "ARSENAL", "武器"),
         ("missions", "MISSIONS", "任務"),
         ("wallpapers", "WALLPAPER COLLECTION", "壁紙"),
