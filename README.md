@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/banner.svg" width="100%" alt="Mohit Bhole - Web Developer, Systems, Linux, Security" />
+<img src="assets/banner.svg" width="100%" alt="Mohit Bhole - Cyber Security, Systems, Linux, ML" />
 
 <a href="https://github.com/Mohit-Bhole">
   <img src="assets/typing.svg" alt="typing animation" />
@@ -18,7 +18,7 @@
 
 <img src="assets/h-contract.svg" width="100%" alt="Contract" />
 
-<img src="assets/contract.svg" width="100%" alt="Devil hunter contract: Mohit Bhole, 3rd year, web development, ML training, Linux fanboy" />
+<img src="assets/contract.svg" width="100%" alt="Devil hunter contract: Mohit Bhole, 3rd year, cyber security, ML training, Linux fanboy" />
 
 <img src="assets/h-arsenal.svg" width="100%" alt="Arsenal" />
 

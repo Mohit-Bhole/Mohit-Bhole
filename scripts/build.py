@@ -103,7 +103,7 @@ def banner():
         )
     body += (
         f'<text x="58" y="322" font-family="{FONT_M}" font-size="19" font-weight="700" fill="{RED}" letter-spacing="4">'
-        f"WEB DEVELOPER · SYSTEMS · LINUX · SECURITY</text>"
+        f"CYBER SECURITY · SYSTEMS · LINUX · ML</text>"
     )
     # chains
     body += teeth(W, 0, 16, 28, up=False)
@@ -117,7 +117,7 @@ def typing():
     W, H = 720, 44
     lines = [
         "Devil hunter. Bug hunter.",
-        "Next.js x Linux x Security x ML",
+        "Cyber Security x Linux x Systems x ML",
         "Linux fanboy. Asa Mitaka.",
         "Learning by doing, breaking, improving.",
     ]
@@ -185,10 +185,10 @@ def contract():
     rows = [
         ("NAME", "Mohit Bhole"),
         ("RANK", "3rd year"),
-        ("DEPARTMENT", "Web Development"),
+        ("DEPARTMENT", "Cyber Security"),
         ("TRAINING", "Machine Learning"),
         ("DAILY DRIVER", "Linux fanboy"),
-        ("SPECIALTIES", "Next.js · Systems · Linux admin · Security"),
+        ("SPECIALTIES", "Systems · Linux admin · Security"),
         ("RULE", "build → break → understand → fix"),
     ]
     defs = f"""
