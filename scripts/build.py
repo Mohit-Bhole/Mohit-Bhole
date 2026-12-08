@@ -117,7 +117,7 @@ def typing():
     W, H = 720, 44
     lines = [
         "Devil hunter. Bug hunter.",
-        "Cyber Security x Linux x Systems x ML",
+        "Linux x Systems",
         "Linux fanboy. Asa Mitaka.",
         "Learning by doing, breaking, improving.",
     ]
