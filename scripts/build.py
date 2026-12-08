@@ -238,7 +238,11 @@ def terminal():
         ".cur{animation:blink 1s steps(1,end) infinite}"
         "@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}"
     )
-    prompt = f'<tspan fill="{RED}" font-weight="700">asamitaka@archlinux</tspan><tspan fill="{PAPER}">:</tspan><tspan fill="{DEEP}" font-weight="700">~</tspan><tspan fill="{PAPER}">$ </tspan>'
+    prompt = (
+        f'<tspan fill="{RED}" font-weight="700">asamitaka@archlinux</tspan>'
+        f'<tspan fill="{PAPER}">:~</tspan>'
+        f'<tspan fill="{RED}" font-weight="700">$ </tspan>'
+    )
 
     body = f'<rect x="1" y="1" width="{W - 2}" height="{H - 2}" fill="{INK}" stroke="{RED}" stroke-width="2"/>'
     body += f'<rect x="0" y="0" width="7" height="{H}" fill="{RED}"/>'
@@ -254,15 +258,18 @@ def terminal():
         f'<text x="{W - 77}" y="25" text-anchor="middle" font-family="{FONT_M}" font-size="12" font-weight="700" fill="{INK}" letter-spacing="1">WAR DEVIL</text>'
     )
 
+    repo_rows = [
+        (1.6, 164, ("ASL-translator/", "AgentDesk/", "Attendance-management-system/")),
+        (1.75, 188, ("BharatNexus/", "Caelestia-desktop-clock/", "Grampanchayat-Expense-Tracker/")),
+        (1.9, 212, ("Heart-Disease-Prediction/", "KumbhNet/", "Loan-management-System/")),
+        (2.05, 236, ("Mohit-Bhole/", "PracticePrograms/", "Prometheus/")),
+        (2.2, 260, ("RofiBasedPackageManager/", "Wallpapers-hyprland/", "caelestia-desktop-hud/")),
+    ]
+
     lines = [
         (0.2, 76, f'{prompt}<tspan fill="{PAPER}">whoami</tspan>'),
         (0.6, 102, f'<tspan fill="{PAPER}">Mohit Bhole — 3rd year · Cyber Security · Linux &amp; ML</tspan>'),
         (1.2, 138, f'{prompt}<tspan fill="{PAPER}">ls ~/repos</tspan>'),
-        (1.6, 164, f'<tspan fill="{RED}">ASL-translator/           AgentDesk/                Attendance-management-system/</tspan>'),
-        (1.75, 188, f'<tspan fill="{PAPER}">BharatNexus/              Caelestia-desktop-clock/  Grampanchayat-Expense-Tracker/</tspan>'),
-        (1.9, 212, f'<tspan fill="{RED}">Heart-Disease-Prediction/ KumbhNet/                 Loan-management-System/</tspan>'),
-        (2.05, 236, f'<tspan fill="{PAPER}">Mohit-Bhole/              PracticePrograms/         Prometheus/</tspan>'),
-        (2.2, 260, f'<tspan fill="{RED}">RofiBasedPackageManager/  Wallpapers-hyprland/      caelestia-desktop-hud/</tspan>'),
         (2.8, 296, f'{prompt}<tspan fill="{PAPER}">uname -a</tspan>'),
         (3.2, 322, f'<tspan fill="{PAPER}">Linux archlinux 6.12-zen #1 SMP PREEMPT_DYNAMIC x86_64 GNU/Linux</tspan>'),
         (3.7, 358, f'{prompt}<tspan fill="{PAPER}">cat motto.txt</tspan>'),
@@ -270,13 +277,23 @@ def terminal():
     ]
     for delay, y, content in lines:
         body += (
-            f'<text class="tstep" x="28" y="{y}" font-family="{FONT_M}" font-size="16" '
+            f'<text class="tstep" x="28" y="{y}" font-family="{FONT_M}" font-size="16" fill="{PAPER}" '
             f'style="animation-delay:{delay}s">{content}</text>'
+        )
+
+    for delay, y, cols in repo_rows:
+        body += (
+            f'<text class="tstep" y="{y}" font-family="{FONT_M}" font-size="15" fill="{PAPER}" '
+            f'style="animation-delay:{delay}s">'
+            f'<tspan x="28">{cols[0]}</tspan>'
+            f'<tspan x="410">{cols[1]}</tspan>'
+            f'<tspan x="792">{cols[2]}</tspan>'
+            f'</text>'
         )
 
     # Active prompt + blinking cursor
     body += (
-        f'<text class="tstep" x="28" y="408" font-family="{FONT_M}" font-size="16" '
+        f'<text class="tstep" x="28" y="408" font-family="{FONT_M}" font-size="16" fill="{PAPER}" '
         f'style="animation-delay:4.5s">{prompt}<tspan class="cur" fill="{RED}">█</tspan></text>'
     )
     write("terminal.svg", svg(W, H, body, extra_css=extra_css))
