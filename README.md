@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/banner.svg" width="100%" alt="Mohit Bhole - Cyber Security, Systems, Linux, ML" />
+<img src="assets/banner.svg" width="100%" alt="Mohit Bhole - Systems, Linux, ML" />
 
 <a href="https://github.com/Mohit-Bhole">
   <img src="assets/typing.svg" alt="typing animation" />
@@ -19,6 +19,10 @@
 <img src="assets/h-contract.svg" width="100%" alt="Contract" />
 
 <img src="assets/contract.svg" width="100%" alt="Devil hunter contract: Mohit Bhole, 3rd year, cyber security, ML training, Linux fanboy" />
+
+<img src="assets/h-terminal.svg" width="100%" alt="Terminal" />
+
+<img src="assets/terminal.svg" width="100%" alt="asamitaka@archlinux terminal" />
 
 <img src="assets/h-arsenal.svg" width="100%" alt="Arsenal" />
 
@@ -53,11 +57,11 @@
 <!-- WALLPAPERS:START -->
 <div align="center">
 
-<a href="https://github.com/Mohit-Bhole/Wallpapers-hyprland/blob/main/wallpapers/1345378.jpeg"><img src="https://raw.githubusercontent.com/Mohit-Bhole/Wallpapers-hyprland/main/wallpapers/1345378.jpeg" width="31%" alt="1345378.jpeg" /></a> <a href="https://github.com/Mohit-Bhole/Wallpapers-hyprland/blob/main/wallpapers/1371403.jpeg"><img src="https://raw.githubusercontent.com/Mohit-Bhole/Wallpapers-hyprland/main/wallpapers/1371403.jpeg" width="31%" alt="1371403.jpeg" /></a> <a href="https://github.com/Mohit-Bhole/Wallpapers-hyprland/blob/main/wallpapers/wallpaperflare.com_wallpaper_%284%29.jpg"><img src="https://raw.githubusercontent.com/Mohit-Bhole/Wallpapers-hyprland/main/wallpapers/wallpaperflare.com_wallpaper_%284%29.jpg" width="31%" alt="wallpaperflare.com_wallpaper_(4).jpg" /></a>
+<a href="https://github.com/Mohit-Bhole/Wallpapers-hyprland/blob/main/wallpapers/chainsaw-man-the-3840x2160-22996.jpg"><img src="https://raw.githubusercontent.com/Mohit-Bhole/Wallpapers-hyprland/main/wallpapers/chainsaw-man-the-3840x2160-22996.jpg" width="31%" alt="chainsaw-man-the-3840x2160-22996.jpg" /></a> <a href="https://github.com/Mohit-Bhole/Wallpapers-hyprland/blob/main/wallpapers/makima-devil-chainsaw-man-3840x2160-15442.jpg"><img src="https://raw.githubusercontent.com/Mohit-Bhole/Wallpapers-hyprland/main/wallpapers/makima-devil-chainsaw-man-3840x2160-15442.jpg" width="31%" alt="makima-devil-chainsaw-man-3840x2160-15442.jpg" /></a> <a href="https://github.com/Mohit-Bhole/Wallpapers-hyprland/blob/main/wallpapers/asa-mitaka-city-rooftop-wallpaper-49228.jpg"><img src="https://raw.githubusercontent.com/Mohit-Bhole/Wallpapers-hyprland/main/wallpapers/asa-mitaka-city-rooftop-wallpaper-49228.jpg" width="31%" alt="asa-mitaka-city-rooftop-wallpaper-49228.jpg" /></a>
 <br/>
-<a href="https://github.com/Mohit-Bhole/Wallpapers-hyprland/blob/main/wallpapers/1368890.jpeg"><img src="https://raw.githubusercontent.com/Mohit-Bhole/Wallpapers-hyprland/main/wallpapers/1368890.jpeg" width="31%" alt="1368890.jpeg" /></a> <a href="https://github.com/Mohit-Bhole/Wallpapers-hyprland/blob/main/wallpapers/anime-girl-blonde-camera-4k-wallpaper-uhdpaper.com-545%405%40h.jpg"><img src="https://raw.githubusercontent.com/Mohit-Bhole/Wallpapers-hyprland/main/wallpapers/anime-girl-blonde-camera-4k-wallpaper-uhdpaper.com-545%405%40h.jpg" width="31%" alt="anime-girl-blonde-camera-4k-wallpaper-uhdpaper.com-545@5@h.jpg" /></a> <a href="https://github.com/Mohit-Bhole/Wallpapers-hyprland/blob/main/wallpapers/344927.jpg"><img src="https://raw.githubusercontent.com/Mohit-Bhole/Wallpapers-hyprland/main/wallpapers/344927.jpg" width="31%" alt="344927.jpg" /></a>
+<a href="https://github.com/Mohit-Bhole/Wallpapers-hyprland/blob/main/wallpapers/miyamoto-musashi-5k-3840x2160-15210.jpg"><img src="https://raw.githubusercontent.com/Mohit-Bhole/Wallpapers-hyprland/main/wallpapers/miyamoto-musashi-5k-3840x2160-15210.jpg" width="31%" alt="miyamoto-musashi-5k-3840x2160-15210.jpg" /></a> <a href="https://github.com/Mohit-Bhole/Wallpapers-hyprland/blob/main/wallpapers/30807-Porsche-911-Artwork-4K.jpg"><img src="https://raw.githubusercontent.com/Mohit-Bhole/Wallpapers-hyprland/main/wallpapers/30807-Porsche-911-Artwork-4K.jpg" width="31%" alt="30807-Porsche-911-Artwork-4K.jpg" /></a> <a href="https://github.com/Mohit-Bhole/Wallpapers-hyprland/blob/main/wallpapers/reze-chainsaw-man-reze-arc-movie-8k-wallpaper-uhdpaper.com-87%405%40i.jpg"><img src="https://raw.githubusercontent.com/Mohit-Bhole/Wallpapers-hyprland/main/wallpapers/reze-chainsaw-man-reze-arc-movie-8k-wallpaper-uhdpaper.com-87%405%40i.jpg" width="31%" alt="reze-chainsaw-man-reze-arc-movie-8k-wallpaper-uhdpaper.com-87@5@i.jpg" /></a>
 
-<p><sub>Rotating weekly showcase from <a href="https://mohit-bhole.github.io/Wallpapers-hyprland/">Wallpapers Collection</a> (245 wallpapers)</sub></p>
+<p><sub>Curated showcase from <a href="https://mohit-bhole.github.io/Wallpapers-hyprland/">Wallpapers Collection</a> (244 wallpapers)</sub></p>
 </div>
 <!-- WALLPAPERS:END -->
 

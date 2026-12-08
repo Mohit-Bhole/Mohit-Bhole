@@ -103,7 +103,7 @@ def banner():
         )
     body += (
         f'<text x="58" y="322" font-family="{FONT_M}" font-size="19" font-weight="700" fill="{RED}" letter-spacing="4">'
-        f"CYBER SECURITY · SYSTEMS · LINUX · ML</text>"
+        f"SYSTEMS · LINUX · ML</text>"
     )
     # chains
     body += teeth(W, 0, 16, 28, up=False)
@@ -228,6 +228,60 @@ def contract():
     write("contract.svg", svg(W, H, body, defs))
 
 
+# ---------------------------------------------------------------- terminal
+def terminal():
+    """Animated Chainsaw Man themed terminal as username asamitaka."""
+    W, H = 1200, 420
+    extra_css = (
+        ".tstep{opacity:0;animation:trev 0.4s ease-out forwards}"
+        "@keyframes trev{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}"
+        ".cur{animation:blink 1s steps(1,end) infinite}"
+        "@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}"
+    )
+    prompt = f'<tspan fill="{RED}" font-weight="700">asamitaka@archlinux</tspan><tspan fill="{PAPER}">:</tspan><tspan fill="{DEEP}" font-weight="700">~</tspan><tspan fill="{PAPER}">$ </tspan>'
+
+    body = f'<rect x="1" y="1" width="{W - 2}" height="{H - 2}" fill="{INK}" stroke="{RED}" stroke-width="2"/>'
+    body += f'<rect x="0" y="0" width="7" height="{H}" fill="{RED}"/>'
+    # Top title bar
+    body += (
+        f'<rect x="2" y="2" width="{W - 4}" height="38" fill="#141414"/>'
+        f'<line x1="2" y1="40" x2="{W - 2}" y2="40" stroke="{RED}" stroke-opacity="0.4" stroke-width="1"/>'
+        f'<circle cx="28" cy="21" r="6" fill="{RED}"/>'
+        f'<circle cx="48" cy="21" r="6" fill="{DEEP}"/>'
+        f'<circle cx="68" cy="21" r="6" fill="{PAPER}" opacity="0.8"/>'
+        f'<text x="600" y="26" text-anchor="middle" font-family="{FONT_M}" font-size="14" font-weight="700" fill="{PAPER}" letter-spacing="2">asamitaka@archlinux — zsh</text>'
+        f'<rect x="{W - 134}" y="9" width="114" height="24" fill="{RED}"/>'
+        f'<text x="{W - 77}" y="25" text-anchor="middle" font-family="{FONT_M}" font-size="12" font-weight="700" fill="{INK}" letter-spacing="1">WAR DEVIL</text>'
+    )
+
+    lines = [
+        (0.2, 76, f'{prompt}<tspan fill="{PAPER}">whoami</tspan>'),
+        (0.6, 102, f'<tspan fill="{PAPER}">Mohit Bhole — 3rd year · Cyber Security · Linux &amp; ML</tspan>'),
+        (1.2, 138, f'{prompt}<tspan fill="{PAPER}">ls ~/repos</tspan>'),
+        (1.6, 164, f'<tspan fill="{RED}">ASL-translator/           AgentDesk/                Attendance-management-system/</tspan>'),
+        (1.75, 188, f'<tspan fill="{PAPER}">BharatNexus/              Caelestia-desktop-clock/  Grampanchayat-Expense-Tracker/</tspan>'),
+        (1.9, 212, f'<tspan fill="{RED}">Heart-Disease-Prediction/ KumbhNet/                 Loan-management-System/</tspan>'),
+        (2.05, 236, f'<tspan fill="{PAPER}">Mohit-Bhole/              PracticePrograms/         Prometheus/</tspan>'),
+        (2.2, 260, f'<tspan fill="{RED}">RofiBasedPackageManager/  Wallpapers-hyprland/      caelestia-desktop-hud/</tspan>'),
+        (2.8, 296, f'{prompt}<tspan fill="{PAPER}">uname -a</tspan>'),
+        (3.2, 322, f'<tspan fill="{PAPER}">Linux archlinux 6.12-zen #1 SMP PREEMPT_DYNAMIC x86_64 GNU/Linux</tspan>'),
+        (3.7, 358, f'{prompt}<tspan fill="{PAPER}">cat motto.txt</tspan>'),
+        (4.1, 384, f'<tspan fill="{PAPER}">build → break → understand → fix  |  99% bug extermination rate</tspan>'),
+    ]
+    for delay, y, content in lines:
+        body += (
+            f'<text class="tstep" x="28" y="{y}" font-family="{FONT_M}" font-size="16" '
+            f'style="animation-delay:{delay}s">{content}</text>'
+        )
+
+    # Active prompt + blinking cursor
+    body += (
+        f'<text class="tstep" x="28" y="408" font-family="{FONT_M}" font-size="16" '
+        f'style="animation-delay:4.5s">{prompt}<tspan class="cur" fill="{RED}">█</tspan></text>'
+    )
+    write("terminal.svg", svg(W, H, body, extra_css=extra_css))
+
+
 # ---------------------------------------------------------------- footer
 def footer():
     W, H = 1200, 170
@@ -252,6 +306,7 @@ if __name__ == "__main__":
     divider()
     for slug, en, jp in [
         ("contract", "CONTRACT", "契約"),
+        ("terminal", "TERMINAL", "端末"),
         ("arsenal", "ARSENAL", "武器"),
         ("missions", "MISSIONS", "任務"),
         ("wallpapers", "WALLPAPER COLLECTION", "壁紙"),
@@ -260,5 +315,6 @@ if __name__ == "__main__":
     ]:
         header(slug, en, jp)
     contract()
+    terminal()
     footer()
     print("assets written to", os.path.abspath(OUT))

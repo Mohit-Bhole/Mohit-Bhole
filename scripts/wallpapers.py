@@ -1,8 +1,6 @@
-"""Fetches wallpapers from Mohit-Bhole/Wallpapers-hyprland and updates README.md."""
-import datetime as dt
+"""Fetches wallpaper count from Mohit-Bhole/Wallpapers-hyprland and writes curated gallery to README.md."""
 import json
 import os
-import random
 import re
 import urllib.parse
 import urllib.request
@@ -15,6 +13,15 @@ README_PATH = os.path.join(HERE, "..", "README.md")
 
 START_MARKER = "<!-- WALLPAPERS:START -->"
 END_MARKER = "<!-- WALLPAPERS:END -->"
+
+CURATED_WALLPAPERS = [
+    "wallpapers/chainsaw-man-the-3840x2160-22996.jpg",
+    "wallpapers/makima-devil-chainsaw-man-3840x2160-15442.jpg",
+    "wallpapers/asa-mitaka-city-rooftop-wallpaper-49228.jpg",
+    "wallpapers/miyamoto-musashi-5k-3840x2160-15210.jpg",
+    "wallpapers/30807-Porsche-911-Artwork-4K.jpg",
+    "wallpapers/reze-chainsaw-man-reze-arc-movie-8k-wallpaper-uhdpaper.com-87@5@i.jpg",
+]
 
 
 def api_get(url):
@@ -36,20 +43,13 @@ def fetch_wallpapers():
         if item.get("type") == "blob"
         and item["path"].lower().endswith((".png", ".jpg", ".jpeg", ".webp"))
     ]
-    return branch, sorted(imgs)
+    return branch, imgs
 
 
 def build_gallery(branch, imgs):
     total = len(imgs)
-    if not imgs:
-        return (
-            f'<div align="center">\n'
-            f'  <a href="https://github.com/{USERNAME}/{REPO}">Browse Wallpapers-hyprland</a>\n'
-            f'</div>'
-        )
-    iso_year, iso_week, _ = dt.date.today().isocalendar()
-    rng = random.Random(f"{iso_year}-W{iso_week}")
-    picks = rng.sample(imgs, min(6, total))
+    available = set(imgs)
+    picks = [p for p in CURATED_WALLPAPERS if not available or p in available]
 
     rows = []
     for i in range(0, len(picks), 3):
@@ -66,7 +66,7 @@ def build_gallery(branch, imgs):
     return (
         f'<div align="center">\n\n'
         f"{gallery}\n\n"
-        f'<p><sub>Rotating weekly showcase from <a href="https://mohit-bhole.github.io/Wallpapers-hyprland/">Wallpapers Collection</a> ({total} wallpapers)</sub></p>\n'
+        f'<p><sub>Curated showcase from <a href="https://mohit-bhole.github.io/Wallpapers-hyprland/">Wallpapers Collection</a> ({total} wallpapers)</sub></p>\n'
         f"</div>"
     )
 
