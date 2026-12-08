@@ -273,7 +273,7 @@ def terminal():
         (2.8, 296, f'{prompt}<tspan fill="{PAPER}">uname -a</tspan>'),
         (3.2, 322, f'<tspan fill="{PAPER}">Linux archlinux 6.12-zen #1 SMP PREEMPT_DYNAMIC x86_64 GNU/Linux</tspan>'),
         (3.7, 358, f'{prompt}<tspan fill="{PAPER}">cat motto.txt</tspan>'),
-        (4.1, 384, f'<tspan fill="{PAPER}">build → break → understand → fix  |  99% bug extermination rate</tspan>'),
+        (4.1, 384, f'<tspan fill="{PAPER}">Live freely, death is better than being slave to a system</tspan>'),
     ]
     for delay, y, content in lines:
         body += (
