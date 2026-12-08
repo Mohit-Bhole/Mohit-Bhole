@@ -233,7 +233,7 @@ def fmt_date(iso):
 
 
 def render_stats(data):
-    W, H = 495, 195
+    W, H = 590, 210
     score = data["commits"] + data["total_stars"] * 5 + data["prs"] * 3 + data["public_repos"] * 2
     rank = "S" if score >= 500 else "A+" if score >= 250 else "A" if score >= 120 else "B+" if score >= 50 else "B"
     rows = [
@@ -243,25 +243,26 @@ def render_stats(data):
         ("Total Issues:", str(data["issues"])),
         ("Public Repos:", str(data["public_repos"])),
     ]
-    body = f'<rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" fill="{INK}" stroke="{RED}" stroke-width="1"/>'
-    body += f'<text x="25" y="34" font-family="{FONT_S}" font-size="18" font-weight="700" fill="{RED}">Mohit Bhole\'s GitHub Stats</text>'
-    y = 66
+    body = f'<rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" fill="{INK}" stroke="{RED}" stroke-width="1.5"/>'
+    body += f'<rect x="0" y="0" width="6" height="{H}" fill="{RED}"/>'
+    body += f'<text x="28" y="38" font-family="{FONT_S}" font-size="20" font-weight="700" fill="{RED}">Mohit Bhole\'s GitHub Stats</text>'
+    y = 74
     for label, val in rows:
         body += (
-            f'<circle cx="31" cy="{y - 5}" r="4" fill="{RED}"/>'
-            f'<text x="45" y="{y}" font-family="{FONT_S}" font-size="14" font-weight="600" fill="{PAPER}">{html.escape(label)}</text>'
-            f'<text x="275" y="{y}" font-family="{FONT_M}" font-size="14" font-weight="700" fill="{PAPER}">{html.escape(val)}</text>'
+            f'<circle cx="34" cy="{y - 5}" r="4" fill="{RED}"/>'
+            f'<text x="48" y="{y}" font-family="{FONT_S}" font-size="15" font-weight="600" fill="{PAPER}">{html.escape(label)}</text>'
+            f'<text x="315" y="{y}" font-family="{FONT_M}" font-size="15" font-weight="700" fill="{PAPER}">{html.escape(val)}</text>'
         )
-        y += 25
+        y += 27
     # Rank ring
-    cx, cy, r = 405, 108, 42
+    cx, cy, r = 485, 114, 48
     circ = 2 * 3.14159 * r
     dash = circ * 0.78
     body += (
-        f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="#26120c" stroke-width="6"/>'
-        f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{RED}" stroke-width="6" '
+        f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="#26120c" stroke-width="7"/>'
+        f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{RED}" stroke-width="7" '
         f'stroke-dasharray="{dash:.1f} {circ:.1f}" stroke-linecap="round" transform="rotate(-90 {cx} {cy})"/>'
-        f'<text x="{cx}" y="{cy + 9}" text-anchor="middle" font-family="{FONT_S}" font-size="26" font-weight="800" fill="{PAPER}">{rank}</text>'
+        f'<text x="{cx}" y="{cy + 10}" text-anchor="middle" font-family="{FONT_S}" font-size="30" font-weight="800" fill="{PAPER}">{rank}</text>'
     )
     write("stats.svg", f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">{body}</svg>')
 
@@ -302,35 +303,36 @@ def render_top_langs(data):
 
 
 def render_streak(data):
-    W, H = 495, 195
+    W, H = 590, 210
     total, cur, cur_range, longest, longest_range, first_date = compute_streaks(data["days"])
-    body = f'<rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" fill="{INK}" stroke="{RED}" stroke-width="1"/>'
+    body = f'<rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" fill="{INK}" stroke="{RED}" stroke-width="1.5"/>'
+    body += f'<rect x="0" y="0" width="6" height="{H}" fill="{RED}"/>'
     body += (
-        f'<line x1="165" y1="28" x2="165" y2="{H - 28}" stroke="{RED}" stroke-opacity="0.35" stroke-width="1"/>'
-        f'<line x1="330" y1="28" x2="330" y2="{H - 28}" stroke="{RED}" stroke-opacity="0.35" stroke-width="1"/>'
+        f'<line x1="196" y1="28" x2="196" y2="{H - 28}" stroke="{RED}" stroke-opacity="0.35" stroke-width="1"/>'
+        f'<line x1="394" y1="28" x2="394" y2="{H - 28}" stroke="{RED}" stroke-opacity="0.35" stroke-width="1"/>'
     )
     # Left: Total
     body += (
-        f'<text x="82.5" y="76" text-anchor="middle" font-family="{FONT_S}" font-size="28" font-weight="700" fill="{PAPER}">{total}</text>'
-        f'<text x="82.5" y="108" text-anchor="middle" font-family="{FONT_S}" font-size="13" fill="{PAPER}">Total Contributions</text>'
-        f'<text x="82.5" y="132" text-anchor="middle" font-family="{FONT_S}" font-size="11" fill="{MUTED}">{fmt_date(first_date)} - Present</text>'
+        f'<text x="98" y="82" text-anchor="middle" font-family="{FONT_S}" font-size="30" font-weight="700" fill="{PAPER}">{total}</text>'
+        f'<text x="98" y="116" text-anchor="middle" font-family="{FONT_S}" font-size="14" fill="{PAPER}">Total Contributions</text>'
+        f'<text x="98" y="142" text-anchor="middle" font-family="{FONT_S}" font-size="12" fill="{MUTED}">{fmt_date(first_date)} - Present</text>'
     )
     # Center: Current Streak
-    cx, cy = 247.5, 70
+    cx, cy = 295, 76
     body += (
-        f'<circle cx="{cx}" cy="{cy}" r="36" fill="none" stroke="{RED}" stroke-width="5"/>'
-        f'<path d="M{cx},{cy - 46} C{cx + 8},{cy - 34} {cx - 6},{cy - 30} {cx},{cy - 22}" fill="none" stroke="{RED}" stroke-width="3" stroke-linecap="round"/>'
-        f'<text x="{cx}" y="{cy + 9}" text-anchor="middle" font-family="{FONT_S}" font-size="26" font-weight="700" fill="{PAPER}">{cur}</text>'
-        f'<text x="{cx}" y="132" text-anchor="middle" font-family="{FONT_S}" font-size="14" font-weight="700" fill="{RED}">Current Streak</text>'
-        f'<text x="{cx}" y="154" text-anchor="middle" font-family="{FONT_S}" font-size="11" fill="{MUTED}">'
+        f'<circle cx="{cx}" cy="{cy}" r="38" fill="none" stroke="{RED}" stroke-width="5.5"/>'
+        f'<path d="M{cx},{cy - 48} C{cx + 9},{cy - 35} {cx - 6},{cy - 31} {cx},{cy - 23}" fill="none" stroke="{RED}" stroke-width="3" stroke-linecap="round"/>'
+        f'<text x="{cx}" y="{cy + 10}" text-anchor="middle" font-family="{FONT_S}" font-size="28" font-weight="700" fill="{PAPER}">{cur}</text>'
+        f'<text x="{cx}" y="140" text-anchor="middle" font-family="{FONT_S}" font-size="15" font-weight="700" fill="{RED}">Current Streak</text>'
+        f'<text x="{cx}" y="164" text-anchor="middle" font-family="{FONT_S}" font-size="12" fill="{MUTED}">'
         f'{fmt_date(cur_range[0]) if cur else "No active streak"}</text>'
     )
     # Right: Longest
     l_text = f"{fmt_date(longest_range[0])} - {fmt_date(longest_range[1])}" if longest else "—"
     body += (
-        f'<text x="412.5" y="76" text-anchor="middle" font-family="{FONT_S}" font-size="28" font-weight="700" fill="{PAPER}">{longest}</text>'
-        f'<text x="412.5" y="108" text-anchor="middle" font-family="{FONT_S}" font-size="13" fill="{PAPER}">Longest Streak</text>'
-        f'<text x="412.5" y="132" text-anchor="middle" font-family="{FONT_S}" font-size="10" fill="{MUTED}">{html.escape(l_text)}</text>'
+        f'<text x="492" y="82" text-anchor="middle" font-family="{FONT_S}" font-size="30" font-weight="700" fill="{PAPER}">{longest}</text>'
+        f'<text x="492" y="116" text-anchor="middle" font-family="{FONT_S}" font-size="14" fill="{PAPER}">Longest Streak</text>'
+        f'<text x="492" y="142" text-anchor="middle" font-family="{FONT_S}" font-size="11" fill="{MUTED}">{html.escape(l_text)}</text>'
     )
     write("streak.svg", f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">{body}</svg>')
 
@@ -387,33 +389,46 @@ def render_activity_graph(data):
 
 
 def render_pins(data):
-    W, H = 390, 134
-    for fname, repo_name, fallback_desc in PINNED_REPOS:
+    W, H = 580, 175
+    for idx, (fname, repo_name, fallback_desc) in enumerate(PINNED_REPOS, start=1):
         repo = data["repos"].get(repo_name, {})
         lang = repo.get("language") or "Code"
         stars = repo.get("stargazers_count", 0)
         forks = repo.get("forks_count", 0)
         desc = (repo.get("description") or fallback_desc).strip()
-        lines = textwrap.wrap(desc, width=46)[:2]
-        if len(textwrap.wrap(desc, width=46)) > 2:
-            lines[-1] = lines[-1][:43] + "…"
+        wrapped = textwrap.wrap(desc, width=54)
+        lines = wrapped[:2]
+        if len(wrapped) > 2:
+            lines[-1] = lines[-1][:51] + "…"
 
         color = LANG_COLORS.get(lang, RED)
-        body = f'<rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" fill="{INK}" stroke="{RED}" stroke-width="1"/>'
+        body = f'<rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" fill="{INK}" stroke="{RED}" stroke-width="1.5"/>'
+        # Chainsaw Man theming: left accent bar, corner slash, mission tag
+        body += f'<rect x="0" y="0" width="7" height="{H}" fill="{RED}"/>'
+        body += f'<polygon points="{W - 70},0 {W},0 {W},70" fill="{DEEP}" opacity="0.45"/>'
+        body += f'<text x="{W - 14}" y="22" text-anchor="end" font-family="{FONT_M}" font-size="11" font-weight="700" fill="{PAPER}" opacity="0.85">M-0{idx}</text>'
         # Repo icon + title
         body += (
-            f'<rect x="18" y="20" width="12" height="15" rx="2" fill="none" stroke="{RED}" stroke-width="1.6"/>'
-            f'<line x1="21" y1="24" x2="27" y2="24" stroke="{RED}" stroke-width="1.4"/>'
-            f'<text x="38" y="32" font-family="{FONT_S}" font-size="16" font-weight="700" fill="{RED}">{html.escape(repo_name)}</text>'
+            f'<rect x="24" y="23" width="13" height="16" rx="2" fill="none" stroke="{RED}" stroke-width="1.8"/>'
+            f'<line x1="27" y1="28" x2="34" y2="28" stroke="{RED}" stroke-width="1.5"/>'
+            f'<text x="46" y="37" font-family="{FONT_S}" font-size="20" font-weight="700" fill="{RED}">{html.escape(repo_name)}</text>'
         )
         # Description
         for i, ln in enumerate(lines):
-            body += f'<text x="18" y="{58 + i * 20}" font-family="{FONT_S}" font-size="13" fill="{PAPER}">{html.escape(ln)}</text>'
+            body += f'<text x="24" y="{72 + i * 24}" font-family="{FONT_S}" font-size="15" fill="{PAPER}">{html.escape(ln)}</text>'
+        # Divider line
+        body += f'<line x1="24" y1="118" x2="{W - 24}" y2="118" stroke="{RED}" stroke-opacity="0.25" stroke-width="1"/>'
         # Footer: lang + stars + forks
         body += (
-            f'<circle cx="24" cy="109" r="5" fill="{color}"/>'
-            f'<text x="35" y="113" font-family="{FONT_S}" font-size="12" fill="{PAPER}">{html.escape(lang)}</text>'
-            f'<text x="200" y="113" font-family="{FONT_M}" font-size="12" fill="{PAPER}">★ {stars}   ⑂ {forks}</text>'
+            f'<circle cx="30" cy="144" r="5.5" fill="{color}"/>'
+            f'<text x="43" y="149" font-family="{FONT_S}" font-size="13.5" fill="{PAPER}">{html.escape(lang)}</text>'
+            f'<text x="210" y="149" font-family="{FONT_M}" font-size="13.5" fill="{PAPER}">★ {stars}   ⑂ {forks}</text>'
+        )
+        # Arrow button to open repository
+        bx, by, bw, bh = W - 126, 128, 106, 32
+        body += (
+            f'<polygon points="{bx},{by} {bx + bw},{by} {bx + bw - 8},{by + bh} {bx - 8},{by + bh}" fill="{RED}"/>'
+            f'<text x="{bx + bw / 2 - 4}" y="{by + 21}" text-anchor="middle" font-family="{FONT_M}" font-size="12" font-weight="700" fill="{INK}" letter-spacing="1">OPEN →</text>'
         )
         write(fname, f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">{body}</svg>')
 

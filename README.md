@@ -34,17 +34,17 @@
 
 <div align="center">
 
-<a href="https://github.com/Mohit-Bhole/ASL-translator"><img src="assets/pin-asl.svg" width="48%" alt="ASL Translator" /></a>
-<a href="https://github.com/Mohit-Bhole/Loan-management-System"><img src="assets/pin-loan.svg" width="48%" alt="Loan Management System" /></a>
+<a href="https://github.com/Mohit-Bhole/ASL-translator"><img src="assets/pin-asl.svg" width="49%" alt="ASL Translator" /></a>
+<a href="https://github.com/Mohit-Bhole/Loan-management-System"><img src="assets/pin-loan.svg" width="49%" alt="Loan Management System" /></a>
 
 <br/>
 
-<a href="https://github.com/Mohit-Bhole/Caelestia-desktop-clock"><img src="assets/pin-clock.svg" width="48%" alt="Caelestia Desktop Clock" /></a>
-<a href="https://github.com/Mohit-Bhole/RofiBasedPackageManager"><img src="assets/pin-rofi.svg" width="48%" alt="Rofi Based Package Manager" /></a>
+<a href="https://github.com/Mohit-Bhole/Caelestia-desktop-clock"><img src="assets/pin-clock.svg" width="49%" alt="Caelestia Desktop Clock" /></a>
+<a href="https://github.com/Mohit-Bhole/RofiBasedPackageManager"><img src="assets/pin-rofi.svg" width="49%" alt="Rofi Based Package Manager" /></a>
 
 <br/>
 
-<a href="https://github.com/Mohit-Bhole/Prometheus"><img src="assets/pin-prometheus.svg" width="48%" alt="Prometheus" /></a>
+<a href="https://github.com/Mohit-Bhole/Prometheus"><img src="assets/pin-prometheus.svg" width="49%" alt="Prometheus" /></a>
 
 </div>
 
@@ -65,8 +65,8 @@
 
 <div align="center">
 
-<img src="assets/stats.svg" height="190" alt="stats" />
-<img src="assets/streak.svg" height="190" alt="streak" />
+<img src="assets/stats.svg" width="49%" alt="stats" />
+<img src="assets/streak.svg" width="49%" alt="streak" />
 
 <img src="assets/activity-graph.svg" width="100%" alt="activity graph" />
 
