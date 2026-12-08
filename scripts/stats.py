@@ -421,7 +421,6 @@ def render_pins(data):
 if __name__ == "__main__":
     info = fetch_data()
     render_stats(info)
-    render_top_langs(info)
     render_streak(info)
     render_activity_graph(info)
     render_pins(info)

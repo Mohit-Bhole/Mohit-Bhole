@@ -66,7 +66,7 @@ def build_gallery(branch, imgs):
     return (
         f'<div align="center">\n\n'
         f"{gallery}\n\n"
-        f'<p><sub>Rotating weekly showcase from <a href="https://github.com/{USERNAME}/{REPO}">{USERNAME}/{REPO}</a> ({total} wallpapers)</sub></p>\n'
+        f'<p><sub>Rotating weekly showcase from <a href="https://mohit-bhole.github.io/Wallpapers-hyprland/">Wallpapers Collection</a> ({total} wallpapers)</sub></p>\n'
         f"</div>"
     )
 

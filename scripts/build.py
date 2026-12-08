@@ -116,9 +116,9 @@ def typing():
     """Self-hosted animated tagline replacing readme-typing-svg."""
     W, H = 720, 44
     lines = [
-        "Devil hunter. Bug hunter discipline.",
+        "Devil hunter. Bug hunter.",
         "Next.js x Linux x Security x ML",
-        "Arch btw. Asa Mitaka.",
+        "Linux fanboy. Asa Mitaka.",
         "Learning by doing, breaking, improving.",
     ]
     dur = 16  # total cycle seconds (4s per line)
@@ -187,7 +187,7 @@ def contract():
         ("RANK", "3rd year"),
         ("DEPARTMENT", "Web Development"),
         ("TRAINING", "Machine Learning"),
-        ("DAILY DRIVER", "Arch btw"),
+        ("DAILY DRIVER", "Linux fanboy"),
         ("SPECIALTIES", "Next.js · Systems · Linux admin · Security"),
         ("RULE", "build → break → understand → fix"),
     ]
@@ -247,14 +247,14 @@ if __name__ == "__main__":
     banner()
     typing()
     badge("rank", "DEVIL HUNTER", "3RD YEAR")
-    badge("os", "DAILY DRIVER", "ARCH BTW")
+    badge("os", "DAILY DRIVER", "LINUX FANBOY")
     badge("location", "NASHIK", "INDIA")
     divider()
     for slug, en, jp in [
         ("contract", "CONTRACT", "契約"),
         ("arsenal", "ARSENAL", "武器"),
         ("missions", "MISSIONS", "任務"),
-        ("wallpapers", "WALLPAPERS", "壁紙"),
+        ("wallpapers", "WALLPAPER COLLECTION", "壁紙"),
         ("record", "BATTLE RECORD", "戦績"),
         ("chain", "THE CHAIN", "鎖"),
     ]:
