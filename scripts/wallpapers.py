@@ -6,7 +6,7 @@ import urllib.parse
 import urllib.request
 
 USERNAME = os.environ.get("GITHUB_ACTOR", "Mohit-Bhole")
-REPO = "Wallpapers-hyprland"
+REPO = "wallpaper-collection"
 TOKEN = os.environ.get("GITHUB_TOKEN", "")
 HERE = os.path.dirname(os.path.abspath(__file__))
 README_PATH = os.path.join(HERE, "..", "README.md")
