@@ -1,4 +1,5 @@
 """Generates the Yoru (War Devil) themed SVG assets for the profile README."""
+import base64
 import html
 import os
 
@@ -136,73 +137,36 @@ def banner():
     body += f'<polygon class="flick" points="705,{H} 985,0 1040,0 765,{H}" fill="{DEEP}" opacity="0.5"/>'
     body += f'<ellipse cx="895" cy="185" rx="200" ry="170" fill="url(#owlAura)"/>'
 
-    # ── RIGHT SIDE ILLUSTRATION: War Devil Owl + Yoru / Asa Mitaka (from reference art) ──
-    ox, oy = 895, 132
-    body += (
-        f'<g id="yoru-owl">'
-        # 1. War Devil Owl (looming behind Yoru)
-        f'<path d="M{ox - 128},{H} Q{ox - 124},{oy + 40} {ox - 88},{oy - 10} '
-        f'Q{ox - 92},{oy - 68} {ox - 46},{oy - 96} Q{ox},{oy - 112} {ox + 46},{oy - 96} '
-        f'Q{ox + 92},{oy - 68} {ox + 88},{oy - 10} Q{ox + 124},{oy + 40} {ox + 128},{H} Z" '
-        f'fill="#16161c" stroke="{PAPER}" stroke-opacity="0.28" stroke-width="1.6"/>'
-        # Shaggy owl brow & feather strokes
-        f'<path d="M{ox - 54},{oy - 92} L{ox - 42},{oy - 72} M{ox - 20},{oy - 104} L{ox - 15},{oy - 80} '
-        f'M{ox + 20},{oy - 104} L{ox + 15},{oy - 80} M{ox + 54},{oy - 92} L{ox + 42},{oy - 72}" '
-        f'stroke="#2c2c38" stroke-width="3" stroke-linecap="round"/>'
-        f'<path d="M{ox - 76},{oy - 16} Q{ox - 44},{oy - 48} {ox},{oy - 52} Q{ox + 44},{oy - 48} {ox + 76},{oy - 16}" '
-        f'fill="none" stroke="#24242f" stroke-width="4" stroke-linecap="round"/>'
-        # Huge wide-set neon-yellow owl eyes with crimson concentric Horsemen rings
-        + horsemen_eye(ox - 40, oy - 48, 25, iris="#ffea00", ring=CRIMSON, pupil=INK)
-        + horsemen_eye(ox + 40, oy - 48, 25, iris="#ffea00", ring=CRIMSON, pupil=INK)
-        + f'<rect class="owl-lid" x="{ox - 70}" y="{oy - 76}" width="140" height="56" rx="20" fill="#16161c"/>'
-        # Owl beak
-        f'<polygon points="{ox - 8},{oy - 26} {ox + 8},{oy - 26} {ox},{oy - 6}" fill="#0a0a0e" stroke="{PAPER}" stroke-opacity="0.3" stroke-width="1.2"/>'
-    )
+    # ── RIGHT SIDE ARTWORK: Embedded Owl + Yoru / Asa Mitaka image with seamless fade ──
+    art_candidates = [
+        os.path.join(HERE, "..", "assets", "yoru-owl.jpg"),
+        "/home/aizen/.gemini/antigravity/brain/48267a8f-f02f-486c-8ccc-c2705bcd4ef5/.user_uploaded/media_1797440109337_a013f0ca.jpg",
+    ]
+    art_b64 = ""
+    for p in art_candidates:
+        if os.path.exists(p):
+            with open(p, "rb") as f:
+                art_b64 = base64.b64encode(f.read()).decode("ascii")
+            break
 
-    # 2. Yoru / Asa Mitaka in foreground (matching uploaded reference pose)
-    yx, yy = 892, 238
-    body += (
-        # Back hair flowing to the right in the wind
-        f'<path d="M{yx - 52},{yy - 24} Q{yx - 46},{yy - 82} {yx},{yy - 86} '
-        f'Q{yx + 58},{yy - 86} {yx + 135},{yy - 18} Q{yx + 165},{yy + 24} {yx + 188},{yy + 92} '
-        f'L{yx + 96},{H} L{yx - 68},{H} Q{yx - 64},{yy + 30} {yx - 52},{yy - 24} Z" '
-        f'fill="#0c0c10" stroke="{PAPER}" stroke-opacity="0.22" stroke-width="1.2"/>'
-        # Wind-swept hair highlights
-        f'<path d="M{yx + 34},{yy - 64} Q{yx + 96},{yy - 32} {yx + 158},{yy + 42} '
-        f'M{yx + 44},{yy - 42} Q{yx + 102},{yy - 8} {yx + 162},{yy + 68}" '
-        f'fill="none" stroke="#282832" stroke-width="2.5" stroke-linecap="round"/>'
-        # School uniform shoulders & white blouse + dark pinafore dress + ribbon tie
-        f'<path d="M{yx - 58},{H} L{yx - 48},{yy + 62} Q{yx - 30},{yy + 48} {yx},{yy + 48} '
-        f'Q{yx + 30},{yy + 48} {yx + 48},{yy + 62} L{yx + 58},{H} Z" fill="#cfc7ba"/>'
-        f'<path d="M{yx - 44},{H} L{yx - 38},{yy + 58} L{yx - 18},{yy + 58} L{yx - 10},{yy + 92} '
-        f'L{yx + 10},{yy + 92} L{yx + 18},{yy + 58} L{yx + 38},{yy + 58} L{yx + 44},{H} Z" fill="#15151b"/>'
-        f'<polygon points="{yx - 8},{yy + 78} {yx + 8},{yy + 78} {yx + 12},{yy + 128} {yx},{yy + 136} {yx - 12},{yy + 128}" fill="#0a0a0d"/>'
-        # Neck & face (tilted slightly forward)
-        f'<rect x="{yx - 12}" y="{yy + 32}" width="24" height="28" fill="#a8a095"/>'
-        f'<path d="M{yx - 36},{yy - 26} Q{yx - 38},{yy + 14} {yx - 18},{yy + 36} '
-        f'Q{yx},{yy + 48} {yx + 18},{yy + 36} Q{yx + 38},{yy + 14} {yx + 36},{yy - 26} '
-        f'Q{yx},{yy - 54} {yx - 36},{yy - 26} Z" fill="url(#faceShade)" stroke="#111" stroke-width="1.5"/>'
-        # Yoru's crimson concentric Horsemen eyes
-        f'<path d="M{yx - 28},{yy - 4} Q{yx - 18},{yy - 11} {yx - 8},{yy - 4} Q{yx - 18},{yy + 3} {yx - 28},{yy - 4} Z" fill="#1a0508"/>'
-        f'<path d="M{yx + 8},{yy - 4} Q{yx + 18},{yy - 11} {yx + 28},{yy - 4} Q{yx + 18},{yy + 3} {yx + 8},{yy - 4} Z" fill="#1a0508"/>'
-        + horsemen_eye(yx - 18, yy - 4, 5.2, iris=CRIMSON, ring="#ff5555", pupil=INK)
-        + horsemen_eye(yx + 18, yy - 4, 5.2, iris=CRIMSON, ring="#ff5555", pupil=INK)
-        # Yoru's iconic cross-shaped scar (nose bridge + left cheek)
-        + f'<path d="M{yx - 29},{yy + 8} Q{yx},{yy + 6} {yx + 29},{yy + 10}" fill="none" stroke="{CRIMSON}" stroke-width="2.2" stroke-linecap="round"/>'
-        f'<path d="M{yx + 22},{yy - 12} L{yx + 15},{yy + 32}" fill="none" stroke="{CRIMSON}" stroke-width="2" stroke-linecap="round"/>'
-        f'<path d="M{yx + 8},{yy + 20} L{yx + 26},{yy + 14}" fill="none" stroke="{CRIMSON}" stroke-width="1.5" stroke-linecap="round"/>'
-        # Nose shadow & smirk
-        f'<path d="M{yx - 2},{yy + 14} L{yx},{yy + 18} L{yx + 3},{yy + 16}" fill="none" stroke="#5a544c" stroke-width="1.4" stroke-linecap="round"/>'
-        f'<path d="M{yx - 11},{yy + 26} Q{yx},{yy + 30} {yx + 12},{yy + 24}" fill="none" stroke="#18161a" stroke-width="2" stroke-linecap="round"/>'
-        # Front bangs framing her face
-        f'<path d="M{yx - 42},{yy - 34} Q{yx - 26},{yy - 76} {yx + 6},{yy - 74} Q{yx + 38},{yy - 72} {yx + 44},{yy - 24} '
-        f'L{yx + 34},{yy - 14} Q{yx + 22},{yy - 44} {yx + 12},{yy - 16} L{yx + 4},{yy - 44} '
-        f'L{yx - 6},{yy - 16} Q{yx - 18},{yy - 44} {yx - 28},{yy - 14} L{yx - 38},{yy - 20} Z" fill="#0c0c10"/>'
-        # Flowing front hair strands across shoulders
-        f'<path d="M{yx - 44},{yy - 10} Q{yx - 38},{yy + 62} {yx - 16},{H} M{yx + 42},{yy - 8} Q{yx + 56},{yy + 58} {yx + 92},{H}" '
-        f'fill="none" stroke="#0c0c10" stroke-width="9" stroke-linecap="round"/>'
-        f"</g>"
-    )
+    if art_b64:
+        defs += """
+<linearGradient id="artFadeX" x1="0" y1="0" x2="1" y2="0">
+  <stop offset="0%" stop-color="#000"/>
+  <stop offset="22%" stop-color="#fff"/>
+  <stop offset="84%" stop-color="#fff"/>
+  <stop offset="100%" stop-color="#000"/>
+</linearGradient>
+<mask id="artMask">
+  <rect x="700" y="0" width="420" height="380" fill="url(#artFadeX)"/>
+</mask>
+"""
+        body += (
+            f'<g mask="url(#artMask)">'
+            f'<image href="data:image/jpeg;base64,{art_b64}" x="700" y="0" width="420" height="380" preserveAspectRatio="xMidYMin slice"/>'
+            f'<rect x="700" y="0" width="420" height="380" fill="{CRIMSON}" opacity="0.08"/>'
+            f"</g>"
+        )
 
     # Vertical kanji (War Devil)
     for i, ch in enumerate("戦争の悪魔"):
