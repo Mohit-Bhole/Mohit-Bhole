@@ -1,4 +1,5 @@
-"""Generates the SVG assets for the profile README (original artwork, no third-party images)."""
+"""Generates the SVG assets for the profile README. The banner embeds assets/owl.jpg (the war devil's owl)."""
+import base64
 import html
 import os
 
@@ -53,38 +54,36 @@ def write(name, content):
 # ---------------------------------------------------------------- banner
 def banner():
     W, H = 1200, 380
+    OX, OW = 760, 340  # owl placement (image is 380px tall)
+    with open(os.path.join(OUT, "owl.jpg"), "rb") as fh:
+        owl_b64 = base64.b64encode(fh.read()).decode("ascii")
     defs = f"""
 <pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse">
   <circle cx="7" cy="7" r="2.4" fill="{RED}"/>
 </pattern>
-<linearGradient id="fade" x1="1" y1="0" x2="0" y2="0">
-  <stop offset="0" stop-color="#fff" stop-opacity="0.55"/>
-  <stop offset="0.7" stop-color="#fff" stop-opacity="0"/>
+<linearGradient id="fade" x1="0" y1="0" x2="1" y2="0">
+  <stop offset="0.25" stop-color="#fff" stop-opacity="0"/>
+  <stop offset="0.46" stop-color="#fff" stop-opacity="0.5"/>
+  <stop offset="0.64" stop-color="#fff" stop-opacity="0"/>
 </linearGradient>
 <mask id="halftone"><rect width="{W}" height="{H}" fill="url(#fade)"/></mask>
-<radialGradient id="lens" cx="50%" cy="50%" r="60%">
-  <stop offset="0" stop-color="{RED}"/>
-  <stop offset="0.55" stop-color="{DEEP}"/>
-  <stop offset="1" stop-color="#1a0004"/>
+<radialGradient id="eyeglow" cx="50%" cy="50%" r="50%">
+  <stop offset="0" stop-color="{RED}" stop-opacity="0.55"/>
+  <stop offset="1" stop-color="{RED}" stop-opacity="0"/>
 </radialGradient>
 """
     body = f'<rect width="{W}" height="{H}" fill="{INK}"/>'
     body += f'<rect width="{W}" height="{H}" fill="url(#dots)" mask="url(#halftone)"/>'
-    # slash behind glasses
-    body += f'<polygon class="flick" points="690,{H} 1010,0 1075,0 765,{H}" fill="{DEEP}"/>'
-    # glasses
-    for cx in (845, 995):
-        body += (
-            f'<circle cx="{cx}" cy="205" r="66" fill="url(#lens)" stroke="{PAPER}" stroke-width="8"/>'
-            f'<ellipse class="pulse" cx="{cx}" cy="205" rx="6" ry="30" fill="{INK}"/>'
-            f'<ellipse cx="{cx - 24}" cy="178" rx="10" ry="6" fill="#fff" opacity="0.55" transform="rotate(-30 {cx - 24} {178})"/>'
-        )
+    # the owl (possessed by the war devil), feathered into the background
     body += (
-        f'<path d="M911,198 Q920,178 929,198" fill="none" stroke="{PAPER}" stroke-width="8" stroke-linecap="round"/>'
-        f'<line x1="779" y1="200" x2="740" y2="188" stroke="{PAPER}" stroke-width="8" stroke-linecap="round"/>'
-        f'<line x1="1061" y1="200" x2="1100" y2="188" stroke="{PAPER}" stroke-width="8" stroke-linecap="round"/>'
-        f'<polyline points="968,150 992,196 978,216 1004,262" fill="none" stroke="#fff" stroke-width="3" opacity="0.9"/>'
+        f'<image x="{OX}" y="0" width="{OW}" height="{H}" '
+        f'preserveAspectRatio="xMidYMid slice" href="data:image/jpeg;base64,{owl_b64}"/>'
     )
+    # slash cuts across the left of the owl, clear of the eyes
+    body += f'<polygon class="flick" points="610,{H} 850,0 915,0 675,{H}" fill="{DEEP}" opacity="0.9"/>'
+    # eye glow (pulses over the spiral eyes)
+    for ex, ey in (OX + 172, 150), (OX + 296, 154):
+        body += f'<circle class="pulse" cx="{ex}" cy="{ey}" r="46" fill="url(#eyeglow)"/>'
     # vertical kanji (war devil)
     for i, ch in enumerate("戦争の悪魔"):
         body += (
@@ -334,3 +333,4 @@ if __name__ == "__main__":
     terminal()
     footer()
     print("assets written to", os.path.abspath(OUT))
+    
