@@ -30,6 +30,11 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_ACTOR: ${{ github.repository_owner }}
         run: python scripts/wallpapers.py
+      - name: Update stickers gallery
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_ACTOR: ${{ github.repository_owner }}
+        run: python scripts/stickers.py
       - name: Commit updated assets and README
         run: |
           git config user.name "github-actions[bot]"

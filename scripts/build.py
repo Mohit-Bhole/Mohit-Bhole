@@ -92,12 +92,6 @@ def banner():
 """
     body = f'<rect width="{W}" height="{H}" fill="url(#skyFade)"/>'
 
-    # Diagonal manga rain streaks across the sky
-    rain_lines = ""
-    for rx in range(440, 1180, 38):
-        rain_lines += f'<line x1="{rx}" y1="-40" x2="{rx - 105}" y2="{H + 40}" stroke="{PAPER}" stroke-width="1" opacity="0.08"/>'
-    body += f'<g>{rain_lines}</g>'
-
     # Bomber planes & falling bombs/nukes in the background
     bombers = [
         (470, 56, 0.75, -14, 0.20),
@@ -127,7 +121,6 @@ def banner():
             f"</g>"
         )
 
-    body += f'<polygon points="705,{H} 985,0 1040,0 765,{H}" fill="{DEEP}" opacity="0.5"/>'
     body += f'<ellipse cx="895" cy="185" rx="200" ry="170" fill="url(#owlAura)"/>'
 
     art_candidates = [
@@ -483,6 +476,7 @@ if __name__ == "__main__":
         ("arsenal", "ARSENAL", "武器"),
         ("missions", "MISSIONS", "任務"),
         ("wallpapers", "WALLPAPER COLLECTION", "壁紙"),
+        ("stickers", "STICKER COLLECTION", "貼紙"),
         ("record", "BATTLE RECORD", "戦績"),
         ("chain", "THE CHAIN", "鎖"),
     ]:
