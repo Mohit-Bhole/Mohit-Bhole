@@ -22,13 +22,7 @@
 
 <img src="assets/h-arsenal.svg" width="100%" alt="Arsenal" />
 
-<div align="center">
-
-<img src="https://skillicons.dev/icons?i=c,cpp,java,python,js,ts,html,css,nextjs,react,tailwind,nodejs&theme=dark" alt="languages and web" />
-<br/>
-<img src="https://skillicons.dev/icons?i=linux,arch,bash,git,github,vscode,neovim,docker,mongodb,postgres,qt,tensorflow&theme=dark" alt="tools" />
-
-</div>
+<img src="assets/arsenal.svg" width="100%" alt="Arsenal: C, C++, Java, Python, JS, TS, HTML5, CSS3, Next.js, React, Tailwind, Node.js, Linux, Arch, Bash, Git, GitHub, VS Code, Neovim, Docker, MongoDB, Postgres, Qt, TensorFlow" />
 
 <img src="assets/h-missions.svg" width="100%" alt="Missions" />
 

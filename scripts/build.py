@@ -26,6 +26,10 @@ CSS = """
 @keyframes epulse{0%,100%{opacity:.85;transform:scale(1)}50%{opacity:1;transform:scale(1.03)}}
 .rain{animation:rain 1.8s linear infinite}
 @keyframes rain{from{transform:translate(0,0)}to{transform:translate(-18px,36px)}}
+.owl{animation:owlBob 3.4s ease-in-out infinite}
+@keyframes owlBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.owl-lid{animation:owlBlink 5s steps(1,end) infinite}
+@keyframes owlBlink{0%,92%,100%{opacity:0}94%,97%{opacity:1}}
 </style>
 """
 
@@ -154,6 +158,30 @@ def banner():
             f'<text x="62" y="{y + 5}" font-family="{FONT_H}" font-size="104" fill="{DEEP}" letter-spacing="4">{txt}</text>'
             f'<text x="56" y="{y}" font-family="{FONT_H}" font-size="104" fill="{PAPER}" letter-spacing="4">{txt}</text>'
         )
+    # Animated War Devil Owl perched on top of MOHIT
+    ox, oy = 338, 94
+    body += (
+        f'<g class="owl" transform-origin="{ox}px {oy}px">'
+        # Tail & dark feathered body
+        f'<path d="M{ox - 12},{oy - 2} L{ox - 24},{oy + 18} L{ox - 6},{oy + 12} Z" fill="#18181f" stroke="{PAPER}" stroke-opacity="0.35" stroke-width="1"/>'
+        f'<ellipse cx="{ox}" cy="{oy - 24}" rx="25" ry="28" fill="#18181f" stroke="{PAPER}" stroke-opacity="0.45" stroke-width="1.5"/>'
+        # Wing feathers
+        f'<path d="M{ox - 22},{oy - 26} Q{ox - 28},{oy - 6} {ox - 12},{oy + 2} Q{ox - 4},{oy - 14} {ox - 14},{oy - 30} Z" fill="#111116" stroke="{CRIMSON}" stroke-opacity="0.6" stroke-width="1.2"/>'
+        f'<path d="M{ox + 22},{oy - 26} Q{ox + 28},{oy - 6} {ox + 12},{oy + 2} Q{ox + 4},{oy - 14} {ox + 14},{oy - 30} Z" fill="#111116" stroke="{CRIMSON}" stroke-opacity="0.6" stroke-width="1.2"/>'
+        # Owl head & ear tufts
+        f'<circle cx="{ox}" cy="{oy - 48}" r="21" fill="#1d1d25" stroke="{PAPER}" stroke-opacity="0.5" stroke-width="1.5"/>'
+        f'<polygon points="{ox - 18},{oy - 58} {ox - 24},{oy - 72} {ox - 8},{oy - 64}" fill="#1d1d25"/>'
+        f'<polygon points="{ox + 18},{oy - 58} {ox + 24},{oy - 72} {ox + 8},{oy - 64}" fill="#1d1d25"/>'
+        # Huge glowing Horsemen owl eyes
+        + horsemen_eye(ox - 8, oy - 48, 8.5, iris=GOLD, ring=CRIMSON, pupil=INK)
+        + horsemen_eye(ox + 8, oy - 48, 8.5, iris=GOLD, ring=CRIMSON, pupil=INK)
+        # Blink eyelids
+        + f'<rect class="owl-lid" x="{ox - 18}" y="{oy - 58}" width="36" height="20" rx="6" fill="#1d1d25"/>'
+        # Beak & talons gripping MOHIT
+        f'<polygon points="{ox - 3},{oy - 42} {ox + 3},{oy - 42} {ox},{oy - 35}" fill="{GOLD}"/>'
+        f'<path d="M{ox - 10},{oy - 1} L{ox - 13},{oy + 5} M{ox - 8},{oy - 1} L{ox - 8},{oy + 6} M{ox + 8},{oy - 1} L{ox + 8},{oy + 6} M{ox + 10},{oy - 1} L{ox + 13},{oy + 5}" stroke="{GOLD}" stroke-width="2" stroke-linecap="round"/>'
+        f"</g>"
+    )
     body += (
         f'<text x="58" y="322" font-family="{FONT_M}" font-size="19" font-weight="700" fill="{GOLD}" letter-spacing="4">'
         f"SYSTEMS · LINUX · ML</text>"
@@ -361,6 +389,44 @@ def terminal():
     write("terminal.svg", svg(W, H, body, extra_css=extra_css))
 
 
+# ---------------------------------------------------------------- arsenal
+def arsenal():
+    """Self-hosted Yoru-themed Arsenal grid (replaces external skillicons.dev)."""
+    W, H = 1200, 176
+    rows = [
+        [
+            ("C", "#A8B9CC"), ("C++", "#00599C"), ("Java", "#ED8B00"), ("Python", "#3776AB"),
+            ("JS", "#F7DF1E"), ("TS", "#3178C6"), ("HTML5", "#E34F26"), ("CSS3", "#1572B6"),
+            ("Next.js", "#EFE6D5"), ("React", "#61DAFB"), ("Tailwind", "#06B6D4"), ("Node.js", "#339933"),
+        ],
+        [
+            ("Linux", "#FCC624"), ("Arch", "#1793D1"), ("Bash", "#4EAA25"), ("Git", "#F05032"),
+            ("GitHub", "#EFE6D5"), ("VS Code", "#007ACC"), ("Neovim", "#57A143"), ("Docker", "#2496ED"),
+            ("MongoDB", "#47A248"), ("Postgres", "#4169E1"), ("Qt", "#41CD52"), ("TensorFlow", "#FF6F00"),
+        ],
+    ]
+    body = f'<rect x="1" y="1" width="{W - 2}" height="{H - 2}" fill="{INK}" stroke="{CRIMSON}" stroke-width="1.5"/>'
+    body += f'<rect x="0" y="0" width="6" height="{H}" fill="{CRIMSON}"/>'
+
+    pad_x = 24
+    gap = 10
+    cols = 12
+    cw = (W - pad_x * 2 - gap * (cols - 1)) / cols
+    ch = 58
+
+    for r_idx, items in enumerate(rows):
+        y = 22 + r_idx * (ch + 16)
+        for c_idx, (name, accent) in enumerate(items):
+            x = pad_x + c_idx * (cw + gap)
+            body += (
+                f'<rect x="{x:.1f}" y="{y}" width="{cw:.1f}" height="{ch}" rx="3" fill="{CARD}" stroke="{CRIMSON}" stroke-opacity="0.45" stroke-width="1"/>'
+                f'<rect x="{x:.1f}" y="{y}" width="{cw:.1f}" height="4" rx="1" fill="{accent}"/>'
+                f'<circle cx="{x + cw / 2:.1f}" cy="{y + 23}" r="5" fill="{accent}"/>'
+                f'<text x="{x + cw / 2:.1f}" y="{y + 45}" text-anchor="middle" font-family="{FONT_M}" font-size="11.5" font-weight="700" fill="{PAPER}">{html.escape(name)}</text>'
+            )
+    write("arsenal.svg", svg(W, H, body))
+
+
 # ---------------------------------------------------------------- footer
 def footer():
     W, H = 1200, 170
@@ -397,6 +463,7 @@ if __name__ == "__main__":
     ]:
         header(slug, en, jp)
     contract()
+    arsenal()
     terminal()
     footer()
     print("assets written to", os.path.abspath(OUT))

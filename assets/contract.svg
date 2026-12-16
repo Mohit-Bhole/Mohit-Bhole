@@ -6,6 +6,10 @@
 @keyframes epulse{0%,100%{opacity:.85;transform:scale(1)}50%{opacity:1;transform:scale(1.03)}}
 .rain{animation:rain 1.8s linear infinite}
 @keyframes rain{from{transform:translate(0,0)}to{transform:translate(-18px,36px)}}
+.owl{animation:owlBob 3.4s ease-in-out infinite}
+@keyframes owlBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.owl-lid{animation:owlBlink 5s steps(1,end) infinite}
+@keyframes owlBlink{0%,92%,100%{opacity:0}94%,97%{opacity:1}}
 </style>
 <defs>
 <pattern id="paperdots" width="10" height="10" patternUnits="userSpaceOnUse">
