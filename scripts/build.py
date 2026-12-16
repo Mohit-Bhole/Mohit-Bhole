@@ -1,4 +1,5 @@
 """Generates the Yoru (War Devil) themed SVG assets for the profile README."""
+import base64
 import html
 import os
 
@@ -76,38 +77,35 @@ def write(name, content):
 
 # ---------------------------------------------------------------- banner
 def banner():
-    W, H = 1200, 400
+    W, H = 1200, 480
     defs = f"""
 <linearGradient id="skyFade" x1="0" y1="0" x2="1" y2="0">
   <stop offset="0%" stop-color="{INK}"/>
-  <stop offset="52%" stop-color="{INK}"/>
-  <stop offset="100%" stop-color="#14141a"/>
+  <stop offset="55%" stop-color="{INK}"/>
+  <stop offset="100%" stop-color="#15151b"/>
 </linearGradient>
-<radialGradient id="owlGlow" cx="50%" cy="50%" r="55%">
-  <stop offset="0%" stop-color="#ffea00" stop-opacity="0.22"/>
-  <stop offset="55%" stop-color="{CRIMSON}" stop-opacity="0.08"/>
-  <stop offset="100%" stop-color="{INK}" stop-opacity="0"/>
-</radialGradient>
-<radialGradient id="yoruGlow" cx="50%" cy="50%" r="55%">
-  <stop offset="0%" stop-color="{CRIMSON}" stop-opacity="0.26"/>
+<radialGradient id="owlAura" cx="50%" cy="42%" r="55%">
+  <stop offset="0%" stop-color="{GOLD}" stop-opacity="0.16"/>
+  <stop offset="55%" stop-color="{CRIMSON}" stop-opacity="0.09"/>
   <stop offset="100%" stop-color="{INK}" stop-opacity="0"/>
 </radialGradient>
 """
     body = f'<rect width="{W}" height="{H}" fill="url(#skyFade)"/>'
 
-    # Diagonal manga rain streaks across the storm
+    # Diagonal manga rain streaks across the sky
     rain_lines = ""
-    for rx in range(430, 1180, 36):
-        rain_lines += f'<line x1="{rx}" y1="-40" x2="{rx - 110}" y2="{H + 40}" stroke="{PAPER}" stroke-width="1" opacity="0.08"/>'
+    for rx in range(440, 1180, 38):
+        rain_lines += f'<line x1="{rx}" y1="-40" x2="{rx - 105}" y2="{H + 40}" stroke="{PAPER}" stroke-width="1" opacity="0.08"/>'
     body += f'<g class="rain">{rain_lines}</g>'
 
-    # Bomber planes & falling nukes in the dark sky
+    # Bomber planes & falling bombs/nukes in the background
     bombers = [
-        (465, 58, 0.78, -14, 0.22),
-        (585, 118, 0.60, -18, 0.17),
-        (690, 44, 0.94, -12, 0.25),
-        (1045, 56, 0.90, -16, 0.25),
-        (1092, 148, 0.64, -12, 0.19),
+        (470, 56, 0.75, -14, 0.20),
+        (585, 118, 0.58, -18, 0.16),
+        (695, 44, 0.92, -12, 0.24),
+        (1045, 58, 0.88, -16, 0.24),
+        (1095, 148, 0.62, -12, 0.18),
+        (730, 210, 0.55, -15, 0.15),
     ]
     for bx, by, sc, rot, op in bombers:
         body += (
@@ -117,10 +115,11 @@ def banner():
             f'<path d="M-13,17 L13,17 L11,22 L-11,22 Z"/>'
             f'<ellipse cx="-4" cy="34" rx="2.2" ry="5" fill="{CRIMSON}" opacity="0.9"/>'
             f'<ellipse cx="5" cy="44" rx="2" ry="4.5" fill="{PAPER}" opacity="0.8"/>'
+            f'<ellipse cx="-2" cy="54" rx="1.8" ry="4" fill="{CRIMSON}" opacity="0.75"/>'
             f"</g>"
         )
 
-    for nx, ny, sc, op in ((645, 92, 0.9, 0.22), (668, 132, 0.75, 0.18), (1030, 112, 0.85, 0.22), (1062, 186, 0.7, 0.18)):
+    for nx, ny, sc, op in ((645, 92, 0.9, 0.22), (668, 128, 0.75, 0.18), (1030, 112, 0.85, 0.22), (1062, 186, 0.7, 0.18)):
         body += (
             f'<g transform="translate({nx},{ny}) scale({sc}) rotate(12)" opacity="{op}">'
             f'<polygon points="-3,-10 3,-10 0,-4" fill="{PAPER}"/>'
@@ -128,67 +127,60 @@ def banner():
             f"</g>"
         )
 
-    # Diagonal crimson manga slash behind the right-side composition
-    body += f'<polygon class="flick" points="705,{H} 985,0 1042,0 765,{H}" fill="{DEEP}" opacity="0.52"/>'
+    body += f'<polygon class="flick" points="705,{H} 985,0 1040,0 765,{H}" fill="{DEEP}" opacity="0.5"/>'
+    body += f'<ellipse cx="895" cy="185" rx="200" ry="170" fill="url(#owlAura)"/>'
 
-    # ── RIGHT SIDE GRAPHIC: Minimalist Negative-Space Owl + Yoru Eyes & Scar ──
-    # 1. Upper: Owl's looming shadow & glowing neon-yellow/crimson Horsemen eyes
-    ox, oy = 888, 108
-    body += f'<ellipse cx="{ox}" cy="{oy}" rx="130" ry="72" fill="url(#owlGlow)"/>'
-    body += (
-        f'<path d="M{ox - 108},{oy + 58} Q{ox - 98},{oy - 48} {ox},{oy - 64} Q{ox + 98},{oy - 48} {ox + 108},{oy + 58} Z" '
-        f'fill="#111116" opacity="0.85"/>'
-        + horsemen_eye(ox - 42, oy - 6, 26, iris="#ffea00", ring=CRIMSON, pupil=INK)
-        + horsemen_eye(ox + 42, oy - 6, 26, iris="#ffea00", ring=CRIMSON, pupil=INK)
-        + f'<rect class="owl-lid" x="{ox - 74}" y="{oy - 36}" width="148" height="60" rx="22" fill="#111116"/>'
-    )
+    art_candidates = [
+        os.path.join(HERE, "..", "assets", "yoru-owl.jpg"),
+        "/home/aizen/.gemini/antigravity/brain/48267a8f-f02f-486c-8ccc-c2705bcd4ef5/.user_uploaded/media_1797440109337_a013f0ca.jpg",
+    ]
+    art_b64 = ""
+    for p in art_candidates:
+        if os.path.exists(p):
+            with open(p, "rb") as f:
+                art_b64 = base64.b64encode(f.read()).decode("ascii")
+            break
 
-    # 2. Lower: Yoru's shadow-framed crimson Horsemen eyes + iconic glowing cross scar
-    yx, yy = 888, 258
-    body += f'<ellipse cx="{yx}" cy="{yy + 10}" rx="140" ry="86" fill="url(#yoruGlow)"/>'
-    # Abstracted sweeping hair shadow framing her eyes (pure high-contrast manga ink)
-    body += (
-        f'<path d="M{yx - 115},{H} Q{yx - 108},{yy - 56} {yx},{yy - 68} Q{yx + 115},{yy - 56} {yx + 158},{H} Z" '
-        f'fill="#0c0c10" stroke="{PAPER}" stroke-opacity="0.16" stroke-width="1.5"/>'
-        # Sharp almond crimson Horsemen eyes emerging from shadow
-        f'<path d="M{yx - 64},{yy} Q{yx - 38},{yy - 22} {yx - 14},{yy} Q{yx - 38},{yy + 18} {yx - 64},{yy} Z" '
-        f'fill="#190508" stroke="{PAPER}" stroke-width="2" opacity="0.95"/>'
-        f'<path d="M{yx + 14},{yy} Q{yx + 38},{yy - 22} {yx + 64},{yy} Q{yx + 38},{yy + 18} {yx + 14},{yy} Z" '
-        f'fill="#190508" stroke="{PAPER}" stroke-width="2" opacity="0.95"/>'
-        + horsemen_eye(yx - 38, yy, 14, iris=CRIMSON, ring="#ff5252", pupil=INK)
-        + horsemen_eye(yx + 38, yy, 14, iris=CRIMSON, ring="#ff5252", pupil=INK)
-        # Yoru's iconic cross-shaped scar (glowing crimson across nose bridge & left cheek)
-        + f'<g stroke="{CRIMSON}" stroke-linecap="round">'
-        f'<path d="M{yx - 76},{yy + 32} Q{yx},{yy + 26} {yx + 76},{yy + 34}" fill="none" stroke-width="4.5" opacity="0.95"/>'
-        f'<path d="M{yx + 46},{yy - 28} L{yx + 34},{yy + 98}" fill="none" stroke-width="4" opacity="0.92"/>'
-        f'<path d="M{yx + 16},{yy + 64} L{yx + 62},{yy + 48}" fill="none" stroke-width="2.8" opacity="0.88"/>'
-        f"</g>"
-    )
+    if art_b64:
+        defs += """
+<linearGradient id="artFadeX" x1="0" y1="0" x2="1" y2="0">
+  <stop offset="0%" stop-color="#000"/>
+  <stop offset="22%" stop-color="#fff"/>
+  <stop offset="84%" stop-color="#fff"/>
+  <stop offset="100%" stop-color="#000"/>
+</linearGradient>
+<mask id="artMask">
+  <rect x="690" y="0" width="420" height="480" fill="url(#artFadeX)"/>
+</mask>
+"""
+        body += (
+            f'<g mask="url(#artMask)">'
+            f'<image href="data:image/jpeg;base64,{art_b64}" x="690" y="0" width="420" height="480" preserveAspectRatio="xMidYMin slice"/>'
+            f'<rect x="690" y="0" width="420" height="480" fill="{CRIMSON}" opacity="0.08"/>'
+            f"</g>"
+        )
 
-    # Vertical kanji (War Devil)
     for i, ch in enumerate("戦争の悪魔"):
         body += (
-            f'<text x="1152" y="{100 + i * 54}" font-family="{FONT_J}" font-size="40" font-weight="700" '
+            f'<text x="1152" y="{120 + i * 62}" font-family="{FONT_J}" font-size="42" font-weight="700" '
             f'fill="{PAPER}" opacity="0.85" text-anchor="middle">{ch}</text>'
         )
 
-    # Clean left typography block
     body += (
-        f'<rect x="56" y="54" width="156" height="30" fill="{CRIMSON}"/>'
-        f'<rect x="56" y="81" width="156" height="3" fill="{GOLD}"/>'
-        f'<text x="68" y="76" font-family="{FONT_M}" font-size="17" font-weight="700" fill="{PAPER}" letter-spacing="3">WAR DEVIL</text>'
+        f'<rect x="56" y="88" width="156" height="30" fill="{CRIMSON}"/>'
+        f'<rect x="56" y="115" width="156" height="3" fill="{GOLD}"/>'
+        f'<text x="68" y="110" font-family="{FONT_M}" font-size="17" font-weight="700" fill="{PAPER}" letter-spacing="3">WAR DEVIL</text>'
     )
-    for txt, y in (("MOHIT", 184), ("BHOLE", 278)):
+    for txt, y in (("MOHIT", 218), ("BHOLE", 316)):
         body += (
-            f'<text x="62" y="{y + 5}" font-family="{FONT_H}" font-size="104" fill="{DEEP}" letter-spacing="4">{txt}</text>'
-            f'<text x="56" y="{y}" font-family="{FONT_H}" font-size="104" fill="{PAPER}" letter-spacing="4">{txt}</text>'
+            f'<text x="62" y="{y + 5}" font-family="{FONT_H}" font-size="108" fill="{DEEP}" letter-spacing="4">{txt}</text>'
+            f'<text x="56" y="{y}" font-family="{FONT_H}" font-size="108" fill="{PAPER}" letter-spacing="4">{txt}</text>'
         )
     body += (
-        f'<text x="58" y="334" font-family="{FONT_M}" font-size="19" font-weight="700" fill="{GOLD}" letter-spacing="4">'
+        f'<text x="58" y="372" font-family="{FONT_M}" font-size="19" font-weight="700" fill="{GOLD}" letter-spacing="4">'
         f"SYSTEMS · LINUX · ML</text>"
     )
 
-    # Top and bottom weaponized spine-blade trim
     body += f'<rect x="0" y="0" width="{W}" height="4" fill="{CRIMSON}"/>'
     body += f'<rect x="0" y="{H - 4}" width="{W}" height="4" fill="{CRIMSON}"/>'
     body += blade_trim(W, 4, up=False)
