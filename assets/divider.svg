@@ -1,11 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 26" width="1200" height="26">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 34" width="1200" height="34">
 <style>
-.chain{animation:slide 1.1s linear infinite}
-.chain-r{animation:slide 1.1s linear infinite reverse}
-@keyframes slide{to{transform:translateX(28px)}}
-.flick{animation:flick 3.2s steps(1,end) infinite}
-@keyframes flick{0%,100%{opacity:.9}46%{opacity:.9}48%{opacity:.25}50%{opacity:.9}52%{opacity:.4}54%{opacity:.9}}
-.pulse{animation:pulse 2.4s ease-in-out infinite}
-@keyframes pulse{0%,100%{opacity:.75}50%{opacity:1}}
+.flick{animation:flick 3.6s steps(1,end) infinite}
+@keyframes flick{0%,100%{opacity:.92}46%{opacity:.92}48%{opacity:.3}50%{opacity:.92}52%{opacity:.45}54%{opacity:.92}}
+.epulse{animation:epulse 2.8s ease-in-out infinite}
+@keyframes epulse{0%,100%{opacity:.85;transform:scale(1)}50%{opacity:1;transform:scale(1.03)}}
+.rain{animation:rain 1.8s linear infinite}
+@keyframes rain{from{transform:translate(0,0)}to{transform:translate(-18px,36px)}}
 </style>
-<defs></defs><rect width="1200" height="26" fill="none"/><rect x="0" y="0" width="1200" height="6" fill="#ff4d1f"/><g class="chain"><path d="M-56,6 L-42.0,20 L-28,6 L-14.0,20 L0,6 L14.0,20 L28,6 L42.0,20 L56,6 L70.0,20 L84,6 L98.0,20 L112,6 L126.0,20 L140,6 L154.0,20 L168,6 L182.0,20 L196,6 L210.0,20 L224,6 L238.0,20 L252,6 L266.0,20 L280,6 L294.0,20 L308,6 L322.0,20 L336,6 L350.0,20 L364,6 L378.0,20 L392,6 L406.0,20 L420,6 L434.0,20 L448,6 L462.0,20 L476,6 L490.0,20 L504,6 L518.0,20 L532,6 L546.0,20 L560,6 L574.0,20 L588,6 L602.0,20 L616,6 L630.0,20 L644,6 L658.0,20 L672,6 L686.0,20 L700,6 L714.0,20 L728,6 L742.0,20 L756,6 L770.0,20 L784,6 L798.0,20 L812,6 L826.0,20 L840,6 L854.0,20 L868,6 L882.0,20 L896,6 L910.0,20 L924,6 L938.0,20 L952,6 L966.0,20 L980,6 L994.0,20 L1008,6 L1022.0,20 L1036,6 L1050.0,20 L1064,6 L1078.0,20 L1092,6 L1106.0,20 L1120,6 L1134.0,20 L1148,6 L1162.0,20 L1176,6 L1190.0,20 L1204,6 L1218.0,20 L1232,6 L1246.0,20 L1260,6 L1260,-22 L-56,-22 Z" fill="#ff4d1f"/></g></svg>
+<defs></defs><rect width="1200" height="34" fill="none"/><line x1="0" y1="17" x2="555" y2="17" stroke="#d92128" stroke-width="3"/><line x1="645" y1="17" x2="1200" y2="17" stroke="#d92128" stroke-width="3"/><line x1="0" y1="21" x2="545" y2="21" stroke="#f5b82e" stroke-width="1" opacity="0.6"/><line x1="655" y1="21" x2="1200" y2="21" stroke="#f5b82e" stroke-width="1" opacity="0.6"/><g class="epulse" style="transform-origin:600px 17px"><circle cx="600" cy="17" r="14" fill="#f5b82e" stroke="#09090b" stroke-width="3"/><circle cx="600" cy="17" r="10.9" fill="none" stroke="#d92128" stroke-width="1.5"/><circle cx="600" cy="17" r="7.8" fill="none" stroke="#09090b" stroke-width="1.2" opacity="0.85"/><circle cx="600" cy="17" r="5.0" fill="#d92128"/><circle cx="600" cy="17" r="2.7" fill="#09090b"/><circle cx="596.1" cy="13.1" r="2.0" fill="#ffffff" opacity="0.85"/></g></svg>

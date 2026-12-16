@@ -1,5 +1,4 @@
-"""Generates the SVG assets for the profile README. The banner embeds assets/owl.jpg (the war devil's owl)."""
-import base64
+"""Generates the Yoru (War Devil) themed SVG assets for the profile README."""
 import html
 import os
 
@@ -7,35 +6,55 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "..", "assets")
 os.makedirs(OUT, exist_ok=True)
 
-RED, DEEP, INK, PAPER = "#ff4d1f", "#b3001b", "#0b0b0b", "#f1e7d0"
+# Yoru (War Devil) palette: pitch ink, crimson scar, Horsemen gold-amber, manga bone
+INK = "#09090b"
+CARD = "#111115"
+CRIMSON = "#d92128"
+DEEP = "#7a0e16"
+GOLD = "#f5b82e"
+PAPER = "#efe6d5"
+
 FONT_H = "Impact, 'Arial Black', 'Helvetica Neue', Arial, sans-serif"
 FONT_M = "'JetBrains Mono','Fira Code','SFMono-Regular',Consolas,'Courier New',monospace"
 FONT_J = "'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP','Noto Sans CJK JP','Meiryo',sans-serif"
 
 CSS = """
 <style>
-.chain{animation:slide 1.1s linear infinite}
-.chain-r{animation:slide 1.1s linear infinite reverse}
-@keyframes slide{to{transform:translateX(28px)}}
-.flick{animation:flick 3.2s steps(1,end) infinite}
-@keyframes flick{0%,100%{opacity:.9}46%{opacity:.9}48%{opacity:.25}50%{opacity:.9}52%{opacity:.4}54%{opacity:.9}}
-.pulse{animation:pulse 2.4s ease-in-out infinite}
-@keyframes pulse{0%,100%{opacity:.75}50%{opacity:1}}
+.flick{animation:flick 3.6s steps(1,end) infinite}
+@keyframes flick{0%,100%{opacity:.92}46%{opacity:.92}48%{opacity:.3}50%{opacity:.92}52%{opacity:.45}54%{opacity:.92}}
+.epulse{animation:epulse 2.8s ease-in-out infinite}
+@keyframes epulse{0%,100%{opacity:.85;transform:scale(1)}50%{opacity:1;transform:scale(1.03)}}
+.rain{animation:rain 1.8s linear infinite}
+@keyframes rain{from{transform:translate(0,0)}to{transform:translate(-18px,36px)}}
 </style>
 """
 
 
-def teeth(width, base, h, p, up, fill=RED, cls="chain"):
-    """Chainsaw-tooth strip along y=base. up=True -> teeth point up (strip below base)."""
-    tip = base - h if up else base + h
-    outer = base + h * 2 if up else base - h * 2
-    x = -p * 2
-    d = f"M{x},{base}"
-    while x < width + p * 2:
-        d += f" L{x + p / 2},{tip} L{x + p},{base}"
-        x += p
-    d += f" L{x},{outer} L{-p * 2},{outer} Z"
-    return f'<g class="{cls}"><path d="{d}" fill="{fill}"/></g>'
+def horsemen_eye(cx, cy, r, iris=GOLD, ring=CRIMSON, pupil=INK):
+    """Yoru / War Devil concentric ringed Horsemen eye."""
+    return (
+        f'<g class="epulse" style="transform-origin:{cx}px {cy}px">'
+        f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="{iris}" stroke="{INK}" stroke-width="3"/>'
+        f'<circle cx="{cx}" cy="{cy}" r="{r * 0.78:.1f}" fill="none" stroke="{ring}" stroke-width="{max(1.5, r * 0.08):.1f}"/>'
+        f'<circle cx="{cx}" cy="{cy}" r="{r * 0.56:.1f}" fill="none" stroke="{INK}" stroke-width="{max(1.2, r * 0.06):.1f}" opacity="0.85"/>'
+        f'<circle cx="{cx}" cy="{cy}" r="{r * 0.36:.1f}" fill="{ring}"/>'
+        f'<circle cx="{cx}" cy="{cy}" r="{r * 0.19:.1f}" fill="{pupil}"/>'
+        f'<circle cx="{cx - r * 0.28:.1f}" cy="{cy - r * 0.28:.1f}" r="{max(2, r * 0.11):.1f}" fill="#ffffff" opacity="0.85"/>'
+        f"</g>"
+    )
+
+
+def blade_trim(width, y, up=False):
+    """Sleek weaponized spine-blade border along y."""
+    step = 48
+    h = 10
+    tip = y - h if up else y + h
+    base = y + 3 if up else y - 3
+    d = f"M0,{base}"
+    for x in range(0, width, step):
+        d += f" L{x + step * 0.65:.1f},{base} L{x + step * 0.85:.1f},{tip} L{x + step},{base}"
+    d += f" L{width},{base} Z"
+    return f'<path d="{d}" fill="{CRIMSON}" opacity="0.9"/>'
 
 
 def svg(w, h, body, defs="", extra_css=""):
@@ -54,46 +73,81 @@ def write(name, content):
 # ---------------------------------------------------------------- banner
 def banner():
     W, H = 1200, 380
-    OX, OW = 760, 340  # owl placement (image is 380px tall)
-    with open(os.path.join(OUT, "owl.jpg"), "rb") as fh:
-        owl_b64 = base64.b64encode(fh.read()).decode("ascii")
     defs = f"""
-<pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse">
-  <circle cx="7" cy="7" r="2.4" fill="{RED}"/>
+<pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse">
+  <circle cx="6" cy="6" r="1.9" fill="{CRIMSON}"/>
 </pattern>
-<linearGradient id="fade" x1="0" y1="0" x2="1" y2="0">
-  <stop offset="0.25" stop-color="#fff" stop-opacity="0"/>
-  <stop offset="0.46" stop-color="#fff" stop-opacity="0.5"/>
-  <stop offset="0.64" stop-color="#fff" stop-opacity="0"/>
+<linearGradient id="fade" x1="1" y1="0" x2="0" y2="0">
+  <stop offset="0" stop-color="#fff" stop-opacity="0.45"/>
+  <stop offset="0.65" stop-color="#fff" stop-opacity="0"/>
 </linearGradient>
 <mask id="halftone"><rect width="{W}" height="{H}" fill="url(#fade)"/></mask>
-<radialGradient id="eyeglow" cx="50%" cy="50%" r="50%">
-  <stop offset="0" stop-color="{RED}" stop-opacity="0.55"/>
-  <stop offset="1" stop-color="{RED}" stop-opacity="0"/>
+<radialGradient id="eyeGlow" cx="50%" cy="50%" r="55%">
+  <stop offset="0%" stop-color="{GOLD}" stop-opacity="0.32"/>
+  <stop offset="55%" stop-color="{CRIMSON}" stop-opacity="0.14"/>
+  <stop offset="100%" stop-color="{INK}" stop-opacity="0"/>
+</radialGradient>
+<radialGradient id="irisGrad" cx="50%" cy="50%" r="55%">
+  <stop offset="0%" stop-color="{GOLD}"/>
+  <stop offset="65%" stop-color="#e07b1a"/>
+  <stop offset="100%" stop-color="{CRIMSON}"/>
 </radialGradient>
 """
     body = f'<rect width="{W}" height="{H}" fill="{INK}"/>'
     body += f'<rect width="{W}" height="{H}" fill="url(#dots)" mask="url(#halftone)"/>'
-    # the owl (possessed by the war devil), feathered into the background
+
+    # Diagonal manga rain streaks on the right
+    rain_lines = ""
+    for rx in range(660, 1180, 42):
+        rain_lines += f'<line x1="{rx}" y1="-40" x2="{rx - 95}" y2="{H + 40}" stroke="{PAPER}" stroke-width="1" opacity="0.09"/>'
+    body += f'<g class="rain">{rain_lines}</g>'
+
+    # Subtle bomber silhouettes (Yoru + Owl reference)
+    for bx, by, sc in ((735, 62, 0.9), (985, 48, 0.72), (1055, 112, 0.55)):
+        body += (
+            f'<g transform="translate({bx},{by}) scale({sc}) rotate(-14)" opacity="0.28" fill="{PAPER}">'
+            f'<path d="M-26,0 L26,0 L30,3 L26,6 L-26,6 Z"/>'
+            f'<path d="M-4,-18 L4,-18 L7,22 L-7,22 Z"/>'
+            f'<path d="M-12,16 L12,16 L10,21 L-10,21 Z"/>'
+            f"</g>"
+        )
+
+    # Crimson slash behind Yoru's eyes
+    body += f'<polygon class="flick" points="695,{H} 990,0 1045,0 755,{H}" fill="{DEEP}" opacity="0.65"/>'
+
+    # Ambient eye glow
+    body += f'<ellipse cx="890" cy="200" rx="220" ry="135" fill="url(#eyeGlow)"/>'
+
+    # Yoru's twin concentric Horsemen eyes (golden-amber + crimson rings)
+    # Left eye (slightly angled almond frame)
+    for cx, cy in ((808, 198), (976, 198)):
+        body += (
+            f'<path d="M{cx - 64},{cy} Q{cx},{cy - 54} {cx + 64},{cy} Q{cx},{cy + 52} {cx - 64},{cy} Z" '
+            f'fill="#160709" stroke="{PAPER}" stroke-width="2.5" opacity="0.95"/>'
+        )
+        body += horsemen_eye(cx, cy, 42, iris="url(#irisGrad)", ring=CRIMSON, pupil=INK)
+
+    # Yoru's iconic cross-shaped facial scar (nose bridge + left cheek slash)
     body += (
-        f'<image x="{OX}" y="0" width="{OW}" height="{H}" '
-        f'preserveAspectRatio="xMidYMid slice" href="data:image/jpeg;base64,{owl_b64}"/>'
+        f'<g stroke="{CRIMSON}" stroke-linecap="round">'
+        f'<path d="M742,238 Q845,232 948,238 L1046,246" fill="none" stroke-width="5" opacity="0.95"/>'
+        f'<path d="M976,144 L962,318" fill="none" stroke-width="4.5" opacity="0.9"/>'
+        f'<path d="M944,274 L988,256" fill="none" stroke-width="3" opacity="0.85"/>'
+        f"</g>"
     )
-    # slash cuts across the left of the owl, clear of the eyes
-    body += f'<polygon class="flick" points="610,{H} 850,0 915,0 675,{H}" fill="{DEEP}" opacity="0.9"/>'
-    # eye glow (pulses over the spiral eyes)
-    for ex, ey in (OX + 172, 150), (OX + 296, 154):
-        body += f'<circle class="pulse" cx="{ex}" cy="{ey}" r="46" fill="url(#eyeglow)"/>'
-    # vertical kanji (war devil)
+
+    # Vertical kanji (War Devil)
     for i, ch in enumerate("戦争の悪魔"):
         body += (
             f'<text x="1152" y="{95 + i * 52}" font-family="{FONT_J}" font-size="40" font-weight="700" '
             f'fill="{PAPER}" opacity="0.85" text-anchor="middle">{ch}</text>'
         )
-    # text block
+
+    # Left typography block
     body += (
-        f'<rect x="56" y="48" width="152" height="30" fill="{RED}"/>'
-        f'<text x="68" y="70" font-family="{FONT_M}" font-size="17" font-weight="700" fill="{INK}" letter-spacing="3">WAR DEVIL</text>'
+        f'<rect x="56" y="48" width="156" height="30" fill="{CRIMSON}"/>'
+        f'<rect x="56" y="75" width="156" height="3" fill="{GOLD}"/>'
+        f'<text x="68" y="70" font-family="{FONT_M}" font-size="17" font-weight="700" fill="{PAPER}" letter-spacing="3">WAR DEVIL</text>'
     )
     for txt, y in (("MOHIT", 175), ("BHOLE", 268)):
         body += (
@@ -101,26 +155,29 @@ def banner():
             f'<text x="56" y="{y}" font-family="{FONT_H}" font-size="104" fill="{PAPER}" letter-spacing="4">{txt}</text>'
         )
     body += (
-        f'<text x="58" y="322" font-family="{FONT_M}" font-size="19" font-weight="700" fill="{RED}" letter-spacing="4">'
+        f'<text x="58" y="322" font-family="{FONT_M}" font-size="19" font-weight="700" fill="{GOLD}" letter-spacing="4">'
         f"SYSTEMS · LINUX · ML</text>"
     )
-    # chains
-    body += teeth(W, 0, 16, 28, up=False)
-    body += teeth(W, H, 16, 28, up=True, cls="chain-r")
+
+    # Top and bottom weaponized spine-blade trim
+    body += f'<rect x="0" y="0" width="{W}" height="4" fill="{CRIMSON}"/>'
+    body += f'<rect x="0" y="{H - 4}" width="{W}" height="4" fill="{CRIMSON}"/>'
+    body += blade_trim(W, 4, up=False)
+    body += blade_trim(W, H - 4, up=True)
     write("banner.svg", svg(W, H, body, defs))
 
 
 # ---------------------------------------------------------------- typing animation
 def typing():
-    """Self-hosted animated tagline replacing readme-typing-svg."""
+    """Self-hosted animated tagline."""
     W, H = 720, 44
     lines = [
         "Devil hunter. Bug hunter.",
-        "Linux x Systems",
+        "Cyber Security x Linux x Systems x ML",
         "Linux fanboy. Asa Mitaka.",
         "Learning by doing, breaking, improving.",
     ]
-    dur = 16  # total cycle seconds (4s per line)
+    dur = 16
     extra_css = (
         f".tline{{opacity:0;animation:tcycle {dur}s ease-in-out infinite}}"
         f"@keyframes tcycle{{0%,3%{{opacity:0;transform:translateY(6px)}}"
@@ -133,7 +190,7 @@ def typing():
         esc = html.escape(line)
         body += (
             f'<text class="tline" x="360" y="29" text-anchor="middle" '
-            f'font-family="{FONT_M}" font-size="22" font-weight="700" fill="{RED}" '
+            f'font-family="{FONT_M}" font-size="22" font-weight="700" fill="{GOLD}" '
             f'style="animation-delay:{delay}s">{esc}</text>'
         )
     write("typing.svg", svg(W, H, body, extra_css=extra_css))
@@ -141,27 +198,32 @@ def typing():
 
 # ---------------------------------------------------------------- badges
 def badge(slug, left, right):
-    """Self-hosted for-the-badge style SVG."""
+    """Self-hosted for-the-badge style SVG in Yoru's palette."""
     lw = max(72, len(left) * 11 + 24)
     rw = max(72, len(right) * 11 + 24)
     W, H = lw + rw, 30
     body = (
-        f'<rect width="{lw}" height="{H}" fill="{INK}"/>'
-        f'<rect x="{lw}" width="{rw}" height="{H}" fill="{RED}"/>'
+        f'<rect width="{lw}" height="{H}" fill="{CARD}"/>'
+        f'<rect x="{lw}" width="{rw}" height="{H}" fill="{CRIMSON}"/>'
+        f'<rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" fill="none" stroke="{GOLD}" stroke-opacity="0.45" stroke-width="1"/>'
         f'<text x="{lw / 2}" y="20" text-anchor="middle" font-family="{FONT_M}" '
         f'font-size="12" font-weight="700" fill="{PAPER}" letter-spacing="1.5">{html.escape(left)}</text>'
         f'<text x="{lw + rw / 2}" y="20" text-anchor="middle" font-family="{FONT_M}" '
-        f'font-size="12" font-weight="700" fill="{INK}" letter-spacing="1.5">{html.escape(right)}</text>'
+        f'font-size="12" font-weight="700" fill="{PAPER}" letter-spacing="1.5">{html.escape(right)}</text>'
     )
     write(f"badge-{slug}.svg", svg(W, H, body))
 
 
 # ---------------------------------------------------------------- divider
 def divider():
-    W, H = 1200, 26
+    """Yoru scar & Horsemen eye divider."""
+    W, H = 1200, 34
     body = f'<rect width="{W}" height="{H}" fill="none"/>'
-    body += f'<rect x="0" y="0" width="{W}" height="6" fill="{RED}"/>'
-    body += teeth(W, 6, 14, 28, up=False)
+    body += f'<line x1="0" y1="17" x2="555" y2="17" stroke="{CRIMSON}" stroke-width="3"/>'
+    body += f'<line x1="645" y1="17" x2="{W}" y2="17" stroke="{CRIMSON}" stroke-width="3"/>'
+    body += f'<line x1="0" y1="21" x2="545" y2="21" stroke="{GOLD}" stroke-width="1" opacity="0.6"/>'
+    body += f'<line x1="655" y1="21" x2="{W}" y2="21" stroke="{GOLD}" stroke-width="1" opacity="0.6"/>'
+    body += horsemen_eye(600, 17, 14, iris=GOLD, ring=CRIMSON, pupil=INK)
     write("divider.svg", svg(W, H, body))
 
 
@@ -169,12 +231,14 @@ def divider():
 def header(slug, en, jp):
     W, H = 1200, 70
     body = f'<rect width="{W}" height="{H}" fill="{INK}"/>'
-    body += f'<polygon points="0,0 230,0 196,{H} 0,{H}" fill="{RED}"/>'
+    body += f'<polygon points="0,0 232,0 196,{H} 0,{H}" fill="{CRIMSON}"/>'
+    body += f'<line x1="232" y1="0" x2="196" y2="{H}" stroke="{GOLD}" stroke-width="2.5"/>'
     body += (
-        f'<text x="30" y="49" font-family="{FONT_J}" font-size="36" font-weight="900" fill="{INK}">{jp}</text>'
+        f'<text x="30" y="49" font-family="{FONT_J}" font-size="36" font-weight="900" fill="{PAPER}">{jp}</text>'
         f'<text x="262" y="49" font-family="{FONT_H}" font-size="38" fill="{PAPER}" letter-spacing="7">{en}</text>'
     )
-    body += f'<rect x="0" y="{H - 4}" width="{W}" height="4" fill="{DEEP}"/>'
+    body += horsemen_eye(W - 44, 35, 16, iris=GOLD, ring=CRIMSON, pupil=INK)
+    body += f'<rect x="0" y="{H - 3}" width="{W}" height="3" fill="{CRIMSON}"/>'
     write(f"h-{slug}.svg", svg(W, H, body))
 
 
@@ -197,11 +261,11 @@ def contract():
 """
     body = f'<rect width="{W}" height="{H}" fill="{PAPER}"/><rect width="{W}" height="{H}" fill="url(#paperdots)"/>'
     body += f'<rect x="8" y="8" width="{W - 16}" height="{H - 16}" fill="none" stroke="{INK}" stroke-width="6"/>'
-    body += f'<rect x="22" y="22" width="{W - 44}" height="{H - 44}" fill="none" stroke="{DEEP}" stroke-width="2" stroke-dasharray="10 6"/>'
+    body += f'<rect x="22" y="22" width="{W - 44}" height="{H - 44}" fill="none" stroke="{CRIMSON}" stroke-width="2" stroke-dasharray="10 6"/>'
     body += f'<rect x="8" y="8" width="{W - 16}" height="64" fill="{INK}"/>'
     body += (
         f'<text x="50" y="54" font-family="{FONT_H}" font-size="34" fill="{PAPER}" letter-spacing="6">DEVIL HUNTER CONTRACT</text>'
-        f'<text x="{W - 50}" y="54" font-family="{FONT_J}" font-size="34" font-weight="900" fill="{RED}" text-anchor="end">契約書</text>'
+        f'<text x="{W - 50}" y="54" font-family="{FONT_J}" font-size="34" font-weight="900" fill="{GOLD}" text-anchor="end">契約書</text>'
     )
     y = 118
     for label, val in rows:
@@ -211,13 +275,14 @@ def contract():
             f'<text x="330" y="{y}" font-family="{FONT_M}" font-size="21" fill="{INK}">{html.escape(val)}</text>'
         )
         y += 33
-    # stamp
+    # Yoru Horsemen Eye + Approved Stamp
     body += (
-        f'<g transform="rotate(-14 1030 215)" opacity="0.88">'
-        f'<circle cx="1030" cy="215" r="82" fill="none" stroke="{DEEP}" stroke-width="7"/>'
-        f'<circle cx="1030" cy="215" r="68" fill="none" stroke="{DEEP}" stroke-width="2"/>'
-        f'<text x="1030" y="212" font-family="{FONT_H}" font-size="30" fill="{DEEP}" text-anchor="middle" letter-spacing="3">APPROVED</text>'
-        f'<text x="1030" y="248" font-family="{FONT_J}" font-size="30" font-weight="900" fill="{DEEP}" text-anchor="middle">承認</text>'
+        f'<g transform="rotate(-14 1030 210)" opacity="0.88">'
+        f'<circle cx="1030" cy="210" r="82" fill="none" stroke="{CRIMSON}" stroke-width="6"/>'
+        f'<circle cx="1030" cy="210" r="68" fill="none" stroke="{CRIMSON}" stroke-width="2"/>'
+        f'<circle cx="1030" cy="210" r="54" fill="none" stroke="{GOLD}" stroke-width="1.5" opacity="0.7"/>'
+        f'<text x="1030" y="207" font-family="{FONT_H}" font-size="30" fill="{CRIMSON}" text-anchor="middle" letter-spacing="3">APPROVED</text>'
+        f'<text x="1030" y="243" font-family="{FONT_J}" font-size="30" font-weight="900" fill="{CRIMSON}" text-anchor="middle">承認</text>'
         f"</g>"
     )
     body += (
@@ -229,7 +294,7 @@ def contract():
 
 # ---------------------------------------------------------------- terminal
 def terminal():
-    """Animated Chainsaw Man themed terminal as username asamitaka."""
+    """Animated Yoru-themed terminal as username asamitaka."""
     W, H = 1200, 420
     extra_css = (
         ".tstep{opacity:0;animation:trev 0.4s ease-out forwards}"
@@ -238,23 +303,22 @@ def terminal():
         "@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}"
     )
     prompt = (
-        f'<tspan fill="{RED}" font-weight="700">asamitaka@archlinux</tspan>'
+        f'<tspan fill="{GOLD}" font-weight="700">asamitaka@archlinux</tspan>'
         f'<tspan fill="{PAPER}">:~</tspan>'
-        f'<tspan fill="{RED}" font-weight="700">$ </tspan>'
+        f'<tspan fill="{CRIMSON}" font-weight="700">$ </tspan>'
     )
 
-    body = f'<rect x="1" y="1" width="{W - 2}" height="{H - 2}" fill="{INK}" stroke="{RED}" stroke-width="2"/>'
-    body += f'<rect x="0" y="0" width="7" height="{H}" fill="{RED}"/>'
-    # Top title bar
+    body = f'<rect x="1" y="1" width="{W - 2}" height="{H - 2}" fill="{INK}" stroke="{CRIMSON}" stroke-width="2"/>'
+    body += f'<rect x="0" y="0" width="7" height="{H}" fill="{CRIMSON}"/>'
     body += (
-        f'<rect x="2" y="2" width="{W - 4}" height="38" fill="#141414"/>'
-        f'<line x1="2" y1="40" x2="{W - 2}" y2="40" stroke="{RED}" stroke-opacity="0.4" stroke-width="1"/>'
-        f'<circle cx="28" cy="21" r="6" fill="{RED}"/>'
-        f'<circle cx="48" cy="21" r="6" fill="{DEEP}"/>'
+        f'<rect x="2" y="2" width="{W - 4}" height="38" fill="{CARD}"/>'
+        f'<line x1="2" y1="40" x2="{W - 2}" y2="40" stroke="{CRIMSON}" stroke-opacity="0.45" stroke-width="1"/>'
+        f'<circle cx="28" cy="21" r="6" fill="{CRIMSON}"/>'
+        f'<circle cx="48" cy="21" r="6" fill="{GOLD}"/>'
         f'<circle cx="68" cy="21" r="6" fill="{PAPER}" opacity="0.8"/>'
         f'<text x="600" y="26" text-anchor="middle" font-family="{FONT_M}" font-size="14" font-weight="700" fill="{PAPER}" letter-spacing="2">asamitaka@archlinux — zsh</text>'
-        f'<rect x="{W - 134}" y="9" width="114" height="24" fill="{RED}"/>'
-        f'<text x="{W - 77}" y="25" text-anchor="middle" font-family="{FONT_M}" font-size="12" font-weight="700" fill="{INK}" letter-spacing="1">WAR DEVIL</text>'
+        f'<rect x="{W - 134}" y="9" width="114" height="24" fill="{CRIMSON}"/>'
+        f'<text x="{W - 77}" y="25" text-anchor="middle" font-family="{FONT_M}" font-size="12" font-weight="700" fill="{PAPER}" letter-spacing="1">WAR DEVIL</text>'
     )
 
     repo_rows = [
@@ -272,7 +336,7 @@ def terminal():
         (2.8, 296, f'{prompt}<tspan fill="{PAPER}">uname -a</tspan>'),
         (3.2, 322, f'<tspan fill="{PAPER}">Linux archlinux 6.12-zen #1 SMP PREEMPT_DYNAMIC x86_64 GNU/Linux</tspan>'),
         (3.7, 358, f'{prompt}<tspan fill="{PAPER}">cat motto.txt</tspan>'),
-        (4.1, 384, f'<tspan fill="{PAPER}">Live freely, death is better than being a slave to your preconceived notions</tspan>'),
+        (4.1, 384, f'<tspan fill="{PAPER}">Live freely, death is better than being slave to a system</tspan>'),
     ]
     for delay, y, content in lines:
         body += (
@@ -287,13 +351,12 @@ def terminal():
             f'<tspan x="28">{cols[0]}</tspan>'
             f'<tspan x="410">{cols[1]}</tspan>'
             f'<tspan x="792">{cols[2]}</tspan>'
-            f'</text>'
+            f"</text>"
         )
 
-    # Active prompt + blinking cursor
     body += (
         f'<text class="tstep" x="28" y="408" font-family="{FONT_M}" font-size="16" fill="{PAPER}" '
-        f'style="animation-delay:4.5s">{prompt}<tspan class="cur" fill="{RED}">█</tspan></text>'
+        f'style="animation-delay:4.5s">{prompt}<tspan class="cur" fill="{GOLD}">█</tspan></text>'
     )
     write("terminal.svg", svg(W, H, body, extra_css=extra_css))
 
@@ -302,14 +365,18 @@ def terminal():
 def footer():
     W, H = 1200, 170
     body = f'<rect width="{W}" height="{H}" fill="{INK}"/>'
+    body += horsemen_eye(110, 85, 32, iris=GOLD, ring=CRIMSON, pupil=INK)
+    body += horsemen_eye(W - 110, 85, 32, iris=GOLD, ring=CRIMSON, pupil=INK)
     body += (
-        f'<text x="605" y="95" font-family="{FONT_H}" font-size="52" fill="{DEEP}" text-anchor="middle" letter-spacing="5">99% BUG EXTERMINATION RATE.</text>'
-        f'<text x="600" y="90" font-family="{FONT_H}" font-size="52" fill="{PAPER}" text-anchor="middle" letter-spacing="5">99% BUG EXTERMINATION RATE.</text>'
-        f'<text x="600" y="128" font-family="{FONT_M}" font-size="17" font-weight="700" fill="{RED}" text-anchor="middle" letter-spacing="5">'
+        f'<text x="605" y="95" font-family="{FONT_H}" font-size="50" fill="{DEEP}" text-anchor="middle" letter-spacing="5">99% BUG EXTERMINATION RATE.</text>'
+        f'<text x="600" y="90" font-family="{FONT_H}" font-size="50" fill="{PAPER}" text-anchor="middle" letter-spacing="5">99% BUG EXTERMINATION RATE.</text>'
+        f'<text x="600" y="128" font-family="{FONT_M}" font-size="17" font-weight="700" fill="{GOLD}" text-anchor="middle" letter-spacing="5">'
         f"KEEP BUILDING · KEEP BREAKING · KEEP SHIPPING</text>"
     )
-    body += teeth(W, 0, 16, 28, up=False)
-    body += teeth(W, H, 16, 28, up=True, cls="chain-r")
+    body += f'<rect x="0" y="0" width="{W}" height="4" fill="{CRIMSON}"/>'
+    body += f'<rect x="0" y="{H - 4}" width="{W}" height="4" fill="{CRIMSON}"/>'
+    body += blade_trim(W, 4, up=False)
+    body += blade_trim(W, H - 4, up=True)
     write("footer.svg", svg(W, H, body))
 
 
@@ -333,4 +400,3 @@ if __name__ == "__main__":
     terminal()
     footer()
     print("assets written to", os.path.abspath(OUT))
-    

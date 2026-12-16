@@ -13,7 +13,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "..", "assets")
 os.makedirs(OUT, exist_ok=True)
 
-RED, DEEP, INK, PAPER, MUTED = "#FF4D1F", "#B3001B", "#0B0B0B", "#F1E7D0", "#888888"
+RED, DEEP, INK, PAPER, GOLD, MUTED = "#D92128", "#7A0E16", "#09090B", "#EFE6D5", "#F5B82E", "#8C8478"
 FONT_M = "'JetBrains Mono','Fira Code','SFMono-Regular',Consolas,'Courier New',monospace"
 FONT_S = "'Segoe UI',Ubuntu,'Helvetica Neue',Arial,sans-serif"
 
@@ -245,7 +245,7 @@ def render_stats(data):
     ]
     body = f'<rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" fill="{INK}" stroke="{RED}" stroke-width="1.5"/>'
     body += f'<rect x="0" y="0" width="6" height="{H}" fill="{RED}"/>'
-    body += f'<text x="28" y="38" font-family="{FONT_S}" font-size="20" font-weight="700" fill="{RED}">Mohit Bhole\'s GitHub Stats</text>'
+    body += f'<text x="28" y="38" font-family="{FONT_S}" font-size="20" font-weight="700" fill="{GOLD}">Mohit Bhole\'s GitHub Stats</text>'
     y = 74
     for label, val in rows:
         body += (
@@ -259,9 +259,10 @@ def render_stats(data):
     circ = 2 * 3.14159 * r
     dash = circ * 0.78
     body += (
-        f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="#26120c" stroke-width="7"/>'
-        f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{RED}" stroke-width="7" '
+        f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="#220c10" stroke-width="7"/>'
+        f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{GOLD}" stroke-width="7" '
         f'stroke-dasharray="{dash:.1f} {circ:.1f}" stroke-linecap="round" transform="rotate(-90 {cx} {cy})"/>'
+        f'<circle cx="{cx}" cy="{cy}" r="{r - 9}" fill="none" stroke="{RED}" stroke-width="1.5" opacity="0.7"/>'
         f'<text x="{cx}" y="{cy + 10}" text-anchor="middle" font-family="{FONT_S}" font-size="30" font-weight="800" fill="{PAPER}">{rank}</text>'
     )
     write("stats.svg", f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">{body}</svg>')
@@ -320,10 +321,11 @@ def render_streak(data):
     # Center: Current Streak
     cx, cy = 295, 76
     body += (
-        f'<circle cx="{cx}" cy="{cy}" r="38" fill="none" stroke="{RED}" stroke-width="5.5"/>'
+        f'<circle cx="{cx}" cy="{cy}" r="38" fill="none" stroke="{GOLD}" stroke-width="5.5"/>'
+        f'<circle cx="{cx}" cy="{cy}" r="29" fill="none" stroke="{RED}" stroke-width="1.5" opacity="0.75"/>'
         f'<path d="M{cx},{cy - 48} C{cx + 9},{cy - 35} {cx - 6},{cy - 31} {cx},{cy - 23}" fill="none" stroke="{RED}" stroke-width="3" stroke-linecap="round"/>'
         f'<text x="{cx}" y="{cy + 10}" text-anchor="middle" font-family="{FONT_S}" font-size="28" font-weight="700" fill="{PAPER}">{cur}</text>'
-        f'<text x="{cx}" y="140" text-anchor="middle" font-family="{FONT_S}" font-size="15" font-weight="700" fill="{RED}">Current Streak</text>'
+        f'<text x="{cx}" y="140" text-anchor="middle" font-family="{FONT_S}" font-size="15" font-weight="700" fill="{GOLD}">Current Streak</text>'
         f'<text x="{cx}" y="164" text-anchor="middle" font-family="{FONT_S}" font-size="12" fill="{MUTED}">'
         f'{fmt_date(cur_range[0]) if cur else "No active streak"}</text>'
     )
@@ -365,7 +367,7 @@ def render_activity_graph(data):
 </linearGradient>
 """
     body = f'<rect width="{W}" height="{H}" fill="{INK}"/>'
-    body += f'<text x="{W / 2}" y="34" text-anchor="middle" font-family="{FONT_S}" font-size="18" font-weight="700" fill="{RED}">Mohit Bhole\'s Contribution Graph</text>'
+    body += f'<text x="{W / 2}" y="34" text-anchor="middle" font-family="{FONT_S}" font-size="18" font-weight="700" fill="{GOLD}">Mohit Bhole\'s Contribution Graph</text>'
 
     # Grid lines
     for step in range(5):
@@ -409,9 +411,9 @@ def render_pins(data):
         body += f'<text x="{W - 14}" y="22" text-anchor="end" font-family="{FONT_M}" font-size="11" font-weight="700" fill="{PAPER}" opacity="0.85">M-0{idx}</text>'
         # Repo icon + title
         body += (
-            f'<rect x="24" y="23" width="13" height="16" rx="2" fill="none" stroke="{RED}" stroke-width="1.8"/>'
-            f'<line x1="27" y1="28" x2="34" y2="28" stroke="{RED}" stroke-width="1.5"/>'
-            f'<text x="46" y="37" font-family="{FONT_S}" font-size="20" font-weight="700" fill="{RED}">{html.escape(repo_name)}</text>'
+            f'<rect x="24" y="23" width="13" height="16" rx="2" fill="none" stroke="{GOLD}" stroke-width="1.8"/>'
+            f'<line x1="27" y1="28" x2="34" y2="28" stroke="{GOLD}" stroke-width="1.5"/>'
+            f'<text x="46" y="37" font-family="{FONT_S}" font-size="20" font-weight="700" fill="{GOLD}">{html.escape(repo_name)}</text>'
         )
         # Description
         for i, ln in enumerate(lines):
@@ -428,7 +430,8 @@ def render_pins(data):
         bx, by, bw, bh = W - 126, 128, 106, 32
         body += (
             f'<polygon points="{bx},{by} {bx + bw},{by} {bx + bw - 8},{by + bh} {bx - 8},{by + bh}" fill="{RED}"/>'
-            f'<text x="{bx + bw / 2 - 4}" y="{by + 21}" text-anchor="middle" font-family="{FONT_M}" font-size="12" font-weight="700" fill="{INK}" letter-spacing="1">OPEN →</text>'
+            f'<line x1="{bx - 8}" y1="{by + bh}" x2="{bx + bw - 8}" y2="{by + bh}" stroke="{GOLD}" stroke-width="2"/>'
+            f'<text x="{bx + bw / 2 - 4}" y="{by + 21}" text-anchor="middle" font-family="{FONT_M}" font-size="12" font-weight="700" fill="{PAPER}" letter-spacing="1">OPEN →</text>'
         )
         write(fname, f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">{body}</svg>')
 
