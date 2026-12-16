@@ -77,7 +77,7 @@ def write(name, content):
 
 # ---------------------------------------------------------------- banner
 def banner():
-    W, H = 1200, 380
+    W, H = 1200, 480
     defs = f"""
 <linearGradient id="skyFade" x1="0" y1="0" x2="1" y2="0">
   <stop offset="0%" stop-color="{INK}"/>
@@ -158,36 +158,36 @@ def banner():
   <stop offset="100%" stop-color="#000"/>
 </linearGradient>
 <mask id="artMask">
-  <rect x="700" y="0" width="420" height="380" fill="url(#artFadeX)"/>
+  <rect x="690" y="0" width="420" height="480" fill="url(#artFadeX)"/>
 </mask>
 """
         body += (
             f'<g mask="url(#artMask)">'
-            f'<image href="data:image/jpeg;base64,{art_b64}" x="700" y="0" width="420" height="380" preserveAspectRatio="xMidYMin slice"/>'
-            f'<rect x="700" y="0" width="420" height="380" fill="{CRIMSON}" opacity="0.08"/>'
+            f'<image href="data:image/jpeg;base64,{art_b64}" x="690" y="0" width="420" height="480" preserveAspectRatio="xMidYMin slice"/>'
+            f'<rect x="690" y="0" width="420" height="480" fill="{CRIMSON}" opacity="0.08"/>'
             f"</g>"
         )
 
     # Vertical kanji (War Devil)
     for i, ch in enumerate("戦争の悪魔"):
         body += (
-            f'<text x="1152" y="{95 + i * 52}" font-family="{FONT_J}" font-size="40" font-weight="700" '
+            f'<text x="1152" y="{120 + i * 62}" font-family="{FONT_J}" font-size="42" font-weight="700" '
             f'fill="{PAPER}" opacity="0.85" text-anchor="middle">{ch}</text>'
         )
 
-    # Clean left typography block (no owl behind text)
+    # Clean left typography block (centered in 480px height)
     body += (
-        f'<rect x="56" y="48" width="156" height="30" fill="{CRIMSON}"/>'
-        f'<rect x="56" y="75" width="156" height="3" fill="{GOLD}"/>'
-        f'<text x="68" y="70" font-family="{FONT_M}" font-size="17" font-weight="700" fill="{PAPER}" letter-spacing="3">WAR DEVIL</text>'
+        f'<rect x="56" y="88" width="156" height="30" fill="{CRIMSON}"/>'
+        f'<rect x="56" y="115" width="156" height="3" fill="{GOLD}"/>'
+        f'<text x="68" y="110" font-family="{FONT_M}" font-size="17" font-weight="700" fill="{PAPER}" letter-spacing="3">WAR DEVIL</text>'
     )
-    for txt, y in (("MOHIT", 175), ("BHOLE", 268)):
+    for txt, y in (("MOHIT", 218), ("BHOLE", 316)):
         body += (
-            f'<text x="62" y="{y + 5}" font-family="{FONT_H}" font-size="104" fill="{DEEP}" letter-spacing="4">{txt}</text>'
-            f'<text x="56" y="{y}" font-family="{FONT_H}" font-size="104" fill="{PAPER}" letter-spacing="4">{txt}</text>'
+            f'<text x="62" y="{y + 5}" font-family="{FONT_H}" font-size="108" fill="{DEEP}" letter-spacing="4">{txt}</text>'
+            f'<text x="56" y="{y}" font-family="{FONT_H}" font-size="108" fill="{PAPER}" letter-spacing="4">{txt}</text>'
         )
     body += (
-        f'<text x="58" y="322" font-family="{FONT_M}" font-size="19" font-weight="700" fill="{GOLD}" letter-spacing="4">'
+        f'<text x="58" y="372" font-family="{FONT_M}" font-size="19" font-weight="700" fill="{GOLD}" letter-spacing="4">'
         f"SYSTEMS · LINUX · ML</text>"
     )
 
