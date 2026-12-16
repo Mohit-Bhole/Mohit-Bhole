@@ -158,28 +158,29 @@ def banner():
             f'<text x="62" y="{y + 5}" font-family="{FONT_H}" font-size="104" fill="{DEEP}" letter-spacing="4">{txt}</text>'
             f'<text x="56" y="{y}" font-family="{FONT_H}" font-size="104" fill="{PAPER}" letter-spacing="4">{txt}</text>'
         )
-    # Animated War Devil Owl perched on top of MOHIT
+    # Animated War Devil Owl (Potoo form from reference) perched on top of MOHIT
     ox, oy = 338, 94
     body += (
         f'<g class="owl" transform-origin="{ox}px {oy}px">'
-        # Tail & dark feathered body
-        f'<path d="M{ox - 12},{oy - 2} L{ox - 24},{oy + 18} L{ox - 6},{oy + 12} Z" fill="#18181f" stroke="{PAPER}" stroke-opacity="0.35" stroke-width="1"/>'
-        f'<ellipse cx="{ox}" cy="{oy - 24}" rx="25" ry="28" fill="#18181f" stroke="{PAPER}" stroke-opacity="0.45" stroke-width="1.5"/>'
-        # Wing feathers
-        f'<path d="M{ox - 22},{oy - 26} Q{ox - 28},{oy - 6} {ox - 12},{oy + 2} Q{ox - 4},{oy - 14} {ox - 14},{oy - 30} Z" fill="#111116" stroke="{CRIMSON}" stroke-opacity="0.6" stroke-width="1.2"/>'
-        f'<path d="M{ox + 22},{oy - 26} Q{ox + 28},{oy - 6} {ox + 12},{oy + 2} Q{ox + 4},{oy - 14} {ox + 14},{oy - 30} Z" fill="#111116" stroke="{CRIMSON}" stroke-opacity="0.6" stroke-width="1.2"/>'
-        # Owl head & ear tufts
-        f'<circle cx="{ox}" cy="{oy - 48}" r="21" fill="#1d1d25" stroke="{PAPER}" stroke-opacity="0.5" stroke-width="1.5"/>'
-        f'<polygon points="{ox - 18},{oy - 58} {ox - 24},{oy - 72} {ox - 8},{oy - 64}" fill="#1d1d25"/>'
-        f'<polygon points="{ox + 18},{oy - 58} {ox + 24},{oy - 72} {ox + 8},{oy - 64}" fill="#1d1d25"/>'
-        # Huge glowing Horsemen owl eyes
-        + horsemen_eye(ox - 8, oy - 48, 8.5, iris=GOLD, ring=CRIMSON, pupil=INK)
-        + horsemen_eye(ox + 8, oy - 48, 8.5, iris=GOLD, ring=CRIMSON, pupil=INK)
+        # Shaggy wide dark-feathered body & shoulders (no pointy ear tufts)
+        f'<path d="M{ox - 28},{oy + 2} Q{ox - 34},{oy - 18} {ox - 24},{oy - 36} Q{ox - 28},{oy - 54} {ox - 12},{oy - 63} '
+        f'Q{ox},{oy - 68} {ox + 12},{oy - 63} Q{ox + 28},{oy - 54} {ox + 24},{oy - 36} Q{ox + 34},{oy - 18} {ox + 28},{oy + 2} '
+        f'Q{ox + 14},{oy + 6} {ox},{oy + 4} Q{ox - 14},{oy + 6} {ox - 28},{oy + 2} Z" '
+        f'fill="#16161b" stroke="{PAPER}" stroke-opacity="0.38" stroke-width="1.3"/>'
+        # Ruffled feather strokes on brow and wings
+        f'<path d="M{ox - 24},{oy - 18} Q{ox - 16},{oy - 6} {ox - 12},{oy + 2} M{ox + 24},{oy - 18} Q{ox + 16},{oy - 6} {ox + 12},{oy + 2}" '
+        f'fill="none" stroke="#2c2c36" stroke-width="2" stroke-linecap="round"/>'
+        f'<path d="M{ox - 14},{oy - 61} L{ox - 8},{oy - 55} M{ox},{oy - 64} L{ox},{oy - 56} M{ox + 14},{oy - 61} L{ox + 8},{oy - 55}" '
+        f'stroke="#343440" stroke-width="1.8" stroke-linecap="round"/>'
+        # HUGE wide-set neon-yellow eyes with crimson concentric Horsemen iris
+        + horsemen_eye(ox - 12, oy - 44, 11.5, iris="#ffea00", ring=CRIMSON, pupil=INK)
+        + horsemen_eye(ox + 12, oy - 44, 11.5, iris="#ffea00", ring=CRIMSON, pupil=INK)
         # Blink eyelids
-        + f'<rect class="owl-lid" x="{ox - 18}" y="{oy - 58}" width="36" height="20" rx="6" fill="#1d1d25"/>'
-        # Beak & talons gripping MOHIT
-        f'<polygon points="{ox - 3},{oy - 42} {ox + 3},{oy - 42} {ox},{oy - 35}" fill="{GOLD}"/>'
-        f'<path d="M{ox - 10},{oy - 1} L{ox - 13},{oy + 5} M{ox - 8},{oy - 1} L{ox - 8},{oy + 6} M{ox + 8},{oy - 1} L{ox + 8},{oy + 6} M{ox + 10},{oy - 1} L{ox + 13},{oy + 5}" stroke="{GOLD}" stroke-width="2" stroke-linecap="round"/>'
+        + f'<rect class="owl-lid" x="{ox - 25}" y="{oy - 57}" width="50" height="26" rx="10" fill="#16161b"/>'
+        # Small dark beak tucked between eyes
+        f'<polygon points="{ox - 3.5},{oy - 36} {ox + 3.5},{oy - 36} {ox},{oy - 28}" fill="#0c0c10" stroke="{PAPER}" stroke-opacity="0.35" stroke-width="0.8"/>'
+        # Talons gripping MOHIT
+        f'<path d="M{ox - 12},{oy + 1} L{ox - 15},{oy + 7} M{ox - 9},{oy + 1} L{ox - 9},{oy + 8} M{ox + 9},{oy + 1} L{ox + 9},{oy + 8} M{ox + 12},{oy + 1} L{ox + 15},{oy + 7}" stroke="{GOLD}" stroke-width="2" stroke-linecap="round"/>'
         f"</g>"
     )
     body += (
@@ -390,9 +391,40 @@ def terminal():
 
 
 # ---------------------------------------------------------------- arsenal
+def _tech_icon(name, accent):
+    """Crisp 24x24 centered SVG logo for each Arsenal item (drawn around 0,0)."""
+    icons = {
+        "C": f'<polygon points="0,-11 10,-5.5 10,5.5 0,11 -10,5.5 -10,-5.5" fill="{accent}"/><text y="4" text-anchor="middle" font-family="{FONT_M}" font-size="11" font-weight="800" fill="{INK}">C</text>',
+        "C++": f'<polygon points="0,-11 10,-5.5 10,5.5 0,11 -10,5.5 -10,-5.5" fill="{accent}"/><text y="3.5" text-anchor="middle" font-family="{FONT_M}" font-size="8.5" font-weight="800" fill="#fff">C++</text>',
+        "Java": f'<path d="M-5,-2 H5 V5 C5,8 -5,8 -5,5 Z" fill="none" stroke="{accent}" stroke-width="1.8"/><path d="M5,0 H7 C8.5,0 8.5,4 7,4 H5" fill="none" stroke="{accent}" stroke-width="1.5"/><path d="M-2,-5 Q0,-8 -2,-10 M2,-5 Q4,-8 2,-10" fill="none" stroke="{CRIMSON}" stroke-width="1.4" stroke-linecap="round"/>',
+        "Python": f'<path d="M-7,-2 C-7,-9 0,-9 0,-9 H4 C7,-9 7,-5 7,-2 H-1 V0 H7 C7,5 4,9 0,9 H-4 C-7,9 -7,5 -7,2 Z" fill="none" stroke="{accent}" stroke-width="1.8"/><circle cx="-3" cy="-5" r="1.3" fill="{GOLD}"/><circle cx="3" cy="5" r="1.3" fill="{GOLD}"/>',
+        "JS": f'<rect x="-10" y="-10" width="20" height="20" rx="2.5" fill="{accent}"/><text x="1" y="6" text-anchor="middle" font-family="{FONT_M}" font-size="10.5" font-weight="800" fill="{INK}">JS</text>',
+        "TS": f'<rect x="-10" y="-10" width="20" height="20" rx="2.5" fill="{accent}"/><text x="1" y="6" text-anchor="middle" font-family="{FONT_M}" font-size="10.5" font-weight="800" fill="#fff">TS</text>',
+        "HTML5": f'<polygon points="-9,-10 9,-10 7,8 0,11 -7,8" fill="{accent}"/><text y="4" text-anchor="middle" font-family="{FONT_M}" font-size="10" font-weight="800" fill="#fff">5</text>',
+        "CSS3": f'<polygon points="-9,-10 9,-10 7,8 0,11 -7,8" fill="{accent}"/><text y="4" text-anchor="middle" font-family="{FONT_M}" font-size="10" font-weight="800" fill="#fff">3</text>',
+        "Next.js": f'<circle r="10" fill="#000" stroke="{PAPER}" stroke-width="1.4"/><path d="M-4,5 V-5 L6,7" fill="none" stroke="{PAPER}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><line x1="4" y1="-5" x2="4" y2="1" stroke="{PAPER}" stroke-width="1.8" stroke-linecap="round"/>',
+        "React": f'<circle r="2.2" fill="{accent}"/><ellipse rx="10" ry="4" fill="none" stroke="{accent}" stroke-width="1.4"/><ellipse rx="10" ry="4" fill="none" stroke="{accent}" stroke-width="1.4" transform="rotate(60)"/><ellipse rx="10" ry="4" fill="none" stroke="{accent}" stroke-width="1.4" transform="rotate(-60)"/>',
+        "Tailwind": f'<path d="M-9,-2 Q-4,-8 0,-2 T9,-2 M-9,4 Q-4,-2 0,4 T9,4" fill="none" stroke="{accent}" stroke-width="2.2" stroke-linecap="round"/>',
+        "Node.js": f'<polygon points="0,-11 10,-5.5 10,5.5 0,11 -10,5.5 -10,-5.5" fill="none" stroke="{accent}" stroke-width="2"/><text y="3.5" text-anchor="middle" font-family="{FONT_M}" font-size="8.5" font-weight="800" fill="{accent}">JS</text>',
+        "Linux": f'<ellipse cx="0" cy="2" rx="6.5" ry="8" fill="{PAPER}"/><circle cx="0" cy="-5" r="4.5" fill="#222" stroke="{PAPER}" stroke-width="1"/><polygon points="-2,-4 2,-4 0,-1" fill="{accent}"/><ellipse cx="-3" cy="9" rx="3" ry="1.5" fill="{accent}"/><ellipse cx="3" cy="9" rx="3" ry="1.5" fill="{accent}"/>',
+        "Arch": f'<path d="M0,-10 L9,9 Q3,5 0,6 Q-3,5 -9,9 Z" fill="{accent}"/><polygon points="0,0 -2.5,5.5 2.5,5.5" fill="{CARD}"/>',
+        "Bash": f'<rect x="-10" y="-8" width="20" height="16" rx="2" fill="none" stroke="{accent}" stroke-width="1.8"/><path d="M-6,-3 L-2,0 L-6,3 M0,3 H5" fill="none" stroke="{accent}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+        "Git": f'<line x1="-5" y1="-7" x2="-5" y2="7" stroke="{accent}" stroke-width="2"/><path d="M-5,-2 Q4,-2 4,4" fill="none" stroke="{accent}" stroke-width="2"/><circle cx="-5" cy="-7" r="2.3" fill="{accent}"/><circle cx="-5" cy="7" r="2.3" fill="{accent}"/><circle cx="4" cy="4" r="2.3" fill="{accent}"/>',
+        "GitHub": f'<path d="M0,-10 C-6,-10 -10,-5.5 -10,0.5 C-10,5 -7,8.8 -3,10 V7 C-5,7.4 -5.8,5.8 -6,5.2 C-6.3,4.5 -7,4.2 -7,4.2 C-7.7,3.7 -6.9,3.7 -6.9,3.7 C-6.1,3.8 -5.6,4.6 -5.6,4.6 C-4.9,5.8 -3.8,5.5 -3,5.3 C-2.9,4.7 -2.6,4.2 -2.3,4 C-4.5,3.7 -6.8,2.9 -6.8,-0.8 C-6.8,-1.9 -6.4,-2.8 -5.7,-3.5 C-5.8,-3.8 -6.2,-4.9 -5.6,-6.4 C-5.6,-6.4 -4.7,-6.7 -2.7,-5.3 C-1.9,-5.5 -1,-5.6 0,-5.6 C1,-5.6 1.9,-5.5 2.7,-5.3 C4.7,-6.7 5.6,-6.4 5.6,-6.4 C6.2,-4.9 5.8,-3.8 5.7,-3.5 C6.4,-2.8 6.8,-1.9 6.8,-0.8 C6.8,2.9 4.5,3.7 2.3,4 C2.7,4.3 3,5 3,6 V10 C7,8.8 10,5 10,0.5 C10,-5.5 6,-10 0,-10 Z" fill="{accent}"/>',
+        "VS Code": f'<path d="M4,-9 L10,-6 V6 L4,9 L-8,-1 L-5,-4 L4,3 V-3 L-5,4 L-8,1 Z" fill="{accent}"/>',
+        "Neovim": f'<polygon points="-8,-9 -3,-9 -3,9 -8,9" fill="#57A143"/><polygon points="3,-9 8,-9 8,9 3,9" fill="#2396F3"/><polygon points="-8,-9 -3,-9 8,9 3,9" fill="#81C784"/>',
+        "Docker": f'<path d="M-9,1 H9 C9,6 4,8 -1,8 C-6,8 -9,5 -9,1 Z" fill="{accent}"/><rect x="-6" y="-4" width="3.5" height="3.5" fill="{accent}"/><rect x="-1.5" y="-4" width="3.5" height="3.5" fill="{accent}"/><rect x="3" y="-4" width="3.5" height="3.5" fill="{accent}"/><rect x="-1.5" y="-8.5" width="3.5" height="3.5" fill="{accent}"/>',
+        "MongoDB": f'<path d="M0,-10 C5,-5 6,2 0,9 C-6,2 -5,-5 0,-10 Z" fill="{accent}"/><line x1="0" y1="-2" x2="0" y2="10" stroke="{CARD}" stroke-width="1.4"/>',
+        "Postgres": f'<circle cx="0" cy="-1" r="7.5" fill="none" stroke="{accent}" stroke-width="2"/><path d="M-4,-2 Q0,-6 4,-2 M2,4 Q6,8 3,10" fill="none" stroke="{accent}" stroke-width="1.8" stroke-linecap="round"/>',
+        "Qt": f'<polygon points="-9,-8 6,-8 9,-5 9,8 -6,8 -9,5" fill="{accent}"/><text y="3.5" text-anchor="middle" font-family="{FONT_M}" font-size="9.5" font-weight="800" fill="{INK}">Qt</text>',
+        "TensorFlow": f'<polygon points="0,-10 9,-5 9,0 3,-3.5 3,8 -1,10 -1,-3.5 -9,1 -9,-5" fill="{accent}"/>',
+    }
+    return icons.get(name, f'<circle r="6" fill="{accent}"/>')
+
+
 def arsenal():
-    """Self-hosted Yoru-themed Arsenal grid (replaces external skillicons.dev)."""
-    W, H = 1200, 176
+    """Self-hosted Yoru-themed Arsenal grid with vector tech logos."""
+    W, H = 1200, 196
     rows = [
         [
             ("C", "#A8B9CC"), ("C++", "#00599C"), ("Java", "#ED8B00"), ("Python", "#3776AB"),
@@ -412,17 +444,18 @@ def arsenal():
     gap = 10
     cols = 12
     cw = (W - pad_x * 2 - gap * (cols - 1)) / cols
-    ch = 58
+    ch = 68
 
     for r_idx, items in enumerate(rows):
         y = 22 + r_idx * (ch + 16)
         for c_idx, (name, accent) in enumerate(items):
             x = pad_x + c_idx * (cw + gap)
+            cx = x + cw / 2
             body += (
                 f'<rect x="{x:.1f}" y="{y}" width="{cw:.1f}" height="{ch}" rx="3" fill="{CARD}" stroke="{CRIMSON}" stroke-opacity="0.45" stroke-width="1"/>'
-                f'<rect x="{x:.1f}" y="{y}" width="{cw:.1f}" height="4" rx="1" fill="{accent}"/>'
-                f'<circle cx="{x + cw / 2:.1f}" cy="{y + 23}" r="5" fill="{accent}"/>'
-                f'<text x="{x + cw / 2:.1f}" y="{y + 45}" text-anchor="middle" font-family="{FONT_M}" font-size="11.5" font-weight="700" fill="{PAPER}">{html.escape(name)}</text>'
+                f'<rect x="{x:.1f}" y="{y}" width="{cw:.1f}" height="3" rx="1" fill="{accent}"/>'
+                f'<g transform="translate({cx:.1f},{y + 26})">{_tech_icon(name, accent)}</g>'
+                f'<text x="{cx:.1f}" y="{y + 56}" text-anchor="middle" font-family="{FONT_M}" font-size="11.5" font-weight="700" fill="{PAPER}">{html.escape(name)}</text>'
             )
     write("arsenal.svg", svg(W, H, body))
 
