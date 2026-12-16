@@ -1,4 +1,4 @@
-"""Fetches wallpaper count from Mohit-Bhole/Wallpapers-hyprland and writes curated gallery to README.md."""
+"""Fetches wallpaper count from Mohit-Bhole/wallpaper-collection and writes curated gallery to README.md."""
 import json
 import os
 import re
@@ -66,7 +66,7 @@ def build_gallery(branch, imgs):
     return (
         f'<div align="center">\n\n'
         f"{gallery}\n\n"
-        f'<p><sub>Curated showcase from <a href="https://mohit-bhole.github.io/Wallpapers-hyprland/">Wallpapers Collection</a> ({total} wallpapers)</sub></p>\n'
+        f'<p><sub>Curated showcase from <a href="https://github.com/{USERNAME}/{REPO}">Wallpapers Collection</a> ({total} wallpapers)</sub></p>\n'
         f"</div>"
     )
 
