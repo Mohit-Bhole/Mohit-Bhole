@@ -153,36 +153,36 @@ def banner():
         f'<rect x="56" y="75" width="156" height="3" fill="{GOLD}"/>'
         f'<text x="68" y="70" font-family="{FONT_M}" font-size="17" font-weight="700" fill="{PAPER}" letter-spacing="3">WAR DEVIL</text>'
     )
+    # Huge looming War Devil Owl (Potoo form from reference) sitting BEHIND MOHIT / BHOLE
+    ox, oy = 315, 220
+    body += (
+        f'<g class="owl" transform-origin="{ox}px {oy}px" opacity="0.96">'
+        # Massive dark feathered shoulders & body rising from behind MOHIT/BHOLE
+        f'<path d="M{ox - 138},{H} Q{ox - 145},{oy + 10} {ox - 102},{oy - 62} '
+        f'Q{ox - 115},{oy - 132} {ox - 54},{oy - 172} Q{ox},{oy - 196} {ox + 54},{oy - 172} '
+        f'Q{ox + 115},{oy - 132} {ox + 102},{oy - 62} Q{ox + 145},{oy + 10} {ox + 138},{H} Z" '
+        f'fill="#121217" stroke="{PAPER}" stroke-opacity="0.22" stroke-width="2"/>'
+        # Shaggy manga feather strokes on head, brow, and shoulders
+        f'<path d="M{ox - 92},{oy - 68} Q{ox - 54},{oy - 110} {ox},{oy - 118} Q{ox + 54},{oy - 110} {ox + 92},{oy - 68}" '
+        f'fill="none" stroke="#24242e" stroke-width="6" stroke-linecap="round"/>'
+        f'<path d="M{ox - 62},{oy - 166} L{ox - 46},{oy - 142} M{ox - 24},{oy - 182} L{ox - 18},{oy - 152} '
+        f'M{ox + 24},{oy - 182} L{ox + 18},{oy - 152} M{ox + 62},{oy - 166} L{ox + 46},{oy - 142}" '
+        f'stroke="#2c2c38" stroke-width="4" stroke-linecap="round"/>'
+        # HUGE bulging neon-yellow & crimson concentric Horsemen eyes (from uploaded reference)
+        + horsemen_eye(ox - 48, oy - 112, 34, iris="#ffea00", ring=CRIMSON, pupil=INK)
+        + horsemen_eye(ox + 48, oy - 112, 34, iris="#ffea00", ring=CRIMSON, pupil=INK)
+        # Blink eyelids
+        + f'<rect class="owl-lid" x="{ox - 88}" y="{oy - 150}" width="176" height="76" rx="28" fill="#121217"/>'
+        # Tucked dark beak between the eyes
+        f'<polygon points="{ox - 11},{oy - 84} {ox + 11},{oy - 84} {ox},{oy - 58}" fill="#08080b" stroke="{PAPER}" stroke-opacity="0.28" stroke-width="1.5"/>'
+        f"</g>"
+    )
+
     for txt, y in (("MOHIT", 175), ("BHOLE", 268)):
         body += (
             f'<text x="62" y="{y + 5}" font-family="{FONT_H}" font-size="104" fill="{DEEP}" letter-spacing="4">{txt}</text>'
             f'<text x="56" y="{y}" font-family="{FONT_H}" font-size="104" fill="{PAPER}" letter-spacing="4">{txt}</text>'
         )
-    # Animated War Devil Owl (Potoo form from reference) perched on top of MOHIT
-    ox, oy = 338, 94
-    body += (
-        f'<g class="owl" transform-origin="{ox}px {oy}px">'
-        # Shaggy wide dark-feathered body & shoulders (no pointy ear tufts)
-        f'<path d="M{ox - 28},{oy + 2} Q{ox - 34},{oy - 18} {ox - 24},{oy - 36} Q{ox - 28},{oy - 54} {ox - 12},{oy - 63} '
-        f'Q{ox},{oy - 68} {ox + 12},{oy - 63} Q{ox + 28},{oy - 54} {ox + 24},{oy - 36} Q{ox + 34},{oy - 18} {ox + 28},{oy + 2} '
-        f'Q{ox + 14},{oy + 6} {ox},{oy + 4} Q{ox - 14},{oy + 6} {ox - 28},{oy + 2} Z" '
-        f'fill="#16161b" stroke="{PAPER}" stroke-opacity="0.38" stroke-width="1.3"/>'
-        # Ruffled feather strokes on brow and wings
-        f'<path d="M{ox - 24},{oy - 18} Q{ox - 16},{oy - 6} {ox - 12},{oy + 2} M{ox + 24},{oy - 18} Q{ox + 16},{oy - 6} {ox + 12},{oy + 2}" '
-        f'fill="none" stroke="#2c2c36" stroke-width="2" stroke-linecap="round"/>'
-        f'<path d="M{ox - 14},{oy - 61} L{ox - 8},{oy - 55} M{ox},{oy - 64} L{ox},{oy - 56} M{ox + 14},{oy - 61} L{ox + 8},{oy - 55}" '
-        f'stroke="#343440" stroke-width="1.8" stroke-linecap="round"/>'
-        # HUGE wide-set neon-yellow eyes with crimson concentric Horsemen iris
-        + horsemen_eye(ox - 12, oy - 44, 11.5, iris="#ffea00", ring=CRIMSON, pupil=INK)
-        + horsemen_eye(ox + 12, oy - 44, 11.5, iris="#ffea00", ring=CRIMSON, pupil=INK)
-        # Blink eyelids
-        + f'<rect class="owl-lid" x="{ox - 25}" y="{oy - 57}" width="50" height="26" rx="10" fill="#16161b"/>'
-        # Small dark beak tucked between eyes
-        f'<polygon points="{ox - 3.5},{oy - 36} {ox + 3.5},{oy - 36} {ox},{oy - 28}" fill="#0c0c10" stroke="{PAPER}" stroke-opacity="0.35" stroke-width="0.8"/>'
-        # Talons gripping MOHIT
-        f'<path d="M{ox - 12},{oy + 1} L{ox - 15},{oy + 7} M{ox - 9},{oy + 1} L{ox - 9},{oy + 8} M{ox + 9},{oy + 1} L{ox + 9},{oy + 8} M{ox + 12},{oy + 1} L{ox + 15},{oy + 7}" stroke="{GOLD}" stroke-width="2" stroke-linecap="round"/>'
-        f"</g>"
-    )
     body += (
         f'<text x="58" y="322" font-family="{FONT_M}" font-size="19" font-weight="700" fill="{GOLD}" letter-spacing="4">'
         f"SYSTEMS · LINUX · ML</text>"
@@ -424,7 +424,7 @@ def _tech_icon(name, accent):
 
 def arsenal():
     """Self-hosted Yoru-themed Arsenal grid with vector tech logos."""
-    W, H = 1200, 196
+    W, H = 1200, 216
     rows = [
         [
             ("C", "#A8B9CC"), ("C++", "#00599C"), ("Java", "#ED8B00"), ("Python", "#3776AB"),
@@ -444,7 +444,7 @@ def arsenal():
     gap = 10
     cols = 12
     cw = (W - pad_x * 2 - gap * (cols - 1)) / cols
-    ch = 68
+    ch = 78
 
     for r_idx, items in enumerate(rows):
         y = 22 + r_idx * (ch + 16)
@@ -454,8 +454,8 @@ def arsenal():
             body += (
                 f'<rect x="{x:.1f}" y="{y}" width="{cw:.1f}" height="{ch}" rx="3" fill="{CARD}" stroke="{CRIMSON}" stroke-opacity="0.45" stroke-width="1"/>'
                 f'<rect x="{x:.1f}" y="{y}" width="{cw:.1f}" height="3" rx="1" fill="{accent}"/>'
-                f'<g transform="translate({cx:.1f},{y + 26})">{_tech_icon(name, accent)}</g>'
-                f'<text x="{cx:.1f}" y="{y + 56}" text-anchor="middle" font-family="{FONT_M}" font-size="11.5" font-weight="700" fill="{PAPER}">{html.escape(name)}</text>'
+                f'<g transform="translate({cx:.1f},{y + 31}) scale(1.35)">{_tech_icon(name, accent)}</g>'
+                f'<text x="{cx:.1f}" y="{y + 66}" text-anchor="middle" font-family="{FONT_M}" font-size="11.5" font-weight="700" fill="{PAPER}">{html.escape(name)}</text>'
             )
     write("arsenal.svg", svg(W, H, body))
 
