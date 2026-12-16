@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/banner.svg" width="100%" alt="Mohit Bhole - Systems, Linux, ML" />
+<img src="assets/banner.jpg" width="100%" alt="Mohit Bhole - Systems, Linux, ML" />
 
 <a href="https://github.com/Mohit-Bhole">
   <img src="assets/typing.svg" alt="typing animation" />
@@ -53,7 +53,7 @@
 <br/>
 <a href="https://github.com/Mohit-Bhole/Wallpapers-hyprland/blob/main/wallpapers/makimaeyes.jpg"><img src="https://raw.githubusercontent.com/Mohit-Bhole/Wallpapers-hyprland/main/wallpapers/makimaeyes.jpg" width="31%" alt="makimaeyes.jpg" /></a> <a href="https://github.com/Mohit-Bhole/Wallpapers-hyprland/blob/main/wallpapers/kusuriya-no-3840x2160-27222.jpg"><img src="https://raw.githubusercontent.com/Mohit-Bhole/Wallpapers-hyprland/main/wallpapers/kusuriya-no-3840x2160-27222.jpg" width="31%" alt="kusuriya-no-3840x2160-27222.jpg" /></a> <a href="https://github.com/Mohit-Bhole/Wallpapers-hyprland/blob/main/wallpapers/509169-Anime-Rascal-Does-Not-Dream-of-Bunny-Girl-Senpai-700257097.jpg"><img src="https://raw.githubusercontent.com/Mohit-Bhole/Wallpapers-hyprland/main/wallpapers/509169-Anime-Rascal-Does-Not-Dream-of-Bunny-Girl-Senpai-700257097.jpg" width="31%" alt="509169-Anime-Rascal-Does-Not-Dream-of-Bunny-Girl-Senpai-700257097.jpg" /></a>
 
-<p><sub>Curated showcase from <a href="https://mohit-bhole.github.io/wallpaper-collection/">Wallpapers Collection</a> (252 wallpapers)</sub></p>
+<p><sub>Curated showcase from <a href="https://mohit-bhole.github.io/wallpaper-collection/">Wallpapers Collection</a> (251 wallpapers)</sub></p>
 </div>
 <!-- WALLPAPERS:END -->
 
