@@ -78,65 +78,129 @@ def write(name, content):
 def banner():
     W, H = 1200, 380
     defs = f"""
-<pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse">
-  <circle cx="6" cy="6" r="1.9" fill="{CRIMSON}"/>
-</pattern>
-<linearGradient id="fade" x1="1" y1="0" x2="0" y2="0">
-  <stop offset="0" stop-color="#fff" stop-opacity="0.45"/>
-  <stop offset="0.65" stop-color="#fff" stop-opacity="0"/>
+<linearGradient id="skyFade" x1="0" y1="0" x2="1" y2="0">
+  <stop offset="0%" stop-color="{INK}"/>
+  <stop offset="55%" stop-color="{INK}"/>
+  <stop offset="100%" stop-color="#15151b"/>
 </linearGradient>
-<mask id="halftone"><rect width="{W}" height="{H}" fill="url(#fade)"/></mask>
-<radialGradient id="eyeGlow" cx="50%" cy="50%" r="55%">
-  <stop offset="0%" stop-color="{GOLD}" stop-opacity="0.32"/>
-  <stop offset="55%" stop-color="{CRIMSON}" stop-opacity="0.14"/>
+<radialGradient id="owlAura" cx="50%" cy="42%" r="55%">
+  <stop offset="0%" stop-color="{GOLD}" stop-opacity="0.16"/>
+  <stop offset="55%" stop-color="{CRIMSON}" stop-opacity="0.09"/>
   <stop offset="100%" stop-color="{INK}" stop-opacity="0"/>
 </radialGradient>
-<radialGradient id="irisGrad" cx="50%" cy="50%" r="55%">
-  <stop offset="0%" stop-color="{GOLD}"/>
-  <stop offset="65%" stop-color="#e07b1a"/>
-  <stop offset="100%" stop-color="{CRIMSON}"/>
-</radialGradient>
+<linearGradient id="faceShade" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0%" stop-color="#dfd7ca"/>
+  <stop offset="100%" stop-color="#a8a095"/>
+</linearGradient>
 """
-    body = f'<rect width="{W}" height="{H}" fill="{INK}"/>'
-    body += f'<rect width="{W}" height="{H}" fill="url(#dots)" mask="url(#halftone)"/>'
+    body = f'<rect width="{W}" height="{H}" fill="url(#skyFade)"/>'
 
-    # Diagonal manga rain streaks on the right
+    # Diagonal manga rain streaks across the sky
     rain_lines = ""
-    for rx in range(660, 1180, 42):
-        rain_lines += f'<line x1="{rx}" y1="-40" x2="{rx - 95}" y2="{H + 40}" stroke="{PAPER}" stroke-width="1" opacity="0.09"/>'
+    for rx in range(440, 1180, 38):
+        rain_lines += f'<line x1="{rx}" y1="-40" x2="{rx - 105}" y2="{H + 40}" stroke="{PAPER}" stroke-width="1" opacity="0.08"/>'
     body += f'<g class="rain">{rain_lines}</g>'
 
-    # Subtle bomber silhouettes (Yoru + Owl reference)
-    for bx, by, sc in ((735, 62, 0.9), (985, 48, 0.72), (1055, 112, 0.55)):
+    # Bomber planes & falling bombs/nukes in the background (preserving dark ink/paper/crimson palette)
+    bombers = [
+        (470, 56, 0.75, -14, 0.20),
+        (585, 118, 0.58, -18, 0.16),
+        (695, 44, 0.92, -12, 0.24),
+        (1045, 58, 0.88, -16, 0.24),
+        (1095, 148, 0.62, -12, 0.18),
+        (730, 210, 0.55, -15, 0.15),
+    ]
+    for bx, by, sc, rot, op in bombers:
         body += (
-            f'<g transform="translate({bx},{by}) scale({sc}) rotate(-14)" opacity="0.28" fill="{PAPER}">'
-            f'<path d="M-26,0 L26,0 L30,3 L26,6 L-26,6 Z"/>'
-            f'<path d="M-4,-18 L4,-18 L7,22 L-7,22 Z"/>'
-            f'<path d="M-12,16 L12,16 L10,21 L-10,21 Z"/>'
+            f'<g transform="translate({bx},{by}) scale({sc}) rotate({rot})" opacity="{op}" fill="{PAPER}">'
+            f'<path d="M-28,0 L28,0 L32,3 L28,6 L-28,6 Z"/>'
+            f'<path d="M-5,-20 L5,-20 L8,24 L-8,24 Z"/>'
+            f'<path d="M-13,17 L13,17 L11,22 L-11,22 Z"/>'
+            # Falling bombs/nukes beneath bomber
+            f'<ellipse cx="-4" cy="34" rx="2.2" ry="5" fill="{CRIMSON}" opacity="0.9"/>'
+            f'<ellipse cx="5" cy="44" rx="2" ry="4.5" fill="{PAPER}" opacity="0.8"/>'
+            f'<ellipse cx="-2" cy="54" rx="1.8" ry="4" fill="{CRIMSON}" opacity="0.75"/>'
             f"</g>"
         )
 
-    # Crimson slash behind Yoru's eyes
-    body += f'<polygon class="flick" points="695,{H} 990,0 1045,0 755,{H}" fill="{DEEP}" opacity="0.65"/>'
-
-    # Ambient eye glow
-    body += f'<ellipse cx="890" cy="200" rx="220" ry="135" fill="url(#eyeGlow)"/>'
-
-    # Yoru's twin concentric Horsemen eyes (golden-amber + crimson rings)
-    # Left eye (slightly angled almond frame)
-    for cx, cy in ((808, 198), (976, 198)):
+    # Extra falling nuke silhouettes in mid-sky
+    for nx, ny, sc, op in ((645, 92, 0.9, 0.22), (668, 128, 0.75, 0.18), (1030, 112, 0.85, 0.22), (1062, 186, 0.7, 0.18)):
         body += (
-            f'<path d="M{cx - 64},{cy} Q{cx},{cy - 54} {cx + 64},{cy} Q{cx},{cy + 52} {cx - 64},{cy} Z" '
-            f'fill="#160709" stroke="{PAPER}" stroke-width="2.5" opacity="0.95"/>'
+            f'<g transform="translate({nx},{ny}) scale({sc}) rotate(12)" opacity="{op}">'
+            f'<polygon points="-3,-10 3,-10 0,-4" fill="{PAPER}"/>'
+            f'<ellipse cx="0" cy="2" rx="3.2" ry="8" fill="{CRIMSON}"/>'
+            f"</g>"
         )
-        body += horsemen_eye(cx, cy, 42, iris="url(#irisGrad)", ring=CRIMSON, pupil=INK)
 
-    # Yoru's iconic cross-shaped facial scar (nose bridge + left cheek slash)
+    # Subtle crimson slash & aura behind the Owl + Yoru composition
+    body += f'<polygon class="flick" points="705,{H} 985,0 1040,0 765,{H}" fill="{DEEP}" opacity="0.5"/>'
+    body += f'<ellipse cx="895" cy="185" rx="200" ry="170" fill="url(#owlAura)"/>'
+
+    # ── RIGHT SIDE ILLUSTRATION: War Devil Owl + Yoru / Asa Mitaka (from reference art) ──
+    ox, oy = 895, 132
     body += (
-        f'<g stroke="{CRIMSON}" stroke-linecap="round">'
-        f'<path d="M742,238 Q845,232 948,238 L1046,246" fill="none" stroke-width="5" opacity="0.95"/>'
-        f'<path d="M976,144 L962,318" fill="none" stroke-width="4.5" opacity="0.9"/>'
-        f'<path d="M944,274 L988,256" fill="none" stroke-width="3" opacity="0.85"/>'
+        f'<g id="yoru-owl">'
+        # 1. War Devil Owl (looming behind Yoru)
+        f'<path d="M{ox - 128},{H} Q{ox - 124},{oy + 40} {ox - 88},{oy - 10} '
+        f'Q{ox - 92},{oy - 68} {ox - 46},{oy - 96} Q{ox},{oy - 112} {ox + 46},{oy - 96} '
+        f'Q{ox + 92},{oy - 68} {ox + 88},{oy - 10} Q{ox + 124},{oy + 40} {ox + 128},{H} Z" '
+        f'fill="#16161c" stroke="{PAPER}" stroke-opacity="0.28" stroke-width="1.6"/>'
+        # Shaggy owl brow & feather strokes
+        f'<path d="M{ox - 54},{oy - 92} L{ox - 42},{oy - 72} M{ox - 20},{oy - 104} L{ox - 15},{oy - 80} '
+        f'M{ox + 20},{oy - 104} L{ox + 15},{oy - 80} M{ox + 54},{oy - 92} L{ox + 42},{oy - 72}" '
+        f'stroke="#2c2c38" stroke-width="3" stroke-linecap="round"/>'
+        f'<path d="M{ox - 76},{oy - 16} Q{ox - 44},{oy - 48} {ox},{oy - 52} Q{ox + 44},{oy - 48} {ox + 76},{oy - 16}" '
+        f'fill="none" stroke="#24242f" stroke-width="4" stroke-linecap="round"/>'
+        # Huge wide-set neon-yellow owl eyes with crimson concentric Horsemen rings
+        + horsemen_eye(ox - 40, oy - 48, 25, iris="#ffea00", ring=CRIMSON, pupil=INK)
+        + horsemen_eye(ox + 40, oy - 48, 25, iris="#ffea00", ring=CRIMSON, pupil=INK)
+        + f'<rect class="owl-lid" x="{ox - 70}" y="{oy - 76}" width="140" height="56" rx="20" fill="#16161c"/>'
+        # Owl beak
+        f'<polygon points="{ox - 8},{oy - 26} {ox + 8},{oy - 26} {ox},{oy - 6}" fill="#0a0a0e" stroke="{PAPER}" stroke-opacity="0.3" stroke-width="1.2"/>'
+    )
+
+    # 2. Yoru / Asa Mitaka in foreground (matching uploaded reference pose)
+    yx, yy = 892, 238
+    body += (
+        # Back hair flowing to the right in the wind
+        f'<path d="M{yx - 52},{yy - 24} Q{yx - 46},{yy - 82} {yx},{yy - 86} '
+        f'Q{yx + 58},{yy - 86} {yx + 135},{yy - 18} Q{yx + 165},{yy + 24} {yx + 188},{yy + 92} '
+        f'L{yx + 96},{H} L{yx - 68},{H} Q{yx - 64},{yy + 30} {yx - 52},{yy - 24} Z" '
+        f'fill="#0c0c10" stroke="{PAPER}" stroke-opacity="0.22" stroke-width="1.2"/>'
+        # Wind-swept hair highlights
+        f'<path d="M{yx + 34},{yy - 64} Q{yx + 96},{yy - 32} {yx + 158},{yy + 42} '
+        f'M{yx + 44},{yy - 42} Q{yx + 102},{yy - 8} {yx + 162},{yy + 68}" '
+        f'fill="none" stroke="#282832" stroke-width="2.5" stroke-linecap="round"/>'
+        # School uniform shoulders & white blouse + dark pinafore dress + ribbon tie
+        f'<path d="M{yx - 58},{H} L{yx - 48},{yy + 62} Q{yx - 30},{yy + 48} {yx},{yy + 48} '
+        f'Q{yx + 30},{yy + 48} {yx + 48},{yy + 62} L{yx + 58},{H} Z" fill="#cfc7ba"/>'
+        f'<path d="M{yx - 44},{H} L{yx - 38},{yy + 58} L{yx - 18},{yy + 58} L{yx - 10},{yy + 92} '
+        f'L{yx + 10},{yy + 92} L{yx + 18},{yy + 58} L{yx + 38},{yy + 58} L{yx + 44},{H} Z" fill="#15151b"/>'
+        f'<polygon points="{yx - 8},{yy + 78} {yx + 8},{yy + 78} {yx + 12},{yy + 128} {yx},{yy + 136} {yx - 12},{yy + 128}" fill="#0a0a0d"/>'
+        # Neck & face (tilted slightly forward)
+        f'<rect x="{yx - 12}" y="{yy + 32}" width="24" height="28" fill="#a8a095"/>'
+        f'<path d="M{yx - 36},{yy - 26} Q{yx - 38},{yy + 14} {yx - 18},{yy + 36} '
+        f'Q{yx},{yy + 48} {yx + 18},{yy + 36} Q{yx + 38},{yy + 14} {yx + 36},{yy - 26} '
+        f'Q{yx},{yy - 54} {yx - 36},{yy - 26} Z" fill="url(#faceShade)" stroke="#111" stroke-width="1.5"/>'
+        # Yoru's crimson concentric Horsemen eyes
+        f'<path d="M{yx - 28},{yy - 4} Q{yx - 18},{yy - 11} {yx - 8},{yy - 4} Q{yx - 18},{yy + 3} {yx - 28},{yy - 4} Z" fill="#1a0508"/>'
+        f'<path d="M{yx + 8},{yy - 4} Q{yx + 18},{yy - 11} {yx + 28},{yy - 4} Q{yx + 18},{yy + 3} {yx + 8},{yy - 4} Z" fill="#1a0508"/>'
+        + horsemen_eye(yx - 18, yy - 4, 5.2, iris=CRIMSON, ring="#ff5555", pupil=INK)
+        + horsemen_eye(yx + 18, yy - 4, 5.2, iris=CRIMSON, ring="#ff5555", pupil=INK)
+        # Yoru's iconic cross-shaped scar (nose bridge + left cheek)
+        f'<path d="M{yx - 29},{yy + 8} Q{yx},{yy + 6} {yx + 29},{yy + 10}" fill="none" stroke="{CRIMSON}" stroke-width="2.2" stroke-linecap="round"/>'
+        f'<path d="M{yx + 22},{yy - 12} L{yx + 15},{yy + 32}" fill="none" stroke="{CRIMSON}" stroke-width="2" stroke-linecap="round"/>'
+        f'<path d="M{yx + 8},{yy + 20} L{yx + 26},{yy + 14}" fill="none" stroke="{CRIMSON}" stroke-width="1.5" stroke-linecap="round"/>'
+        # Nose shadow & smirk
+        f'<path d="M{yx - 2},{yy + 14} L{yx},{yy + 18} L{yx + 3},{yy + 16}" fill="none" stroke="#5a544c" stroke-width="1.4" stroke-linecap="round"/>'
+        f'<path d="M{yx - 11},{yy + 26} Q{yx},{yy + 30} {yx + 12},{yy + 24}" fill="none" stroke="#18161a" stroke-width="2" stroke-linecap="round"/>'
+        # Front bangs framing her face
+        f'<path d="M{yx - 42},{yy - 34} Q{yx - 26},{yy - 76} {yx + 6},{yy - 74} Q{yx + 38},{yy - 72} {yx + 44},{yy - 24} '
+        f'L{yx + 34},{yy - 14} Q{yx + 22},{yy - 44} {yx + 12},{yy - 16} L{yx + 4},{yy - 44} '
+        f'L{yx - 6},{yy - 16} Q{yx - 18},{yy - 44} {yx - 28},{yy - 14} L{yx - 38},{yy - 20} Z" fill="#0c0c10"/>'
+        # Flowing front hair strands across shoulders
+        f'<path d="M{yx - 44},{yy - 10} Q{yx - 38},{yy + 62} {yx - 16},{H} M{yx + 42},{yy - 8} Q{yx + 56},{yy + 58} {yx + 92},{H}" '
+        f'fill="none" stroke="#0c0c10" stroke-width="9" stroke-linecap="round"/>'
         f"</g>"
     )
 
@@ -147,37 +211,12 @@ def banner():
             f'fill="{PAPER}" opacity="0.85" text-anchor="middle">{ch}</text>'
         )
 
-    # Left typography block
+    # Clean left typography block (no owl behind text)
     body += (
         f'<rect x="56" y="48" width="156" height="30" fill="{CRIMSON}"/>'
         f'<rect x="56" y="75" width="156" height="3" fill="{GOLD}"/>'
         f'<text x="68" y="70" font-family="{FONT_M}" font-size="17" font-weight="700" fill="{PAPER}" letter-spacing="3">WAR DEVIL</text>'
     )
-    # Huge looming War Devil Owl (Potoo form from reference) sitting BEHIND MOHIT / BHOLE
-    ox, oy = 315, 220
-    body += (
-        f'<g class="owl" transform-origin="{ox}px {oy}px" opacity="0.96">'
-        # Massive dark feathered shoulders & body rising from behind MOHIT/BHOLE
-        f'<path d="M{ox - 138},{H} Q{ox - 145},{oy + 10} {ox - 102},{oy - 62} '
-        f'Q{ox - 115},{oy - 132} {ox - 54},{oy - 172} Q{ox},{oy - 196} {ox + 54},{oy - 172} '
-        f'Q{ox + 115},{oy - 132} {ox + 102},{oy - 62} Q{ox + 145},{oy + 10} {ox + 138},{H} Z" '
-        f'fill="#121217" stroke="{PAPER}" stroke-opacity="0.22" stroke-width="2"/>'
-        # Shaggy manga feather strokes on head, brow, and shoulders
-        f'<path d="M{ox - 92},{oy - 68} Q{ox - 54},{oy - 110} {ox},{oy - 118} Q{ox + 54},{oy - 110} {ox + 92},{oy - 68}" '
-        f'fill="none" stroke="#24242e" stroke-width="6" stroke-linecap="round"/>'
-        f'<path d="M{ox - 62},{oy - 166} L{ox - 46},{oy - 142} M{ox - 24},{oy - 182} L{ox - 18},{oy - 152} '
-        f'M{ox + 24},{oy - 182} L{ox + 18},{oy - 152} M{ox + 62},{oy - 166} L{ox + 46},{oy - 142}" '
-        f'stroke="#2c2c38" stroke-width="4" stroke-linecap="round"/>'
-        # HUGE bulging neon-yellow & crimson concentric Horsemen eyes (from uploaded reference)
-        + horsemen_eye(ox - 48, oy - 112, 34, iris="#ffea00", ring=CRIMSON, pupil=INK)
-        + horsemen_eye(ox + 48, oy - 112, 34, iris="#ffea00", ring=CRIMSON, pupil=INK)
-        # Blink eyelids
-        + f'<rect class="owl-lid" x="{ox - 88}" y="{oy - 150}" width="176" height="76" rx="28" fill="#121217"/>'
-        # Tucked dark beak between the eyes
-        f'<polygon points="{ox - 11},{oy - 84} {ox + 11},{oy - 84} {ox},{oy - 58}" fill="#08080b" stroke="{PAPER}" stroke-opacity="0.28" stroke-width="1.5"/>'
-        f"</g>"
-    )
-
     for txt, y in (("MOHIT", 175), ("BHOLE", 268)):
         body += (
             f'<text x="62" y="{y + 5}" font-family="{FONT_H}" font-size="104" fill="{DEEP}" letter-spacing="4">{txt}</text>'
