@@ -188,7 +188,7 @@ def banner():
         + horsemen_eye(yx - 18, yy - 4, 5.2, iris=CRIMSON, ring="#ff5555", pupil=INK)
         + horsemen_eye(yx + 18, yy - 4, 5.2, iris=CRIMSON, ring="#ff5555", pupil=INK)
         # Yoru's iconic cross-shaped scar (nose bridge + left cheek)
-        f'<path d="M{yx - 29},{yy + 8} Q{yx},{yy + 6} {yx + 29},{yy + 10}" fill="none" stroke="{CRIMSON}" stroke-width="2.2" stroke-linecap="round"/>'
+        + f'<path d="M{yx - 29},{yy + 8} Q{yx},{yy + 6} {yx + 29},{yy + 10}" fill="none" stroke="{CRIMSON}" stroke-width="2.2" stroke-linecap="round"/>'
         f'<path d="M{yx + 22},{yy - 12} L{yx + 15},{yy + 32}" fill="none" stroke="{CRIMSON}" stroke-width="2" stroke-linecap="round"/>'
         f'<path d="M{yx + 8},{yy + 20} L{yx + 26},{yy + 14}" fill="none" stroke="{CRIMSON}" stroke-width="1.5" stroke-linecap="round"/>'
         # Nose shadow & smirk
