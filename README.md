@@ -64,7 +64,7 @@
 
 <a href="https://github.com/Mohit-Bhole/fastfetch-stickers/blob/main/images/001.png"><img src="https://raw.githubusercontent.com/Mohit-Bhole/fastfetch-stickers/main/images/001.png" width="15%" alt="001.png" /></a> <a href="https://github.com/Mohit-Bhole/fastfetch-stickers/blob/main/images/002.png"><img src="https://raw.githubusercontent.com/Mohit-Bhole/fastfetch-stickers/main/images/002.png" width="15%" alt="002.png" /></a> <a href="https://github.com/Mohit-Bhole/fastfetch-stickers/blob/main/images/009.png"><img src="https://raw.githubusercontent.com/Mohit-Bhole/fastfetch-stickers/main/images/009.png" width="15%" alt="009.png" /></a> <a href="https://github.com/Mohit-Bhole/fastfetch-stickers/blob/main/images/012.png"><img src="https://raw.githubusercontent.com/Mohit-Bhole/fastfetch-stickers/main/images/012.png" width="15%" alt="012.png" /></a> <a href="https://github.com/Mohit-Bhole/fastfetch-stickers/blob/main/images/014.png"><img src="https://raw.githubusercontent.com/Mohit-Bhole/fastfetch-stickers/main/images/014.png" width="15%" alt="014.png" /></a> <a href="https://github.com/Mohit-Bhole/fastfetch-stickers/blob/main/images/015.png"><img src="https://raw.githubusercontent.com/Mohit-Bhole/fastfetch-stickers/main/images/015.png" width="15%" alt="015.png" /></a>
 
-<p><sub>Curated showcase from <a href="https://mohit-bhole.github.io/fastfetch-stickers/">Fastfetch Stickers</a> (95 stickers · <a href="https://github.com/Mohit-Bhole/fastfetch-stickers">repo</a>)</sub></p>
+<p><sub>Curated showcase from <a href="https://mohit-bhole.github.io/fastfetch-stickers/">Fastfetch Stickers</a> (415 stickers · <a href="https://github.com/Mohit-Bhole/fastfetch-stickers">repo</a>)</sub></p>
 </div>
 <!-- STICKERS:END -->
 
