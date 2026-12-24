@@ -110,18 +110,20 @@ def _pick_four_ascii(branch, paths):
     def _is_hourglass(p, lines, text):
         if any(k in _stem(p) for k in ("hourglass", "sandglass", "timer")):
             return True
-        if len(lines) < 10 or len(lines) > 34:
+        if len(lines) < 8 or len(lines) > 40:
             return False
-        # Hourglass has ZERO alphabetic letters (rejects roy-apoc, banners, etc.)
-        if any(ch.isalpha() for ch in text):
+        if "roy" in text.lower():
+            return False
+        # Hourglass has almost no alphabetic letters (rejects wordmark banners)
+        if sum(1 for ch in text if ch.isalpha()) > 4:
             return False
         widths = [len(ln.strip()) for ln in lines if ln.strip()]
-        if len(widths) < 8 or max(widths) > 42:
+        if len(widths) < 8 or max(widths) > 46:
             return False
         top_w = max(widths[: max(1, len(widths) // 4)])
         mid_w = min(widths[len(widths) // 3 : 2 * len(widths) // 3])
         bot_w = max(widths[-max(1, len(widths) // 4) :])
-        return top_w >= 8 and bot_w >= 8 and mid_w <= min(top_w, bot_w) * 0.55
+        return top_w >= 8 and bot_w >= 8 and mid_w <= min(top_w, bot_w) * 0.75
 
     def _is_ring(p, lines, text):
         # Hollow arc made of 'o', 'O', '0', '.' with a wide hollow interior
