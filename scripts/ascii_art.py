@@ -89,11 +89,11 @@ def _clean_lines(raw):
 
 
 def _pick_four_ascii(branch, paths):
-    """Matches the 4 requested ASCII pieces directly from the repo text files:
-    1. Linux penguin ('refined.' / 'reliable.' / 'ready.')
-    2. Hourglass (block/braille hourglass)
-    3. Crescent ring ('ooo 000 000 ooo')
-    4. Arch Linux triangle ('-++++-' / '=+++')
+    """Matches the 4 exact requested ASCII pieces from fastfetch-atelier:
+    1. adelie (Linux penguin: 'refined.' / 'reliable.' / 'ready.')
+    2. hourglass (narrow-waist grid/braille/block hourglass)
+    3. crescent ring (hollow arc made of 'o' and '0' only — NOT fedora)
+    4. arch triangle (exact arch / archlinux / arch-small — NOT anarchy)
     """
     loaded = []
     for p in paths:
@@ -104,50 +104,82 @@ def _pick_four_ascii(branch, paths):
         except Exception as exc:
             print(f"warning: could not read {p}: {exc}")
 
-    def _is_hourglass(text):
-        block_chars = sum(text.count(c) for c in ("⣿", "⣾", "⣷", "▓", "█", "▒", "░", "■", "□", "▪", "▫"))
-        return block_chars >= 40 and "refined" not in text.lower()
+    def _stem(p):
+        return os.path.splitext(os.path.basename(p).lower())[0]
 
-    def _is_ring(text):
-        return ("ooo" in text.lower() and "000" in text) or text.count("00o") >= 3
+    def _is_hourglass(p, lines, text):
+        if any(k in _stem(p) for k in ("hourglass", "sandglass", "timer")):
+            return True
+        if len(lines) < 10:
+            return False
+        # Must be composed overwhelmingly of uniform grid/braille/block glyphs (no letters/digits)
+        non_ws = [ch for ch in text if not ch.isspace()]
+        if not non_ws:
+            return False
+        if sum(1 for ch in non_ws if ch.isalnum()) > len(non_ws) * 0.05:
+            return False
+        # Hourglass shape: top and bottom rows are wider than the middle rows
+        widths = [len(ln.strip()) for ln in lines if ln.strip()]
+        if len(widths) < 8:
+            return False
+        top_w = max(widths[: len(widths) // 4])
+        mid_w = min(widths[len(widths) // 3 : 2 * len(widths) // 3])
+        bot_w = max(widths[-len(widths) // 4 :])
+        return top_w >= 8 and bot_w >= 8 and mid_w <= min(top_w, bot_w) * 0.65
 
-    def _is_arch_tri(text):
-        return (":::" in text or "++++" in text) and ("=+++" in text or "-++++-" in text or "+++" in text)
+    def _is_ring(p, lines, text):
+        # Match ONLY hollow arc of spaces, 'o', and '0' (like the screenshot: "ooo 000 000 ooo")
+        non_ws = [ch for ch in text if not ch.isspace()]
+        if not non_ws:
+            return False
+        allowed = set("oO0")
+        o0_ratio = sum(1 for ch in non_ws if ch in allowed) / len(non_ws)
+        return o0_ratio >= 0.90 and "000" in text and "ooo" in text.lower()
+
+    def _is_arch_tri(p, lines, text):
+        st = _stem(p)
+        if "anarchy" in st:
+            return False
+        if st in ("arch", "archlinux", "arch_small", "arch-small", "arch-duo", "arch2", "arch_linux"):
+            return True
+        return st.startswith("arch") and ("+++" in text or ":::" in text)
+
+    def _is_arch_content(p, lines, text):
+        if "anarchy" in _stem(p) or "refined." in text.lower():
+            return False
+        # Two-tone Arch triangle uses . : - + = with hollow interior (NOT solid # blocks)
+        return (
+            "#" not in text
+            and "-+++++-" in text
+            and ("=+++=" in text or ":+++=" in text)
+            and "...." in text
+        )
 
     matchers = [
-        ("penguin", lambda p, t: "refined." in t.lower() and "reliable." in t.lower()),
-        ("hourglass", lambda p, t: "hourglass" in p.lower() or _is_hourglass(t)),
-        ("ring", lambda p, t: _is_ring(t)),
-        ("arch", lambda p, t: "arch" in p.lower() and _is_arch_tri(t)),
+        ("penguin", lambda p, l, t: _stem(p) == "adelie" or ("refined." in t.lower() and "reliable." in t.lower())),
+        ("hourglass", _is_hourglass),
+        ("ring", _is_ring),
+        ("arch", _is_arch_tri),
     ]
 
     picked = []
     used = set()
     for label, fn in matchers:
         for p, lines, text in loaded:
-            if p not in used and fn(p, text):
+            if p not in used and fn(p, lines, text):
                 picked.append((p, lines))
                 used.add(p)
                 print(f"matched {label}: {p}")
                 break
 
-    # Secondary pass for arch triangle even if filename doesn't contain "arch"
+    # Content-based fallback for Arch triangle if filename differed
     if len(picked) < 4:
         for p, lines, text in loaded:
-            if p not in used and _is_arch_tri(text):
+            if p not in used and _is_arch_content(p, lines, text):
                 picked.append((p, lines))
                 used.add(p)
-                print(f"matched arch (by content): {p}")
+                print(f"matched arch (content): {p}")
                 break
-
-    # Final fallback to fill up to 4 if repo changed names
-    for p, lines, _ in loaded:
-        if len(picked) >= 4:
-            break
-        if p not in used:
-            picked.append((p, lines))
-            used.add(p)
-            print(f"fallback pick: {p}")
 
     return picked[:4]
 

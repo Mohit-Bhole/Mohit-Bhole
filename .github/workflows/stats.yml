@@ -13,6 +13,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: update-readme-assets
+  cancel-in-progress: false
+
 jobs:
   update:
     if: github.actor != 'github-actions[bot]'
@@ -26,7 +30,7 @@ jobs:
         run: |
           pip install --quiet playwright pillow
           playwright install chromium
-          playwright install-deps chromium
+          playwright install-deps chromium || true
       - name: Generate stats, pins, and dynamic terminal
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -59,5 +63,6 @@ jobs:
           git add assets/*.svg assets/*.png README.md
           if ! git diff --cached --quiet; then
             git commit -m "chore: update dynamic stats, galleries, and thumbnails"
+            git pull --rebase origin main
             git push
           fi

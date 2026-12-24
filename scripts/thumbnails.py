@@ -1,4 +1,4 @@
-"""Captures live GitHub Pages + README repo screenshots with Yoru borders matching pin-*.svg."""
+"""Captures live GitHub Pages + README repo screenshots with unified Yoru card framing."""
 import base64
 import html
 import importlib
@@ -20,8 +20,8 @@ SITES_END = "<!-- MISSIONS_SITES:END -->"
 REPOS_START = "<!-- MISSIONS_REPOS:START -->"
 REPOS_END = "<!-- MISSIONS_REPOS:END -->"
 
-INK_HEX, CRIMSON_HEX, DEEP_HEX, GOLD_HEX, PAPER_HEX, MUTED_HEX = (
-    "#09090B", "#D92128", "#7A0E16", "#F5B82E", "#EFE6D5", "#8C8478",
+INK_HEX, CRIMSON_HEX, DEEP_HEX, GOLD_HEX, PAPER_HEX, MUTED_HEX, LIVE_HEX = (
+    "#09090B", "#D92128", "#7A0E16", "#F5B82E", "#EFE6D5", "#8C8478", "#22C55E",
 )
 INK = (9, 9, 11)
 CRIMSON = (217, 33, 40)
@@ -30,6 +30,7 @@ DIV_BLEND = (61, 15, 18)   # #D92128 at 0.25 opacity over #09090B
 GOLD = (245, 184, 46)
 PAPER = (239, 230, 213)
 MUTED = (140, 132, 120)
+LIVE_GREEN = (34, 197, 94)
 
 FONT_M = "'JetBrains Mono','Fira Code','SFMono-Regular',Consolas,'Courier New',monospace"
 FONT_S = "'Segoe UI',Ubuntu,'Helvetica Neue',Arial,sans-serif"
@@ -41,7 +42,7 @@ SITES = [
         "desc": "Curated anime & Hyprland wallpapers web gallery.",
         "match": ["wallpaper-collection", "wallpapers-hyprland"],
         "fallback_url": "https://mohit-bhole.github.io/wallpaper-collection/",
-        "fallback_repo": f"https://github.com/{USERNAME}/Wallpapers-hyprland",
+        "fallback_repo": f"https://github.com/{USERNAME}/wallpaper-collection",
     },
     {
         "slug": "fastfetch-atelier",
@@ -55,9 +56,9 @@ SITES = [
         "slug": "zero-day-community",
         "title": "Zero Day Community",
         "desc": "Cyber security community portal and resources.",
-        "match": ["zero-day-community", "zeroday", "zero-day"],
-        "fallback_url": "https://mohit-bhole.github.io/zero-day-community/",
-        "fallback_repo": f"https://github.com/{USERNAME}/zero-day-community",
+        "match": ["zeroday-community", "zero-day-community", "zeroday", "zero-day"],
+        "fallback_url": "https://mohit-bhole.github.io/zeroday-community/",
+        "fallback_repo": f"https://github.com/{USERNAME}/zeroday-community",
     },
 ]
 
@@ -121,14 +122,25 @@ def resolve_sites(repos_by_name):
 
         site_url = spec["fallback_url"]
         repo_url = spec["fallback_repo"]
+        repo_name = repo_url.rstrip("/").split("/")[-1]
+        branch = "main"
+        lang = "Web"
+        stars = 0
+        forks = 0
         desc = spec["desc"]
+
         if matched_repo:
+            repo_name = matched_repo.get("name", repo_name)
             repo_url = matched_repo.get("html_url", repo_url)
+            branch = matched_repo.get("default_branch", "main")
+            lang = matched_repo.get("language") or "Web"
+            stars = matched_repo.get("stargazers_count", 0)
+            forks = matched_repo.get("forks_count", 0)
             if matched_repo.get("description"):
                 desc = matched_repo["description"].strip()
             if matched_repo.get("has_pages"):
                 try:
-                    pages = api_get(f"https://api.github.com/repos/{USERNAME}/{matched_repo['name']}/pages")
+                    pages = api_get(f"https://api.github.com/repos/{USERNAME}/{repo_name}/pages")
                     if pages.get("html_url"):
                         site_url = pages["html_url"]
                 except Exception:
@@ -136,10 +148,17 @@ def resolve_sites(repos_by_name):
             elif matched_repo.get("homepage"):
                 site_url = matched_repo["homepage"]
 
+        subtitle = f"{lang}  ·  {stars} stars  ·  {forks} forks"
         resolved.append({
             "slug": spec["slug"],
             "title": spec["title"],
+            "repo_name": repo_name,
+            "branch": branch,
             "desc": desc,
+            "lang": lang,
+            "stars": stars,
+            "forks": forks,
+            "subtitle": subtitle,
             "site_url": site_url,
             "repo_url": repo_url,
             "thumb": f"assets/thumb-{spec['slug']}.png",
@@ -149,12 +168,11 @@ def resolve_sites(repos_by_name):
 
 
 def render_svg_fallback(site, idx):
-    """Generates a Yoru-themed SVG card identical to pin-*.svg when no PNG screenshot exists yet."""
+    """Yoru-themed SVG card identical to pin-*.svg with identical stars/forks/lang + LIVE badge."""
     W, H = 580, 175
     desc = site["desc"]
     if len(desc) > 58:
         desc = desc[:55] + "…"
-    short_url = site["site_url"].replace("https://", "").rstrip("/")
 
     body = (
         f'<rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" fill="{INK_HEX}" stroke="{CRIMSON_HEX}" stroke-width="1.5"/>'
@@ -165,11 +183,10 @@ def render_svg_fallback(site, idx):
         f'<ellipse cx="30" cy="31" rx="2.8" ry="6" fill="none" stroke="{GOLD_HEX}" stroke-width="1.2"/>'
         f'<line x1="24" y1="31" x2="36" y2="31" stroke="{GOLD_HEX}" stroke-width="1.2"/>'
         f'<text x="46" y="37" font-family="{FONT_S}" font-size="20" font-weight="700" fill="{GOLD_HEX}">{html.escape(site["title"])}</text>'
-        f'<text x="24" y="74" font-family="{FONT_S}" font-size="15" fill="{PAPER_HEX}">{html.escape(desc)}</text>'
-        f'<text x="24" y="98" font-family="{FONT_M}" font-size="12.5" fill="{MUTED_HEX}">{html.escape(short_url)}</text>'
+        f'<text x="24" y="76" font-family="{FONT_S}" font-size="15" fill="{PAPER_HEX}">{html.escape(desc)}</text>'
         f'<line x1="24" y1="118" x2="{W - 24}" y2="118" stroke="{CRIMSON_HEX}" stroke-opacity="0.25" stroke-width="1"/>'
-        f'<circle cx="30" cy="144" r="5" fill="{GOLD_HEX}"/>'
-        f'<text x="43" y="149" font-family="{FONT_S}" font-size="13.5" fill="{PAPER_HEX}">GitHub Pages · Live</text>'
+        f'<circle cx="30" cy="144" r="5" fill="{LIVE_HEX}"/>'
+        f'<text x="43" y="149" font-family="{FONT_S}" font-size="13.5" fill="{PAPER_HEX}">LIVE  ·  {html.escape(site["subtitle"])}</text>'
     )
     bx, by, bw, bh = W - 126, 128, 106, 32
     body += (
@@ -201,7 +218,6 @@ def _load_font(image_font_mod, size, bold=False):
         if os.path.exists(path):
             return image_font_mod.truetype(path, size)
 
-    # Search /usr/share/fonts dynamically (handles any distro layout)
     if os.path.isdir("/usr/share/fonts"):
         preferred = ("bold", "bd", "-b") if bold else ("regular", "medium", "-r")
         fallback_ttf = None
@@ -227,21 +243,22 @@ def _load_font(image_font_mod, size, bold=False):
             except Exception:
                 pass
 
-    # Pillow 10.1+ scaled default font fallback
     try:
         return image_font_mod.load_default(size=size)
     except TypeError:
         return image_font_mod.load_default()
 
 
-def frame_thumbnail(raw_path, out_path, title, subtitle, tag):
-    """Frames any screenshot into a crisp 1160x820 Yoru card matching pin-*.svg."""
+def frame_thumbnail(raw_path, out_path, title, subtitle, tag, is_live=False):
+    """Frames any screenshot into a unified 1160x820 Yoru card.
+    Live cards show a green dot + LIVE tag in the subtitle; repo cards do not.
+    """
     pil_image = importlib.import_module("PIL.Image")
     pil_draw = importlib.import_module("PIL.ImageDraw")
     pil_font = importlib.import_module("PIL.ImageFont")
 
     W, H = 1160, 820
-    shot_w, shot_h = 1104, 621  # exact 16:9 box
+    shot_w, shot_h = 1104, 621
     shot_x, shot_y = 32, 22
 
     card = pil_image.new("RGB", (W, H), INK)
@@ -250,7 +267,6 @@ def frame_thumbnail(raw_path, out_path, title, subtitle, tag):
     resampler = getattr(getattr(pil_image, "Resampling", pil_image), "LANCZOS")
     img = pil_image.open(raw_path).convert("RGB")
 
-    # Center-crop/cover cleanly to 16:9 without stretching
     src_ratio = img.width / max(1, img.height)
     dst_ratio = shot_w / shot_h
     if src_ratio > dst_ratio * 1.15:
@@ -281,22 +297,34 @@ def frame_thumbnail(raw_path, out_path, title, subtitle, tag):
     draw.rectangle([1, 1, W - 2, H - 2], outline=CRIMSON, width=4)
     draw.rectangle([0, 0, 14, H], fill=CRIMSON)
 
-    # Top-right corner slash matching pin-*.svg with crisp readable tag
+    # Top-right corner slash with tag
     draw.polygon([(W - 140, 0), (W, 0), (W, 92), (W - 44, 92)], fill=DEEP_BLEND)
     font_tag = _load_font(pil_font, 28, bold=True)
     draw.text((W - 100, 16), tag, fill=PAPER, font=font_tag)
 
-    # Divider line matching pin-*.svg
+    # Divider line
     draw.line([(34, 668), (W - 34, 668)], fill=DIV_BLEND, width=2)
 
     font_title = _load_font(pil_font, 46, bold=True)
     font_sub = _load_font(pil_font, 27, bold=False)
+    font_live = _load_font(pil_font, 24, bold=True)
     font_btn = _load_font(pil_font, 28, bold=True)
 
-    # Truncate title slightly only if extremely long so it never collides with the button
+    # Title
     display_title = title if len(title) <= 26 else title[:25] + "…"
     draw.text((40, 686), display_title, fill=GOLD, font=font_title)
-    draw.text((40, 748), subtitle, fill=PAPER, font=font_sub)
+
+    # Subtitle (ONLY difference: live cards prefix a green dot + LIVE badge)
+    sub_x = 40
+    sub_y = 748
+    if is_live:
+        draw.ellipse([sub_x, sub_y + 7, sub_x + 18, sub_y + 25], fill=LIVE_GREEN)
+        draw.text((sub_x + 28, sub_y + 2), "LIVE", fill=LIVE_GREEN, font=font_live)
+        live_w = draw.textbbox((0, 0), "LIVE", font=font_live)[2]
+        sep_x = sub_x + 28 + live_w + 14
+        draw.text((sep_x, sub_y), f"·  {subtitle}", fill=PAPER, font=font_sub)
+    else:
+        draw.text((sub_x, sub_y), subtitle, fill=PAPER, font=font_sub)
 
     # Slanted OPEN button with gold bottom hairline and crisp centered text + drawn arrow
     bx, by, bw, bh = W - 270, 702, 230, 76
@@ -310,48 +338,12 @@ def frame_thumbnail(raw_path, out_path, title, subtitle, tag):
     ty = by + (bh - th) // 2 - tb[1] - 2
     draw.text((tx, ty), btn_label, fill=PAPER, font=font_btn)
 
-    # Crisp vector arrow (never breaks on missing font glyphs)
     ax = tx + tw + 14
     ay = by + bh // 2 - 2
     draw.line([(ax, ay), (ax + 24, ay)], fill=PAPER, width=4)
     draw.polygon([(ax + 18, ay - 9), (ax + 30, ay), (ax + 18, ay + 9)], fill=PAPER)
 
     card.save(out_path, format="PNG", optimize=True)
-
-
-def capture_site_screenshots(sites):
-    try:
-        pw_mod = importlib.import_module("playwright.sync_api")
-        sync_playwright = pw_mod.sync_playwright
-    except Exception:
-        print("playwright not installed; skipping live website screenshot capture")
-        return
-
-    with sync_playwright() as p:
-        browser = p.chromium.launch()
-        page = browser.new_page(viewport={"width": 1280, "height": 720}, color_scheme="dark")
-        for idx, site in enumerate(sites, start=1):
-            raw_path = os.path.join(OUT, f".raw-{site['slug']}.png")
-            out_path = os.path.join(OUT, f"thumb-{site['slug']}.png")
-            short_url = site["site_url"].replace("https://", "").rstrip("/")
-            try:
-                try:
-                    page.goto(site["site_url"], wait_until="networkidle", timeout=35000)
-                except Exception:
-                    page.goto(site["site_url"], wait_until="domcontentloaded", timeout=35000)
-                page.wait_for_timeout(2500)
-                page.screenshot(path=raw_path)
-                try:
-                    frame_thumbnail(raw_path, out_path, site["title"], short_url, f"L-0{idx}")
-                except Exception as f_exc:
-                    print(f"warning: framing failed ({f_exc}); saving raw screenshot")
-                    os.replace(raw_path, out_path)
-                if os.path.exists(raw_path):
-                    os.remove(raw_path)
-                print(f"captured live site {site['site_url']} -> {out_path}")
-            except Exception as exc:
-                print(f"warning: failed to capture {site['site_url']}: {exc}")
-        browser.close()
 
 
 def _normalize_readme_img_url(repo_name, branch, raw_src):
@@ -362,20 +354,17 @@ def _normalize_readme_img_url(repo_name, branch, raw_src):
     if low.endswith(".svg") or low.endswith(".gif"):
         return None
     if raw_src.startswith("http://") or raw_src.startswith("https://"):
-        # Convert github.com/.../blob/... -> raw.githubusercontent.com/...
         m = re.match(r"https://github\.com/([^/]+)/([^/]+)/blob/([^/]+)/(.+)", raw_src)
         if m:
             u, r, br, path = m.groups()
             return f"https://raw.githubusercontent.com/{u}/{r}/{br}/{path}"
         return raw_src
-    # Relative path inside the repository
     clean = raw_src.lstrip("./")
     quoted = urllib.parse.quote(clean, safe="/")
     return f"https://raw.githubusercontent.com/{USERNAME}/{repo_name}/{branch}/{quoted}"
 
 
 def _find_readme_screenshot(repo_name, branch):
-    # 1. Check README markdown for embedded images
     try:
         readme_data = api_get(f"https://api.github.com/repos/{USERNAME}/{repo_name}/readme")
         md = base64.b64decode(readme_data.get("content", "")).decode("utf-8", errors="replace")
@@ -387,7 +376,6 @@ def _find_readme_screenshot(repo_name, branch):
     except Exception:
         pass
 
-    # 2. Fallback: search repo tree for screenshot images
     try:
         tree = api_get(f"https://api.github.com/repos/{USERNAME}/{repo_name}/git/trees/{branch}?recursive=1")
         imgs = [
@@ -397,7 +385,6 @@ def _find_readme_screenshot(repo_name, branch):
             and item["path"].lower().endswith(IMG_EXTS)
             and not any(tok in item["path"].lower() for tok in SKIP_IMG_TOKENS)
         ]
-        # Prefer paths inside screenshot/preview/demo/assets/docs folders
         preferred = [
             p for p in imgs
             if any(k in p.lower() for k in ("screenshot", "preview", "demo", "docs/", "assets/", "images/", "media/"))
@@ -409,6 +396,68 @@ def _find_readme_screenshot(repo_name, branch):
     except Exception:
         pass
     return None
+
+
+def capture_site_screenshots(sites):
+    """Captures real live GitHub Pages screenshots via Playwright when available;
+    otherwise keeps any existing thumb-*.png or falls back to README screenshot.
+    """
+    sync_playwright = None
+    try:
+        pw_mod = importlib.import_module("playwright.sync_api")
+        sync_playwright = pw_mod.sync_playwright
+    except Exception:
+        print("playwright not installed; preserving existing live thumbnails or using README screenshot fallback")
+
+    if sync_playwright is not None:
+        try:
+            with sync_playwright() as p:
+                browser = p.chromium.launch(args=["--no-sandbox", "--disable-dev-shm-usage"])
+                page = browser.new_page(viewport={"width": 1280, "height": 720}, color_scheme="dark")
+                for idx, site in enumerate(sites, start=1):
+                    raw_path = os.path.join(OUT, f".raw-{site['slug']}.png")
+                    out_path = os.path.join(OUT, f"thumb-{site['slug']}.png")
+                    try:
+                        try:
+                            page.goto(site["site_url"], wait_until="networkidle", timeout=35000)
+                        except Exception:
+                            page.goto(site["site_url"], wait_until="domcontentloaded", timeout=35000)
+                        page.wait_for_timeout(2500)
+                        page.screenshot(path=raw_path)
+                        frame_thumbnail(raw_path, out_path, site["title"], site["subtitle"], f"L-0{idx}", is_live=True)
+                        if os.path.exists(raw_path):
+                            os.remove(raw_path)
+                        print(f"captured live site {site['site_url']} -> {out_path}")
+                    except Exception as exc:
+                        print(f"warning: failed to capture {site['site_url']}: {exc}")
+                        if os.path.exists(raw_path):
+                            os.remove(raw_path)
+                browser.close()
+            return
+        except Exception as exc:
+            print(f"warning: playwright launch failed ({exc}); using fallback screenshots")
+
+    # Fallback when Playwright isn't installed locally
+    for idx, site in enumerate(sites, start=1):
+        out_path = os.path.join(OUT, f"thumb-{site['slug']}.png")
+        if os.path.exists(out_path):
+            print(f"kept existing live thumbnail: {out_path}")
+            continue
+        raw_path = os.path.join(OUT, f".raw-{site['slug']}.png")
+        img_url = _find_readme_screenshot(site["repo_name"], site["branch"])
+        if img_url:
+            try:
+                data = download_bytes(img_url)
+                with open(raw_path, "wb") as f:
+                    f.write(data)
+                frame_thumbnail(raw_path, out_path, site["title"], site["subtitle"], f"L-0{idx}", is_live=True)
+                if os.path.exists(raw_path):
+                    os.remove(raw_path)
+                print(f"framed fallback README screenshot for live site {site['title']} -> {out_path}")
+            except Exception as exc:
+                print(f"warning: fallback screenshot failed for {site['title']}: {exc}")
+                if os.path.exists(raw_path):
+                    os.remove(raw_path)
 
 
 def capture_repo_screenshots(repos_by_name):
@@ -430,16 +479,14 @@ def capture_repo_screenshots(repos_by_name):
                 data = download_bytes(img_url)
                 with open(raw_path, "wb") as f:
                     f.write(data)
-                try:
-                    frame_thumbnail(raw_path, out_path, repo_name, subtitle, f"M-0{idx}")
-                    print(f"framed repo screenshot {repo_name} ({img_url}) -> {out_path}")
-                except Exception as f_exc:
-                    print(f"warning: could not frame {repo_name} ({f_exc}); saving raw image")
-                    os.replace(raw_path, out_path)
+                frame_thumbnail(raw_path, out_path, repo_name, subtitle, f"M-0{idx}", is_live=False)
                 if os.path.exists(raw_path):
                     os.remove(raw_path)
+                print(f"framed repo screenshot {repo_name} ({img_url}) -> {out_path}")
             except Exception as exc:
-                print(f"warning: failed to download screenshot for {repo_name} ({img_url}): {exc}")
+                print(f"warning: failed to frame {repo_name} ({img_url}): {exc}")
+                if os.path.exists(raw_path):
+                    os.remove(raw_path)
         else:
             print(f"no README screenshot found for {repo_name}; keeping {fallback_svg}")
 
