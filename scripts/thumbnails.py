@@ -69,7 +69,12 @@ REPO_PROJECTS = [
         "https://raw.githubusercontent.com/Mohit-Bhole/ASL-translator/4254737d4868ca31206be92b6a75c38b7486793a/file_00000000e9dc8211964556106aef03cf.png",
     ),
     ("loan", "Loan-management-System", "assets/pin-loan.svg", None),
-    ("clock", "Caelestia-desktop-clock", "assets/pin-clock.svg", None),
+    (
+        "clock",
+        "Caelestia-desktop-clock",
+        "assets/pin-clock.svg",
+        "https://raw.githubusercontent.com/Mohit-Bhole/Caelestia-desktop-clock/main/assets/screenshots/control-centre.png",
+    ),
     ("rofi", "RofiBasedPackageManager", "assets/pin-rofi.svg", None),
     ("prometheus", "Prometheus", "assets/pin-prometheus.svg", None),
 ]
