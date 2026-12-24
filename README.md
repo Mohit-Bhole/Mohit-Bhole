@@ -31,9 +31,14 @@
 <!-- MISSIONS_SITES:START -->
 <div align="center">
 
-<a href="https://mohit-bhole.github.io/wallpaper-collection/"><img src="assets/thumb-wallpaper-collection.png" width="32%" alt="Wallpaper Collection" /></a>
-<a href="https://mohit-bhole.github.io/fastfetch-atelier/"><img src="assets/thumb-fastfetch-atelier.png" width="32%" alt="Fastfetch Atelier" /></a>
-<a href="https://mohit-bhole.github.io/zeroday-community/"><img src="assets/thumb-zero-day-community.png" width="32%" alt="Zero Day Community" /></a>
+<a href="https://mohit-bhole.github.io/wallpaper-collection/"><img src="assets/site-wallpaper-collection.svg" width="49%" alt="Wallpaper Collection" /></a>
+<a href="https://mohit-bhole.github.io/fastfetch-atelier/"><img src="assets/site-fastfetch-atelier.svg" width="49%" alt="Fastfetch Atelier" /></a>
+<br/>
+<sub><b>Wallpaper Collection</b> (<a href="https://mohit-bhole.github.io/wallpaper-collection/">Live ↗</a> · <a href="https://github.com/Mohit-Bhole/wallpaper-collection">Repo</a>) &nbsp;&nbsp;|&nbsp;&nbsp; <b>Fastfetch Atelier</b> (<a href="https://mohit-bhole.github.io/fastfetch-atelier/">Live ↗</a> · <a href="https://github.com/Mohit-Bhole/fastfetch-atelier">Repo</a>)</sub>
+<br/><br/>
+<a href="https://mohit-bhole.github.io/zeroday-community/"><img src="assets/site-zero-day-community.svg" width="49%" alt="Zero Day Community" /></a>
+<br/>
+<sub><b>Zero Day Community</b> (<a href="https://mohit-bhole.github.io/zeroday-community/">Live ↗</a> · <a href="https://github.com/Mohit-Bhole/zeroday-community">Repo</a>)</sub>
 
 </div>
 <!-- MISSIONS_SITES:END -->
@@ -63,7 +68,7 @@
 <br/>
 <a href="https://github.com/Mohit-Bhole/Wallpapers-hyprland/blob/main/wallpapers/makimaeyes.jpg"><img src="https://raw.githubusercontent.com/Mohit-Bhole/Wallpapers-hyprland/main/wallpapers/makimaeyes.jpg" width="31%" alt="makimaeyes.jpg" /></a> <a href="https://github.com/Mohit-Bhole/Wallpapers-hyprland/blob/main/wallpapers/kusuriya-no-3840x2160-27222.jpg"><img src="https://raw.githubusercontent.com/Mohit-Bhole/Wallpapers-hyprland/main/wallpapers/kusuriya-no-3840x2160-27222.jpg" width="31%" alt="kusuriya-no-3840x2160-27222.jpg" /></a> <a href="https://github.com/Mohit-Bhole/Wallpapers-hyprland/blob/main/wallpapers/509169-Anime-Rascal-Does-Not-Dream-of-Bunny-Girl-Senpai-700257097.jpg"><img src="https://raw.githubusercontent.com/Mohit-Bhole/Wallpapers-hyprland/main/wallpapers/509169-Anime-Rascal-Does-Not-Dream-of-Bunny-Girl-Senpai-700257097.jpg" width="31%" alt="509169-Anime-Rascal-Does-Not-Dream-of-Bunny-Girl-Senpai-700257097.jpg" /></a>
 
-<p><sub>Curated showcase from <a href="https://mohit-bhole.github.io/wallpaper-collection/">Wallpapers Collection</a> (325 wallpapers)</sub></p>
+<p><sub>Curated showcase from <a href="https://mohit-bhole.github.io/wallpaper-collection/">Wallpapers Collection</a> (251 wallpapers)</sub></p>
 </div>
 <!-- WALLPAPERS:END -->
 
@@ -72,11 +77,22 @@
 <!-- STICKERS:START -->
 <div align="center">
 
-<a href="https://github.com/Mohit-Bhole/fastfetch-atelier/blob/main/assets/screenshots/configs/ascii.png"><img src="https://raw.githubusercontent.com/Mohit-Bhole/fastfetch-atelier/main/assets/screenshots/configs/ascii.png" width="15%" alt="ascii.png" /></a> <a href="https://github.com/Mohit-Bhole/fastfetch-atelier/blob/main/assets/screenshots/configs/config.png"><img src="https://raw.githubusercontent.com/Mohit-Bhole/fastfetch-atelier/main/assets/screenshots/configs/config.png" width="15%" alt="config.png" /></a> <a href="https://github.com/Mohit-Bhole/fastfetch-atelier/blob/main/assets/screenshots/configs/cyberpunk.png"><img src="https://raw.githubusercontent.com/Mohit-Bhole/fastfetch-atelier/main/assets/screenshots/configs/cyberpunk.png" width="15%" alt="cyberpunk.png" /></a> <a href="https://github.com/Mohit-Bhole/fastfetch-atelier/blob/main/assets/screenshots/configs/detailed.png"><img src="https://raw.githubusercontent.com/Mohit-Bhole/fastfetch-atelier/main/assets/screenshots/configs/detailed.png" width="15%" alt="detailed.png" /></a> <a href="https://github.com/Mohit-Bhole/fastfetch-atelier/blob/main/assets/screenshots/configs/minimal.png"><img src="https://raw.githubusercontent.com/Mohit-Bhole/fastfetch-atelier/main/assets/screenshots/configs/minimal.png" width="15%" alt="minimal.png" /></a> <a href="https://github.com/Mohit-Bhole/fastfetch-atelier/blob/main/assets/screenshots/configs/startup.png"><img src="https://raw.githubusercontent.com/Mohit-Bhole/fastfetch-atelier/main/assets/screenshots/configs/startup.png" width="15%" alt="startup.png" /></a>
+<a href="https://github.com/Mohit-Bhole/fastfetch-atelier/blob/main/images/001.png"><img src="https://raw.githubusercontent.com/Mohit-Bhole/fastfetch-atelier/main/images/001.png" width="15%" alt="001.png" /></a> <a href="https://github.com/Mohit-Bhole/fastfetch-atelier/blob/main/images/002.png"><img src="https://raw.githubusercontent.com/Mohit-Bhole/fastfetch-atelier/main/images/002.png" width="15%" alt="002.png" /></a> <a href="https://github.com/Mohit-Bhole/fastfetch-atelier/blob/main/images/009.png"><img src="https://raw.githubusercontent.com/Mohit-Bhole/fastfetch-atelier/main/images/009.png" width="15%" alt="009.png" /></a> <a href="https://github.com/Mohit-Bhole/fastfetch-atelier/blob/main/images/012.png"><img src="https://raw.githubusercontent.com/Mohit-Bhole/fastfetch-atelier/main/images/012.png" width="15%" alt="012.png" /></a> <a href="https://github.com/Mohit-Bhole/fastfetch-atelier/blob/main/images/014.png"><img src="https://raw.githubusercontent.com/Mohit-Bhole/fastfetch-atelier/main/images/014.png" width="15%" alt="014.png" /></a> <a href="https://github.com/Mohit-Bhole/fastfetch-atelier/blob/main/images/015.png"><img src="https://raw.githubusercontent.com/Mohit-Bhole/fastfetch-atelier/main/images/015.png" width="15%" alt="015.png" /></a>
 
-<p><sub>Curated showcase from <a href="https://mohit-bhole.github.io/fastfetch-atelier/">Fastfetch Stickers</a> (836 stickers · <a href="https://github.com/Mohit-Bhole/fastfetch-atelier">repo</a>)</sub></p>
+<p><sub>Curated showcase from <a href="https://mohit-bhole.github.io/fastfetch-atelier/">Fastfetch Atelier</a> (415 stickers · <a href="https://github.com/Mohit-Bhole/fastfetch-atelier">repo</a>)</sub></p>
 </div>
 <!-- STICKERS:END -->
+
+<img src="assets/h-ascii.svg" width="100%" alt="ASCII collection" />
+
+<!-- ASCII:START -->
+<div align="center">
+
+<a href="https://mohit-bhole.github.io/fastfetch-atelier/"><img src="assets/ascii-preview.svg" width="100%" alt="ASCII Collection (94 pieces)" /></a>
+
+<p><sub>Curated showcase from <a href="https://mohit-bhole.github.io/fastfetch-atelier/">Fastfetch Atelier</a> (94 ASCII art · <a href="https://github.com/Mohit-Bhole/fastfetch-atelier">repo</a>)</sub></p>
+</div>
+<!-- ASCII:END -->
 
 <img src="assets/h-record.svg" width="100%" alt="Battle record" />
 

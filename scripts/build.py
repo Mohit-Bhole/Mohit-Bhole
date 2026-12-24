@@ -477,6 +477,7 @@ if __name__ == "__main__":
         ("missions", "MISSIONS", "任務"),
         ("wallpapers", "WALLPAPER COLLECTION", "壁紙"),
         ("stickers", "STICKER COLLECTION", "貼紙"),
+        ("ascii", "ASCII COLLECTION", "文字絵"),
         ("record", "BATTLE RECORD", "戦績"),
         ("chain", "THE CHAIN", "鎖"),
     ]:

@@ -41,6 +41,11 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_ACTOR: ${{ github.repository_owner }}
         run: python scripts/stickers.py
+      - name: Update ASCII collection
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_ACTOR: ${{ github.repository_owner }}
+        run: python scripts/ascii_art.py
       - name: Capture GitHub Pages website thumbnails
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
