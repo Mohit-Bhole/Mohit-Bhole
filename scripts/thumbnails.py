@@ -62,11 +62,16 @@ SITES = [
 ]
 
 REPO_PROJECTS = [
-    ("asl", "ASL-translator", "assets/pin-asl.svg"),
-    ("loan", "Loan-management-System", "assets/pin-loan.svg"),
-    ("clock", "Caelestia-desktop-clock", "assets/pin-clock.svg"),
-    ("rofi", "RofiBasedPackageManager", "assets/pin-rofi.svg"),
-    ("prometheus", "Prometheus", "assets/pin-prometheus.svg"),
+    (
+        "asl",
+        "ASL-translator",
+        "assets/pin-asl.svg",
+        "https://raw.githubusercontent.com/Mohit-Bhole/ASL-translator/4254737d4868ca31206be92b6a75c38b7486793a/file_00000000e9dc8211964556106aef03cf.png",
+    ),
+    ("loan", "Loan-management-System", "assets/pin-loan.svg", None),
+    ("clock", "Caelestia-desktop-clock", "assets/pin-clock.svg", None),
+    ("rofi", "RofiBasedPackageManager", "assets/pin-rofi.svg", None),
+    ("prometheus", "Prometheus", "assets/pin-prometheus.svg", None),
 ]
 
 SKIP_IMG_TOKENS = (
@@ -174,23 +179,63 @@ def render_svg_fallback(site, idx):
 
 def _load_font(image_font_mod, size, bold=False):
     candidates = [
+        # Debian / Ubuntu
         "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf" if bold else "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
         "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf" if bold else "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
+        "/usr/share/fonts/truetype/noto/NotoSans-Bold.ttf" if bold else "/usr/share/fonts/truetype/noto/NotoSans-Regular.ttf",
+        "/usr/share/fonts/truetype/ubuntu/Ubuntu-B.ttf" if bold else "/usr/share/fonts/truetype/ubuntu/Ubuntu-R.ttf",
+        # Arch Linux
         "/usr/share/fonts/TTF/DejaVuSans-Bold.ttf" if bold else "/usr/share/fonts/TTF/DejaVuSans.ttf",
+        "/usr/share/fonts/TTF/JetBrainsMonoNerdFont-Bold.ttf" if bold else "/usr/share/fonts/TTF/JetBrainsMonoNerdFont-Regular.ttf",
+        "/usr/share/fonts/TTF/LiberationSans-Bold.ttf" if bold else "/usr/share/fonts/TTF/LiberationSans-Regular.ttf",
+        "/usr/share/fonts/liberation/LiberationSans-Bold.ttf" if bold else "/usr/share/fonts/liberation/LiberationSans-Regular.ttf",
+        "/usr/share/fonts/noto/NotoSans-Bold.ttf" if bold else "/usr/share/fonts/noto/NotoSans-Regular.ttf",
+        "/usr/share/fonts/gnu-free/FreeSansBold.ttf" if bold else "/usr/share/fonts/gnu-free/FreeSans.ttf",
     ]
     for path in candidates:
         if os.path.exists(path):
             return image_font_mod.truetype(path, size)
-    return image_font_mod.load_default()
+
+    # Search /usr/share/fonts dynamically (handles any distro layout)
+    if os.path.isdir("/usr/share/fonts"):
+        preferred = ("bold", "bd", "-b") if bold else ("regular", "medium", "-r")
+        fallback_ttf = None
+        for root, _, files in os.walk("/usr/share/fonts"):
+            for fn in sorted(files):
+                low = fn.lower()
+                if not low.endswith((".ttf", ".otf")):
+                    continue
+                if "emoji" in low or "symbol" in low or "math" in low:
+                    continue
+                full = os.path.join(root, fn)
+                if fallback_ttf is None:
+                    fallback_ttf = full
+                if any(k in low for k in ("sans", "mono", "jetbrains", "inter", "roboto", "noto", "dejavu", "liberation")):
+                    if any(p in low for p in preferred):
+                        try:
+                            return image_font_mod.truetype(full, size)
+                        except Exception:
+                            continue
+        if fallback_ttf:
+            try:
+                return image_font_mod.truetype(fallback_ttf, size)
+            except Exception:
+                pass
+
+    # Pillow 10.1+ scaled default font fallback
+    try:
+        return image_font_mod.load_default(size=size)
+    except TypeError:
+        return image_font_mod.load_default()
 
 
 def frame_thumbnail(raw_path, out_path, title, subtitle, tag):
-    """Frames any screenshot into a crisp 1160x780 Yoru card matching pin-*.svg."""
+    """Frames any screenshot into a crisp 1160x820 Yoru card matching pin-*.svg."""
     pil_image = importlib.import_module("PIL.Image")
     pil_draw = importlib.import_module("PIL.ImageDraw")
     pil_font = importlib.import_module("PIL.ImageFont")
 
-    W, H = 1160, 780
+    W, H = 1160, 820
     shot_w, shot_h = 1104, 621  # exact 16:9 box
     shot_x, shot_y = 32, 22
 
@@ -204,19 +249,16 @@ def frame_thumbnail(raw_path, out_path, title, subtitle, tag):
     src_ratio = img.width / max(1, img.height)
     dst_ratio = shot_w / shot_h
     if src_ratio > dst_ratio * 1.15:
-        # Very wide: fit width cleanly inside dark frame (letterbox)
         fit_w = shot_w
         fit_h = max(1, int(shot_w / src_ratio))
         resized = img.resize((fit_w, fit_h), resampler)
         card.paste(resized, (shot_x, shot_y + (shot_h - fit_h) // 2))
     elif src_ratio < dst_ratio * 0.72:
-        # Tall/portrait: fit height cleanly inside dark frame (pillarbox)
         fit_h = shot_h
         fit_w = max(1, int(shot_h * src_ratio))
         resized = img.resize((fit_w, fit_h), resampler)
         card.paste(resized, (shot_x + (shot_w - fit_w) // 2, shot_y))
     else:
-        # Close to 16:9: cover-crop cleanly
         if src_ratio > dst_ratio:
             new_w = int(img.height * dst_ratio)
             left = (img.width - new_w) // 2
@@ -228,32 +270,46 @@ def frame_thumbnail(raw_path, out_path, title, subtitle, tag):
         card.paste(img.resize((shot_w, shot_h), resampler), (shot_x, shot_y))
 
     # Inner screenshot border
-    draw.rectangle([shot_x - 2, shot_y - 2, shot_x + shot_w + 1, shot_y + shot_h + 1], outline=DIV_BLEND, width=2)
+    draw.rectangle([shot_x - 2, shot_y - 2, shot_x + shot_w + 1, shot_y + shot_h + 1], outline=DIV_BLEND, width=3)
 
     # Outer border + 14px left crimson accent bar
-    draw.rectangle([1, 1, W - 2, H - 2], outline=CRIMSON, width=3)
+    draw.rectangle([1, 1, W - 2, H - 2], outline=CRIMSON, width=4)
     draw.rectangle([0, 0, 14, H], fill=CRIMSON)
 
-    # Top-right corner slash matching pin-*.svg
-    draw.polygon([(W - 110, 0), (W, 0), (W, 110)], fill=DEEP_BLEND)
-    font_tag = _load_font(pil_font, 22, bold=True)
-    draw.text((W - 68, 18), tag, fill=PAPER, font=font_tag)
+    # Top-right corner slash matching pin-*.svg with crisp readable tag
+    draw.polygon([(W - 140, 0), (W, 0), (W, 92), (W - 44, 92)], fill=DEEP_BLEND)
+    font_tag = _load_font(pil_font, 28, bold=True)
+    draw.text((W - 100, 16), tag, fill=PAPER, font=font_tag)
 
     # Divider line matching pin-*.svg
     draw.line([(34, 668), (W - 34, 668)], fill=DIV_BLEND, width=2)
 
-    font_title = _load_font(pil_font, 36, bold=True)
-    font_sub = _load_font(pil_font, 22, bold=False)
-    font_btn = _load_font(pil_font, 22, bold=True)
+    font_title = _load_font(pil_font, 46, bold=True)
+    font_sub = _load_font(pil_font, 27, bold=False)
+    font_btn = _load_font(pil_font, 28, bold=True)
 
-    draw.text((38, 682), title, fill=GOLD, font=font_title)
-    draw.text((38, 728), subtitle, fill=MUTED, font=font_sub)
+    # Truncate title slightly only if extremely long so it never collides with the button
+    display_title = title if len(title) <= 26 else title[:25] + "…"
+    draw.text((40, 686), display_title, fill=GOLD, font=font_title)
+    draw.text((40, 748), subtitle, fill=PAPER, font=font_sub)
 
-    # Slanted OPEN -> button with gold bottom hairline
-    bx, by, bw, bh = W - 244, 690, 206, 62
-    draw.polygon([(bx + 14, by), (bx + bw, by), (bx + bw - 14, by + bh), (bx, by + bh)], fill=CRIMSON)
-    draw.line([(bx, by + bh), (bx + bw - 14, by + bh)], fill=GOLD, width=4)
-    draw.text((bx + 44, by + 18), "OPEN →", fill=PAPER, font=font_btn)
+    # Slanted OPEN button with gold bottom hairline and crisp centered text + drawn arrow
+    bx, by, bw, bh = W - 270, 702, 230, 76
+    draw.polygon([(bx + 16, by), (bx + bw, by), (bx + bw - 16, by + bh), (bx, by + bh)], fill=CRIMSON)
+    draw.line([(bx, by + bh), (bx + bw - 16, by + bh)], fill=GOLD, width=5)
+
+    btn_label = "OPEN"
+    tb = draw.textbbox((0, 0), btn_label, font=font_btn)
+    tw, th = tb[2] - tb[0], tb[3] - tb[1]
+    tx = bx + (bw - tw - 34) // 2
+    ty = by + (bh - th) // 2 - tb[1] - 2
+    draw.text((tx, ty), btn_label, fill=PAPER, font=font_btn)
+
+    # Crisp vector arrow (never breaks on missing font glyphs)
+    ax = tx + tw + 14
+    ay = by + bh // 2 - 2
+    draw.line([(ax, ay), (ax + 24, ay)], fill=PAPER, width=4)
+    draw.polygon([(ax + 18, ay - 9), (ax + 30, ay), (ax + 18, ay + 9)], fill=PAPER)
 
     card.save(out_path, format="PNG", optimize=True)
 
@@ -352,18 +408,18 @@ def _find_readme_screenshot(repo_name, branch):
 
 def capture_repo_screenshots(repos_by_name):
     resolved = []
-    for idx, (slug, repo_name, fallback_svg) in enumerate(REPO_PROJECTS, start=1):
+    for idx, (slug, repo_name, fallback_svg, override_url) in enumerate(REPO_PROJECTS, start=1):
         meta = repos_by_name.get(repo_name.lower(), {})
         branch = meta.get("default_branch", "main")
         lang = meta.get("language") or "Code"
         stars = meta.get("stargazers_count", 0)
         forks = meta.get("forks_count", 0)
-        subtitle = f"{lang}  ·  ★ {stars}  ·  ⑂ {forks}"
+        subtitle = f"{lang}  ·  {stars} stars  ·  {forks} forks"
         repo_url = meta.get("html_url", f"https://github.com/{USERNAME}/{repo_name}")
         out_path = os.path.join(OUT, f"thumb-{slug}.png")
         raw_path = os.path.join(OUT, f".raw-{slug}.png")
 
-        img_url = _find_readme_screenshot(repo_name, branch)
+        img_url = override_url or _find_readme_screenshot(repo_name, branch)
         if img_url:
             try:
                 data = download_bytes(img_url)
