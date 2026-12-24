@@ -110,31 +110,27 @@ def _pick_four_ascii(branch, paths):
     def _is_hourglass(p, lines, text):
         if any(k in _stem(p) for k in ("hourglass", "sandglass", "timer")):
             return True
-        if len(lines) < 10:
+        if len(lines) < 10 or len(lines) > 34:
             return False
-        # Must be composed overwhelmingly of uniform grid/braille/block glyphs (no letters/digits)
-        non_ws = [ch for ch in text if not ch.isspace()]
-        if not non_ws:
+        # Hourglass has ZERO alphabetic letters (rejects roy-apoc, banners, etc.)
+        if any(ch.isalpha() for ch in text):
             return False
-        if sum(1 for ch in non_ws if ch.isalnum()) > len(non_ws) * 0.05:
-            return False
-        # Hourglass shape: top and bottom rows are wider than the middle rows
         widths = [len(ln.strip()) for ln in lines if ln.strip()]
-        if len(widths) < 8:
+        if len(widths) < 8 or max(widths) > 42:
             return False
-        top_w = max(widths[: len(widths) // 4])
+        top_w = max(widths[: max(1, len(widths) // 4)])
         mid_w = min(widths[len(widths) // 3 : 2 * len(widths) // 3])
-        bot_w = max(widths[-len(widths) // 4 :])
-        return top_w >= 8 and bot_w >= 8 and mid_w <= min(top_w, bot_w) * 0.65
+        bot_w = max(widths[-max(1, len(widths) // 4) :])
+        return top_w >= 8 and bot_w >= 8 and mid_w <= min(top_w, bot_w) * 0.55
 
     def _is_ring(p, lines, text):
-        # Match ONLY hollow arc of spaces, 'o', and '0' (like the screenshot: "ooo 000 000 ooo")
+        # Hollow arc made of 'o', 'O', '0', '.' with a wide hollow interior
         non_ws = [ch for ch in text if not ch.isspace()]
-        if not non_ws:
+        if len(non_ws) < 30:
             return False
-        allowed = set("oO0")
-        o0_ratio = sum(1 for ch in non_ws if ch in allowed) / len(non_ws)
-        return o0_ratio >= 0.90 and "000" in text and "ooo" in text.lower()
+        o0_ratio = sum(1 for ch in non_ws if ch in "oO0.") / len(non_ws)
+        has_hollow_mid = any(" " * 10 in ln.strip() for ln in lines)
+        return o0_ratio >= 0.85 and has_hollow_mid and ("00" in text or "oo" in text.lower())
 
     def _is_arch_tri(p, lines, text):
         st = _stem(p)
