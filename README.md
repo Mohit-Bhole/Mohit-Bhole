@@ -31,33 +31,35 @@
 <!-- MISSIONS_SITES:START -->
 <div align="center">
 
-<a href="https://mohit-bhole.github.io/wallpaper-collection/"><img src="assets/thumb-wallpaper-collection.png" width="49%" alt="Wallpaper Collection" /></a>
-<a href="https://mohit-bhole.github.io/fastfetch-atelier/"><img src="assets/thumb-fastfetch-atelier.png" width="49%" alt="Fastfetch Atelier" /></a>
+<a href="https://mohit-bhole.github.io/wallpaper-collection/"><img src="assets/site-wallpaper-collection.svg" width="49%" alt="Wallpaper Collection" /></a>
+<a href="https://mohit-bhole.github.io/fastfetch-atelier/"><img src="assets/site-fastfetch-atelier.svg" width="49%" alt="Fastfetch Atelier" /></a>
 <br/>
 <sub><b>Wallpaper Collection</b> (<a href="https://mohit-bhole.github.io/wallpaper-collection/">Live ↗</a> · <a href="https://github.com/Mohit-Bhole/wallpaper-collection">Repo</a>) &nbsp;&nbsp;|&nbsp;&nbsp; <b>Fastfetch Atelier</b> (<a href="https://mohit-bhole.github.io/fastfetch-atelier/">Live ↗</a> · <a href="https://github.com/Mohit-Bhole/fastfetch-atelier">Repo</a>)</sub>
 <br/><br/>
-<a href="https://mohit-bhole.github.io/zeroday-community/"><img src="assets/thumb-zero-day-community.png" width="49%" alt="Zero Day Community" /></a>
+<a href="https://mohit-bhole.github.io/zeroday-community/"><img src="assets/site-zero-day-community.svg" width="49%" alt="Zero Day Community" /></a>
 <br/>
 <sub><b>Zero Day Community</b> (<a href="https://mohit-bhole.github.io/zeroday-community/">Live ↗</a> · <a href="https://github.com/Mohit-Bhole/zeroday-community">Repo</a>)</sub>
 
 </div>
 <!-- MISSIONS_SITES:END -->
 
+<!-- MISSIONS_REPOS:START -->
 <div align="center">
 
-<a href="https://github.com/Mohit-Bhole/ASL-translator"><img src="assets/pin-asl.svg" width="49%" alt="ASL Translator" /></a>
-<a href="https://github.com/Mohit-Bhole/Loan-management-System"><img src="assets/pin-loan.svg" width="49%" alt="Loan Management System" /></a>
+<a href="https://github.com/Mohit-Bhole/ASL-translator"><img src="assets/thumb-asl.png" width="49%" alt="ASL-translator" /></a>
+<a href="https://github.com/Mohit-Bhole/Loan-management-System"><img src="assets/thumb-loan.png" width="49%" alt="Loan-management-System" /></a>
 
 <br/>
 
-<a href="https://github.com/Mohit-Bhole/Caelestia-desktop-clock"><img src="assets/pin-clock.svg" width="49%" alt="Caelestia Desktop Clock" /></a>
-<a href="https://github.com/Mohit-Bhole/RofiBasedPackageManager"><img src="assets/pin-rofi.svg" width="49%" alt="Rofi Based Package Manager" /></a>
+<a href="https://github.com/Mohit-Bhole/Caelestia-desktop-clock"><img src="assets/thumb-clock.png" width="49%" alt="Caelestia-desktop-clock" /></a>
+<a href="https://github.com/Mohit-Bhole/RofiBasedPackageManager"><img src="assets/thumb-rofi.png" width="49%" alt="RofiBasedPackageManager" /></a>
 
 <br/>
 
-<a href="https://github.com/Mohit-Bhole/Prometheus"><img src="assets/pin-prometheus.svg" width="49%" alt="Prometheus" /></a>
+<a href="https://github.com/Mohit-Bhole/Prometheus"><img src="assets/thumb-prometheus.png" width="49%" alt="Prometheus" /></a>
 
 </div>
+<!-- MISSIONS_REPOS:END -->
 
 <img src="assets/h-wallpapers.svg" width="100%" alt="Wallpaper collection" />
 
@@ -68,7 +70,7 @@
 <br/>
 <a href="https://github.com/Mohit-Bhole/Wallpapers-hyprland/blob/main/wallpapers/makimaeyes.jpg"><img src="https://raw.githubusercontent.com/Mohit-Bhole/Wallpapers-hyprland/main/wallpapers/makimaeyes.jpg" width="31%" alt="makimaeyes.jpg" /></a> <a href="https://github.com/Mohit-Bhole/Wallpapers-hyprland/blob/main/wallpapers/kusuriya-no-3840x2160-27222.jpg"><img src="https://raw.githubusercontent.com/Mohit-Bhole/Wallpapers-hyprland/main/wallpapers/kusuriya-no-3840x2160-27222.jpg" width="31%" alt="kusuriya-no-3840x2160-27222.jpg" /></a> <a href="https://github.com/Mohit-Bhole/Wallpapers-hyprland/blob/main/wallpapers/509169-Anime-Rascal-Does-Not-Dream-of-Bunny-Girl-Senpai-700257097.jpg"><img src="https://raw.githubusercontent.com/Mohit-Bhole/Wallpapers-hyprland/main/wallpapers/509169-Anime-Rascal-Does-Not-Dream-of-Bunny-Girl-Senpai-700257097.jpg" width="31%" alt="509169-Anime-Rascal-Does-Not-Dream-of-Bunny-Girl-Senpai-700257097.jpg" /></a>
 
-<p><sub>Curated showcase from <a href="https://mohit-bhole.github.io/wallpaper-collection/">Wallpapers Collection</a> (325 wallpapers)</sub></p>
+<p><sub>Curated showcase from <a href="https://mohit-bhole.github.io/wallpaper-collection/">Wallpapers Collection</a> (251 wallpapers)</sub></p>
 </div>
 <!-- WALLPAPERS:END -->
 

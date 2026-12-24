@@ -1,9 +1,11 @@
-"""Captures live GitHub Pages website thumbnails with Yoru borders matching pin-*.svg."""
+"""Captures live GitHub Pages + README repo screenshots with Yoru borders matching pin-*.svg."""
+import base64
 import html
 import importlib
 import json
 import os
 import re
+import urllib.parse
 import urllib.request
 
 USERNAME = os.environ.get("GITHUB_ACTOR", "Mohit-Bhole")
@@ -13,16 +15,18 @@ OUT = os.path.join(HERE, "..", "assets")
 README_PATH = os.path.join(HERE, "..", "README.md")
 os.makedirs(OUT, exist_ok=True)
 
-START_MARKER = "<!-- MISSIONS_SITES:START -->"
-END_MARKER = "<!-- MISSIONS_SITES:END -->"
+SITES_START = "<!-- MISSIONS_SITES:START -->"
+SITES_END = "<!-- MISSIONS_SITES:END -->"
+REPOS_START = "<!-- MISSIONS_REPOS:START -->"
+REPOS_END = "<!-- MISSIONS_REPOS:END -->"
 
 INK_HEX, CRIMSON_HEX, DEEP_HEX, GOLD_HEX, PAPER_HEX, MUTED_HEX = (
     "#09090B", "#D92128", "#7A0E16", "#F5B82E", "#EFE6D5", "#8C8478",
 )
 INK = (9, 9, 11)
 CRIMSON = (217, 33, 40)
-DEEP_BLEND = (59, 11, 16)  # #7A0E16 at 0.45 opacity over #09090B (matches pin-*.svg)
-DIV_BLEND = (61, 15, 18)   # #D92128 at 0.25 opacity over #09090B (matches pin-*.svg)
+DEEP_BLEND = (59, 11, 16)  # #7A0E16 at 0.45 opacity over #09090B
+DIV_BLEND = (61, 15, 18)   # #D92128 at 0.25 opacity over #09090B
 GOLD = (245, 184, 46)
 PAPER = (239, 230, 213)
 MUTED = (140, 132, 120)
@@ -57,6 +61,23 @@ SITES = [
     },
 ]
 
+REPO_PROJECTS = [
+    ("asl", "ASL-translator", "assets/pin-asl.svg"),
+    ("loan", "Loan-management-System", "assets/pin-loan.svg"),
+    ("clock", "Caelestia-desktop-clock", "assets/pin-clock.svg"),
+    ("rofi", "RofiBasedPackageManager", "assets/pin-rofi.svg"),
+    ("prometheus", "Prometheus", "assets/pin-prometheus.svg"),
+]
+
+SKIP_IMG_TOKENS = (
+    "shields.io", "badge", "komarev", "skillicons", "typing-svg", "demolab.com",
+    "readme-stats", "streak-stats", "activity-graph", "star-history", "visitor",
+    "buymeacoffee", "ko-fi", "patreon", "contrib.rocks", "snake", "avatar",
+)
+IMG_EXTS = (".png", ".jpg", ".jpeg", ".webp")
+MD_IMG_RE = re.compile(r"!\[[^\]]*\]\(([^)\s]+)(?:\s+[\"'][^\"']*[\"'])?\)")
+HTML_IMG_RE = re.compile(r'<img[^>]+src=["\']([^"\']+)["\']', re.IGNORECASE)
+
 
 def api_get(url):
     headers = {"Accept": "application/vnd.github+json", "User-Agent": "Mohit-Bhole-Profile"}
@@ -67,23 +88,23 @@ def api_get(url):
         return json.loads(resp.read().decode("utf-8"))
 
 
-def resolve_sites():
-    try:
-        repos = api_get(f"https://api.github.com/users/{USERNAME}/repos?per_page=100")
-    except Exception:
-        repos = []
+def download_bytes(url):
+    headers = {"User-Agent": "Mohit-Bhole-Profile"}
+    req = urllib.request.Request(url, headers=headers)
+    with urllib.request.urlopen(req, timeout=25) as resp:
+        return resp.read()
 
-    by_name = {r["name"].lower(): r for r in repos}
+
+def resolve_sites(repos_by_name):
     resolved = []
-
     for spec in SITES:
         matched_repo = None
         for key in spec["match"]:
-            if key in by_name:
-                matched_repo = by_name[key]
+            if key in repos_by_name:
+                matched_repo = repos_by_name[key]
                 break
         if not matched_repo:
-            for rname, r in by_name.items():
+            for rname, r in repos_by_name.items():
                 if any(m in rname for m in spec["match"]):
                     matched_repo = r
                     break
@@ -163,37 +184,62 @@ def _load_font(image_font_mod, size, bold=False):
     return image_font_mod.load_default()
 
 
-def frame_thumbnail(raw_path, out_path, title, site_url, idx):
-    """Frames a 1280x720 screenshot in the exact Yoru card style of pin-*.svg."""
+def frame_thumbnail(raw_path, out_path, title, subtitle, tag):
+    """Frames any screenshot into a crisp 1160x780 Yoru card matching pin-*.svg."""
     pil_image = importlib.import_module("PIL.Image")
     pil_draw = importlib.import_module("PIL.ImageDraw")
     pil_font = importlib.import_module("PIL.ImageFont")
 
-    # Match pin-*.svg proportions (580px wide feel, sharp 2x resolution: 1160x780)
     W, H = 1160, 780
-    shot_w, shot_h = 1104, 621  # exact 16:9
+    shot_w, shot_h = 1104, 621  # exact 16:9 box
     shot_x, shot_y = 32, 22
 
     card = pil_image.new("RGB", (W, H), INK)
     draw = pil_draw.Draw(card)
 
     resampler = getattr(getattr(pil_image, "Resampling", pil_image), "LANCZOS")
-    shot = pil_image.open(raw_path).convert("RGB").resize((shot_w, shot_h), resampler)
-    card.paste(shot, (shot_x, shot_y))
+    img = pil_image.open(raw_path).convert("RGB")
+
+    # Center-crop/cover cleanly to 16:9 without stretching
+    src_ratio = img.width / max(1, img.height)
+    dst_ratio = shot_w / shot_h
+    if src_ratio > dst_ratio * 1.15:
+        # Very wide: fit width cleanly inside dark frame (letterbox)
+        fit_w = shot_w
+        fit_h = max(1, int(shot_w / src_ratio))
+        resized = img.resize((fit_w, fit_h), resampler)
+        card.paste(resized, (shot_x, shot_y + (shot_h - fit_h) // 2))
+    elif src_ratio < dst_ratio * 0.72:
+        # Tall/portrait: fit height cleanly inside dark frame (pillarbox)
+        fit_h = shot_h
+        fit_w = max(1, int(shot_h * src_ratio))
+        resized = img.resize((fit_w, fit_h), resampler)
+        card.paste(resized, (shot_x + (shot_w - fit_w) // 2, shot_y))
+    else:
+        # Close to 16:9: cover-crop cleanly
+        if src_ratio > dst_ratio:
+            new_w = int(img.height * dst_ratio)
+            left = (img.width - new_w) // 2
+            img = img.crop((left, 0, left + new_w, img.height))
+        else:
+            new_h = int(img.width / dst_ratio)
+            top = (img.height - new_h) // 2
+            img = img.crop((0, top, img.width, top + new_h))
+        card.paste(img.resize((shot_w, shot_h), resampler), (shot_x, shot_y))
 
     # Inner screenshot border
     draw.rectangle([shot_x - 2, shot_y - 2, shot_x + shot_w + 1, shot_y + shot_h + 1], outline=DIV_BLEND, width=2)
 
-    # Outer border + 14px left crimson accent bar (exact 7px @ 580px ratio)
+    # Outer border + 14px left crimson accent bar
     draw.rectangle([1, 1, W - 2, H - 2], outline=CRIMSON, width=3)
     draw.rectangle([0, 0, 14, H], fill=CRIMSON)
 
     # Top-right corner slash matching pin-*.svg
     draw.polygon([(W - 110, 0), (W, 0), (W, 110)], fill=DEEP_BLEND)
     font_tag = _load_font(pil_font, 22, bold=True)
-    draw.text((W - 64, 18), f"L-0{idx}", fill=PAPER, font=font_tag)
+    draw.text((W - 68, 18), tag, fill=PAPER, font=font_tag)
 
-    # Horizontal divider line matching pin-*.svg
+    # Divider line matching pin-*.svg
     draw.line([(34, 668), (W - 34, 668)], fill=DIV_BLEND, width=2)
 
     font_title = _load_font(pil_font, 36, bold=True)
@@ -201,10 +247,9 @@ def frame_thumbnail(raw_path, out_path, title, site_url, idx):
     font_btn = _load_font(pil_font, 22, bold=True)
 
     draw.text((38, 682), title, fill=GOLD, font=font_title)
-    short_url = site_url.replace("https://", "").rstrip("/")
-    draw.text((38, 728), short_url, fill=MUTED, font=font_sub)
+    draw.text((38, 728), subtitle, fill=MUTED, font=font_sub)
 
-    # Bottom-right slanted OPEN -> button with gold bottom hairline
+    # Slanted OPEN -> button with gold bottom hairline
     bx, by, bw, bh = W - 244, 690, 206, 62
     draw.polygon([(bx + 14, by), (bx + bw, by), (bx + bw - 14, by + bh), (bx, by + bh)], fill=CRIMSON)
     draw.line([(bx, by + bh), (bx + bw - 14, by + bh)], fill=GOLD, width=4)
@@ -213,12 +258,12 @@ def frame_thumbnail(raw_path, out_path, title, site_url, idx):
     card.save(out_path, format="PNG", optimize=True)
 
 
-def capture_screenshots(sites):
+def capture_site_screenshots(sites):
     try:
         pw_mod = importlib.import_module("playwright.sync_api")
         sync_playwright = pw_mod.sync_playwright
     except Exception:
-        print("playwright not installed; generating Yoru SVG fallback cards only")
+        print("playwright not installed; skipping live website screenshot capture")
         return
 
     with sync_playwright() as p:
@@ -227,6 +272,7 @@ def capture_screenshots(sites):
         for idx, site in enumerate(sites, start=1):
             raw_path = os.path.join(OUT, f".raw-{site['slug']}.png")
             out_path = os.path.join(OUT, f"thumb-{site['slug']}.png")
+            short_url = site["site_url"].replace("https://", "").rstrip("/")
             try:
                 try:
                     page.goto(site["site_url"], wait_until="networkidle", timeout=35000)
@@ -235,63 +281,185 @@ def capture_screenshots(sites):
                 page.wait_for_timeout(2500)
                 page.screenshot(path=raw_path)
                 try:
-                    frame_thumbnail(raw_path, out_path, site["title"], site["site_url"], idx)
+                    frame_thumbnail(raw_path, out_path, site["title"], short_url, f"L-0{idx}")
                 except Exception as f_exc:
                     print(f"warning: framing failed ({f_exc}); saving raw screenshot")
                     os.replace(raw_path, out_path)
                 if os.path.exists(raw_path):
                     os.remove(raw_path)
-                print(f"captured {site['site_url']} -> {out_path}")
+                print(f"captured live site {site['site_url']} -> {out_path}")
             except Exception as exc:
                 print(f"warning: failed to capture {site['site_url']}: {exc}")
         browser.close()
 
 
-def _card_img(site):
+def _normalize_readme_img_url(repo_name, branch, raw_src):
+    src = raw_src.strip().split("?")[0] if "raw.githubusercontent.com" not in raw_src else raw_src.strip()
+    low = src.lower()
+    if any(tok in low for tok in SKIP_IMG_TOKENS):
+        return None
+    if low.endswith(".svg") or low.endswith(".gif"):
+        return None
+    if raw_src.startswith("http://") or raw_src.startswith("https://"):
+        # Convert github.com/.../blob/... -> raw.githubusercontent.com/...
+        m = re.match(r"https://github\.com/([^/]+)/([^/]+)/blob/([^/]+)/(.+)", raw_src)
+        if m:
+            u, r, br, path = m.groups()
+            return f"https://raw.githubusercontent.com/{u}/{r}/{br}/{path}"
+        return raw_src
+    # Relative path inside the repository
+    clean = raw_src.lstrip("./")
+    quoted = urllib.parse.quote(clean, safe="/")
+    return f"https://raw.githubusercontent.com/{USERNAME}/{repo_name}/{branch}/{quoted}"
+
+
+def _find_readme_screenshot(repo_name, branch):
+    # 1. Check README markdown for embedded images
+    try:
+        readme_data = api_get(f"https://api.github.com/repos/{USERNAME}/{repo_name}/readme")
+        md = base64.b64decode(readme_data.get("content", "")).decode("utf-8", errors="replace")
+        candidates = MD_IMG_RE.findall(md) + HTML_IMG_RE.findall(md)
+        for src in candidates:
+            norm = _normalize_readme_img_url(repo_name, branch, src)
+            if norm:
+                return norm
+    except Exception:
+        pass
+
+    # 2. Fallback: search repo tree for screenshot images
+    try:
+        tree = api_get(f"https://api.github.com/repos/{USERNAME}/{repo_name}/git/trees/{branch}?recursive=1")
+        imgs = [
+            item["path"]
+            for item in tree.get("tree", [])
+            if item.get("type") == "blob"
+            and item["path"].lower().endswith(IMG_EXTS)
+            and not any(tok in item["path"].lower() for tok in SKIP_IMG_TOKENS)
+        ]
+        # Prefer paths inside screenshot/preview/demo/assets/docs folders
+        preferred = [
+            p for p in imgs
+            if any(k in p.lower() for k in ("screenshot", "preview", "demo", "docs/", "assets/", "images/", "media/"))
+        ]
+        chosen = sorted(preferred or imgs)
+        if chosen:
+            quoted = urllib.parse.quote(chosen[0], safe="/")
+            return f"https://raw.githubusercontent.com/{USERNAME}/{repo_name}/{branch}/{quoted}"
+    except Exception:
+        pass
+    return None
+
+
+def capture_repo_screenshots(repos_by_name):
+    resolved = []
+    for idx, (slug, repo_name, fallback_svg) in enumerate(REPO_PROJECTS, start=1):
+        meta = repos_by_name.get(repo_name.lower(), {})
+        branch = meta.get("default_branch", "main")
+        lang = meta.get("language") or "Code"
+        stars = meta.get("stargazers_count", 0)
+        forks = meta.get("forks_count", 0)
+        subtitle = f"{lang}  ·  ★ {stars}  ·  ⑂ {forks}"
+        repo_url = meta.get("html_url", f"https://github.com/{USERNAME}/{repo_name}")
+        out_path = os.path.join(OUT, f"thumb-{slug}.png")
+        raw_path = os.path.join(OUT, f".raw-{slug}.png")
+
+        img_url = _find_readme_screenshot(repo_name, branch)
+        if img_url:
+            try:
+                data = download_bytes(img_url)
+                with open(raw_path, "wb") as f:
+                    f.write(data)
+                try:
+                    frame_thumbnail(raw_path, out_path, repo_name, subtitle, f"M-0{idx}")
+                    print(f"framed repo screenshot {repo_name} ({img_url}) -> {out_path}")
+                except Exception as f_exc:
+                    print(f"warning: could not frame {repo_name} ({f_exc}); saving raw image")
+                    os.replace(raw_path, out_path)
+                if os.path.exists(raw_path):
+                    os.remove(raw_path)
+            except Exception as exc:
+                print(f"warning: failed to download screenshot for {repo_name} ({img_url}): {exc}")
+        else:
+            print(f"no README screenshot found for {repo_name}; keeping {fallback_svg}")
+
+        resolved.append({
+            "slug": slug,
+            "title": repo_name,
+            "repo_url": repo_url,
+            "thumb": f"assets/thumb-{slug}.png",
+            "svg_card": fallback_svg,
+        })
+    return resolved
+
+
+def _site_card_img(site):
     thumb_path = os.path.join(HERE, "..", site["thumb"])
-    if os.path.exists(thumb_path):
-        return f'<a href="{site["site_url"]}"><img src="{site["thumb"]}" width="49%" alt="{site["title"]}" /></a>'
-    return f'<a href="{site["site_url"]}"><img src="{site["svg_card"]}" width="49%" alt="{site["title"]}" /></a>'
+    img = site["thumb"] if os.path.exists(thumb_path) else site["svg_card"]
+    return f'<a href="{site["site_url"]}"><img src="{img}" width="49%" alt="{site["title"]}" /></a>'
 
 
-def _card_links(site):
+def _site_links(site):
     return f'<b>{site["title"]}</b> (<a href="{site["site_url"]}">Live ↗</a> · <a href="{site["repo_url"]}">Repo</a>)'
 
 
-def build_block(sites):
-    """2-per-row layout matching pin-*.svg widths, with Live & Repo links always visible."""
+def build_sites_block(sites):
     lines = ['<div align="center">', ""]
     for i in range(0, len(sites), 2):
         row = sites[i : i + 2]
-        lines.append("\n".join(_card_img(s) for s in row))
+        lines.append("\n".join(_site_card_img(s) for s in row))
         lines.append("<br/>")
-        lines.append("<sub>" + " &nbsp;&nbsp;|&nbsp;&nbsp; ".join(_card_links(s) for s in row) + "</sub>")
+        lines.append("<sub>" + " &nbsp;&nbsp;|&nbsp;&nbsp; ".join(_site_links(s) for s in row) + "</sub>")
         if i + 2 < len(sites):
             lines.append("<br/><br/>")
     lines.extend(["", "</div>"])
     return "\n".join(lines)
 
 
-def update_readme(block):
-    with open(README_PATH, "r", encoding="utf-8") as f:
-        content = f.read()
+def _repo_card_img(repo):
+    thumb_path = os.path.join(HERE, "..", repo["thumb"])
+    img = repo["thumb"] if os.path.exists(thumb_path) else repo["svg_card"]
+    return f'<a href="{repo["repo_url"]}"><img src="{img}" width="49%" alt="{repo["title"]}" /></a>'
+
+
+def build_repos_block(repos):
+    lines = ['<div align="center">', ""]
+    for i in range(0, len(repos), 2):
+        row = repos[i : i + 2]
+        lines.append("\n".join(_repo_card_img(r) for r in row))
+        if i + 2 < len(repos):
+            lines.append("\n<br/>\n")
+    lines.extend(["", "</div>"])
+    return "\n".join(lines)
+
+
+def replace_section(content, start_marker, end_marker, block):
     pattern = re.compile(
-        rf"{re.escape(START_MARKER)}.*?{re.escape(END_MARKER)}",
+        rf"{re.escape(start_marker)}.*?{re.escape(end_marker)}",
         re.DOTALL,
     )
-    replacement = f"{START_MARKER}\n{block}\n{END_MARKER}"
+    replacement = f"{start_marker}\n{block}\n{end_marker}"
     if pattern.search(content):
-        new_content = pattern.sub(replacement, content)
-    else:
-        new_content = content + "\n" + replacement + "\n"
-    with open(README_PATH, "w", encoding="utf-8") as f:
-        f.write(new_content)
+        return pattern.sub(replacement, content)
+    return content + "\n" + replacement + "\n"
 
 
 if __name__ == "__main__":
-    sites = resolve_sites()
+    try:
+        all_repos = api_get(f"https://api.github.com/users/{USERNAME}/repos?per_page=100")
+    except Exception:
+        all_repos = []
+    repos_by_name = {r["name"].lower(): r for r in all_repos}
+
+    sites = resolve_sites(repos_by_name)
     for idx, site in enumerate(sites, start=1):
         render_svg_fallback(site, idx)
-    capture_screenshots(sites)
-    update_readme(build_block(sites))
-    print("updated live site cards and thumbnails in README.md")
+    capture_site_screenshots(sites)
+    repo_cards = capture_repo_screenshots(repos_by_name)
+
+    with open(README_PATH, "r", encoding="utf-8") as f:
+        readme = f.read()
+    readme = replace_section(readme, SITES_START, SITES_END, build_sites_block(sites))
+    readme = replace_section(readme, REPOS_START, REPOS_END, build_repos_block(repo_cards))
+    with open(README_PATH, "w", encoding="utf-8") as f:
+        f.write(readme)
+    print("updated live site and repo screenshot cards in README.md")
