@@ -8,19 +8,25 @@ on:
     branches: [main]
     paths:
       - "scripts/**"
+      - ".github/workflows/stats.yml"
 
 permissions:
   contents: write
 
 jobs:
   update:
+    if: github.actor != 'github-actions[bot]'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Generate stats and pin cards
+      - name: Install Playwright Chromium for live website thumbnails
+        run: |
+          pip install playwright
+          playwright install chromium
+      - name: Generate stats, pins, and dynamic terminal
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_ACTOR: ${{ github.repository_owner }}
@@ -35,12 +41,17 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_ACTOR: ${{ github.repository_owner }}
         run: python scripts/stickers.py
+      - name: Capture GitHub Pages website thumbnails
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_ACTOR: ${{ github.repository_owner }}
+        run: python scripts/thumbnails.py
       - name: Commit updated assets and README
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/*.svg README.md
+          git add assets/*.svg assets/*.png README.md
           if ! git diff --cached --quiet; then
-            git commit -m "chore: update stats and wallpapers"
+            git commit -m "chore: update dynamic stats, galleries, and thumbnails"
             git push
           fi

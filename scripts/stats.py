@@ -436,10 +436,84 @@ def render_pins(data):
         write(fname, f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">{body}</svg>')
 
 
+def render_terminal(data):
+    """Generates dynamic Yoru-themed terminal.svg using live GitHub repos."""
+    W = 1200
+    CARD = "#111115"
+    repo_names = sorted(data["repos"].keys(), key=str.lower)
+    repo_rows = [repo_names[i : i + 3] for i in range(0, len(repo_names), 3)]
+    row_h = 24
+    extra_h = max(0, (len(repo_rows) - 5) * row_h)
+    H = 420 + extra_h
+
+    extra_css = (
+        "<style>"
+        ".tstep{opacity:0;animation:trev 0.4s ease-out forwards}"
+        "@keyframes trev{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}"
+        ".cur{animation:blink 1s steps(1,end) infinite}"
+        "@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}"
+        "</style>"
+    )
+    prompt = (
+        f'<tspan fill="{GOLD}" font-weight="700">asamitaka@archlinux</tspan>'
+        f'<tspan fill="{PAPER}">:~</tspan>'
+        f'<tspan fill="{RED}" font-weight="700">$ </tspan>'
+    )
+
+    body = f'<rect x="1" y="1" width="{W - 2}" height="{H - 2}" fill="{INK}" stroke="{RED}" stroke-width="2"/>'
+    body += f'<rect x="0" y="0" width="7" height="{H}" fill="{RED}"/>'
+    body += (
+        f'<rect x="2" y="2" width="{W - 4}" height="38" fill="{CARD}"/>'
+        f'<line x1="2" y1="40" x2="{W - 2}" y2="40" stroke="{RED}" stroke-opacity="0.45" stroke-width="1"/>'
+        f'<circle cx="28" cy="21" r="6" fill="{RED}"/>'
+        f'<circle cx="48" cy="21" r="6" fill="{GOLD}"/>'
+        f'<circle cx="68" cy="21" r="6" fill="{PAPER}" opacity="0.8"/>'
+        f'<text x="600" y="26" text-anchor="middle" font-family="{FONT_M}" font-size="14" font-weight="700" fill="{PAPER}" letter-spacing="2">asamitaka@archlinux — zsh</text>'
+        f'<rect x="{W - 134}" y="9" width="114" height="24" fill="{RED}"/>'
+        f'<text x="{W - 77}" y="25" text-anchor="middle" font-family="{FONT_M}" font-size="12" font-weight="700" fill="{PAPER}" letter-spacing="1">WAR DEVIL</text>'
+    )
+
+    base_y = 164
+    for r_i, cols in enumerate(repo_rows):
+        y = base_y + r_i * row_h
+        delay = 1.6 + r_i * 0.15
+        spans = "".join(
+            f'<tspan x="{28 + c_i * 382}">{html.escape(name)}/</tspan>'
+            for c_i, name in enumerate(cols)
+        )
+        body += (
+            f'<text class="tstep" y="{y}" font-family="{FONT_M}" font-size="15" fill="{PAPER}" '
+            f'style="animation-delay:{delay:.2f}s">{spans}</text>'
+        )
+
+    after_y = base_y + len(repo_rows) * row_h + 12
+    lines = [
+        (0.2, 76, f'{prompt}<tspan fill="{PAPER}">whoami</tspan>'),
+        (0.6, 102, f'<tspan fill="{PAPER}">Mohit Bhole</tspan>'),
+        (1.2, 138, f'{prompt}<tspan fill="{PAPER}">ls ~/repos</tspan>'),
+        (2.8, after_y, f'{prompt}<tspan fill="{PAPER}">uname -a</tspan>'),
+        (3.2, after_y + 26, f'<tspan fill="{PAPER}">Linux archlinux 6.12-zen #1 SMP PREEMPT_DYNAMIC x86_64 GNU/Linux</tspan>'),
+        (3.7, after_y + 62, f'{prompt}<tspan fill="{PAPER}">cat motto.txt</tspan>'),
+        (4.1, after_y + 88, f'<tspan fill="{PAPER}">Live freely, death is better than being slave to a system</tspan>'),
+    ]
+    for delay, y, content in lines:
+        body += (
+            f'<text class="tstep" x="28" y="{y}" font-family="{FONT_M}" font-size="16" fill="{PAPER}" '
+            f'style="animation-delay:{delay}s">{content}</text>'
+        )
+
+    body += (
+        f'<text class="tstep" x="28" y="{after_y + 112}" font-family="{FONT_M}" font-size="16" fill="{PAPER}" '
+        f'style="animation-delay:4.5s">{prompt}<tspan class="cur" fill="{GOLD}">█</tspan></text>'
+    )
+    write("terminal.svg", f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">{extra_css}{body}</svg>')
+
+
 if __name__ == "__main__":
     info = fetch_data()
     render_stats(info)
     render_streak(info)
     render_activity_graph(info)
     render_pins(info)
-    print("stats and pin SVGs written to", os.path.abspath(OUT))
+    render_terminal(info)
+    print("stats, pin, and terminal SVGs written to", os.path.abspath(OUT))
