@@ -24,8 +24,9 @@ jobs:
           python-version: "3.12"
       - name: Install Playwright Chromium & Pillow for live website thumbnails
         run: |
-          pip install playwright pillow
+          pip install --quiet playwright pillow
           playwright install chromium
+          playwright install-deps chromium
       - name: Generate stats, pins, and dynamic terminal
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

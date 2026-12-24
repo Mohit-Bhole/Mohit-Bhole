@@ -228,8 +228,11 @@ def capture_screenshots(sites):
             raw_path = os.path.join(OUT, f".raw-{site['slug']}.png")
             out_path = os.path.join(OUT, f"thumb-{site['slug']}.png")
             try:
-                page.goto(site["site_url"], wait_until="networkidle", timeout=30000)
-                page.wait_for_timeout(1500)
+                try:
+                    page.goto(site["site_url"], wait_until="networkidle", timeout=35000)
+                except Exception:
+                    page.goto(site["site_url"], wait_until="domcontentloaded", timeout=35000)
+                page.wait_for_timeout(2500)
                 page.screenshot(path=raw_path)
                 try:
                     frame_thumbnail(raw_path, out_path, site["title"], site["site_url"], idx)
