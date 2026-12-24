@@ -1,8 +1,7 @@
-"""Captures live GitHub Pages website thumbnails and updates Missions in README.md."""
+"""Captures live GitHub Pages website thumbnails with Yoru framing and updates README.md."""
 import json
 import os
 import re
-import urllib.error
 import urllib.request
 
 USERNAME = os.environ.get("GITHUB_ACTOR", "Mohit-Bhole")
@@ -14,6 +13,13 @@ os.makedirs(OUT, exist_ok=True)
 
 START_MARKER = "<!-- MISSIONS_SITES:START -->"
 END_MARKER = "<!-- MISSIONS_SITES:END -->"
+
+INK = (9, 9, 11)
+CRIMSON = (217, 33, 40)
+DEEP = (122, 14, 22)
+GOLD = (245, 184, 46)
+PAPER = (239, 230, 213)
+MUTED = (140, 132, 120)
 
 SITES = [
     {
@@ -27,8 +33,8 @@ SITES = [
         "slug": "fastfetch-atelier",
         "title": "Fastfetch Atelier",
         "match": ["fastfetch-atelier", "fastfetch-stickers"],
-        "fallback_url": "https://mohit-bhole.github.io/fastfetch-stickers/",
-        "fallback_repo": f"https://github.com/{USERNAME}/fastfetch-stickers",
+        "fallback_url": "https://mohit-bhole.github.io/fastfetch-atelier/",
+        "fallback_repo": f"https://github.com/{USERNAME}/fastfetch-atelier",
     },
     {
         "slug": "zero-day-community",
@@ -94,6 +100,61 @@ def resolve_sites():
     return resolved
 
 
+def _load_font(size, bold=False):
+    from PIL import ImageFont
+
+    candidates = [
+        "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf" if bold else "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+        "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf" if bold else "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
+    ]
+    for path in candidates:
+        if os.path.exists(path):
+            return ImageFont.truetype(path, size)
+    return ImageFont.load_default()
+
+
+def frame_thumbnail(raw_path, out_path, title, site_url, idx):
+    """Frames a raw 1280x720 screenshot in a Yoru-themed card matching pin-*.svg."""
+    from PIL import Image, ImageDraw
+
+    W, H = 760, 520
+    shot_w, shot_h = 720, 405
+    card = Image.new("RGB", (W, H), INK)
+    draw = ImageDraw.Draw(card)
+
+    shot = Image.open(raw_path).convert("RGB").resize((shot_w, shot_h), Image.Resampling.LANCZOS)
+    card.paste(shot, (22, 16))
+
+    # Screenshot inner border
+    draw.rectangle([21, 15, 22 + shot_w, 16 + shot_h], outline=CRIMSON, width=2)
+
+    # Outer crimson border + left accent bar
+    draw.rectangle([0, 0, W - 1, H - 1], outline=CRIMSON, width=3)
+    draw.rectangle([0, 0, 10, H], fill=CRIMSON)
+
+    # Bottom info bar
+    draw.line([(22, 434), (W - 22, 434)], fill=(122, 14, 22), width=2)
+    font_title = _load_font(24, bold=True)
+    font_sub = _load_font(15, bold=False)
+    font_btn = _load_font(16, bold=True)
+
+    draw.text((26, 446), title, fill=GOLD, font=font_title)
+    short_url = site_url.replace("https://", "").rstrip("/")
+    draw.text((26, 480), short_url, fill=MUTED, font=font_sub)
+
+    # Top-right tag
+    draw.polygon([(W - 96, 0), (W, 0), (W, 52), (W - 64, 52)], fill=DEEP)
+    draw.text((W - 58, 12), f"L-0{idx}", fill=PAPER, font=font_btn)
+
+    # Bottom-right slanted VISIT button
+    bx, by, bw, bh = W - 148, 452, 124, 42
+    draw.polygon([(bx + 10, by), (bx + bw, by), (bx + bw - 10, by + bh), (bx, by + bh)], fill=CRIMSON)
+    draw.line([(bx, by + bh), (bx + bw - 10, by + bh)], fill=GOLD, width=3)
+    draw.text((bx + 24, by + 11), "VISIT ↗", fill=PAPER, font=font_btn)
+
+    card.save(out_path, format="PNG", optimize=True)
+
+
 def capture_screenshots(sites):
     try:
         from playwright.sync_api import sync_playwright
@@ -104,12 +165,19 @@ def capture_screenshots(sites):
     with sync_playwright() as p:
         browser = p.chromium.launch()
         page = browser.new_page(viewport={"width": 1280, "height": 720}, color_scheme="dark")
-        for site in sites:
+        for idx, site in enumerate(sites, start=1):
+            raw_path = os.path.join(OUT, f".raw-{site['slug']}.png")
             out_path = os.path.join(OUT, f"thumb-{site['slug']}.png")
             try:
                 page.goto(site["site_url"], wait_until="networkidle", timeout=30000)
                 page.wait_for_timeout(1500)
-                page.screenshot(path=out_path)
+                page.screenshot(path=raw_path)
+                try:
+                    frame_thumbnail(raw_path, out_path, site["title"], site["site_url"], idx)
+                except ImportError:
+                    os.replace(raw_path, out_path)
+                if os.path.exists(raw_path):
+                    os.remove(raw_path)
                 print(f"captured {site['site_url']} -> {out_path}")
             except Exception as exc:
                 print(f"warning: failed to capture {site['site_url']}: {exc}")
@@ -117,26 +185,15 @@ def capture_screenshots(sites):
 
 
 def build_block(sites):
-    cells = []
+    cards = []
     for s in sites:
         thumb_path = os.path.join(HERE, "..", s["thumb"])
         if os.path.exists(thumb_path):
-            img_tag = f'<img src="{s["thumb"]}" width="100%" alt="{s["title"]}" />'
+            img_tag = f'<img src="{s["thumb"]}" width="32%" alt="{s["title"]}" />'
+            cards.append(f'<a href="{s["site_url"]}">{img_tag}</a>')
         else:
-            img_tag = f'<b>{s["title"]}</b>'
-        cells.append(
-            f'<td width="33%" align="center">\n'
-            f'  <a href="{s["site_url"]}">{img_tag}</a><br/>\n'
-            f'  <b>{s["title"]}</b> · <a href="{s["site_url"]}">Live ↗</a> · <a href="{s["repo_url"]}">Repo</a>\n'
-            f'</td>'
-        )
-    return (
-        '<div align="center">\n'
-        '<table><tr>\n'
-        + "\n".join(cells)
-        + "\n</tr></table>\n"
-        "</div>"
-    )
+            cards.append(f'<a href="{s["site_url"]}"><b>{s["title"]} ↗</b></a>')
+    return '<div align="center">\n\n' + "\n".join(cards) + "\n\n</div>"
 
 
 def update_readme(block):

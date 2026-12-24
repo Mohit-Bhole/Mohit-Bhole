@@ -6,8 +6,8 @@ import urllib.parse
 import urllib.request
 
 USERNAME = os.environ.get("GITHUB_ACTOR", "Mohit-Bhole")
-REPO = "fastfetch-stickers"
-SITE_URL = "https://mohit-bhole.github.io/fastfetch-stickers/"
+REPO = "fastfetch-atelier"
+SITE_URL = "https://mohit-bhole.github.io/fastfetch-atelier/"
 TOKEN = os.environ.get("GITHUB_TOKEN", "")
 HERE = os.path.dirname(os.path.abspath(__file__))
 README_PATH = os.path.join(HERE, "..", "README.md")
