@@ -39,7 +39,6 @@ $SHELL: bash(I mean most scripts are in bash so, I use bash since I want things 
 
 init: systemd(I admit it kind of takes over, it is tightly coupled and has a massive attack surface, but it does come in handy not going to deny that part, journald, networkd and logind are pretty useful) 
 
-after using it for almost a year, I'm comfortable reading logs, monitoring background processes and debugging.
 ---
 
 **Projects**  
