@@ -2,7 +2,7 @@
 
 Every time I create a project, my first priority is reliability.
 
-I love Linux, so I use it as my daily driver. I'm comfortable reading logs, monitoring background processes and debugging.
+I love Linux, so I use it as my daily driver. 
 
 ---
 
