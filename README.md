@@ -57,7 +57,7 @@ Kaguya-sama: Love Is War, Tokyo Ghoul
 
 **Favourite writers**
 
-Sui Ishida - I like him because of his art and the way he wrote, makes you question your morality, the characters felt real, I could feel what they felt... 1000-7...
+Sui Ishida - I like him because of his art and the way he wrote, makes you question morality, the characters felt real, I could feel what they felt... 1000-7...
 
 Aka Akasaka - now this guy is interesting i read kaguya sama 2 to 3 times, and i read oshi no ko too, but I don't want to read it again, it was too heavy, My heart still aches after remembering it... It was far worse than your lie in April. It had this colourful yet dark tone, which I felt was unique.
 
