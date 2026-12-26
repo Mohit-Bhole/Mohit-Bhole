@@ -8,26 +8,26 @@ I love Linux, so I use it as my daily driver.
 
 **Used languages and skills**
 
-![C](https://img.shields.io/badge/C-161b22?logo=c&logoColor=c9d1d9)
-![C++](https://img.shields.io/badge/C%2B%2B-161b22?logo=cplusplus&logoColor=c9d1d9)
-![Java](https://img.shields.io/badge/Java-161b22?logo=openjdk&logoColor=c9d1d9)
-![Python](https://img.shields.io/badge/Python-161b22?logo=python&logoColor=c9d1d9)
-![Bash](https://img.shields.io/badge/Bash-161b22?logo=gnubash&logoColor=c9d1d9)
-![Lua](https://img.shields.io/badge/Lua-161b22?logo=lua&logoColor=c9d1d9)
-![HTML](https://img.shields.io/badge/HTML-161b22?logo=html5&logoColor=c9d1d9)
-![CSS](https://img.shields.io/badge/CSS-161b22?logo=css&logoColor=c9d1d9)
-![JavaScript](https://img.shields.io/badge/JavaScript-161b22?logo=javascript&logoColor=c9d1d9)
-![TypeScript](https://img.shields.io/badge/TypeScript-161b22?logo=typescript&logoColor=c9d1d9)
-![Next.js](https://img.shields.io/badge/Next.js-161b22?logo=nextdotjs&logoColor=c9d1d9)
-![React](https://img.shields.io/badge/React-161b22?logo=react&logoColor=c9d1d9)
-![Node.js](https://img.shields.io/badge/Node.js-161b22?logo=nodedotjs&logoColor=c9d1d9)
-![Linux](https://img.shields.io/badge/Linux-161b22?logo=linux&logoColor=c9d1d9)
-![Tor](https://img.shields.io/badge/Tor-161b22?logo=torproject&logoColor=c9d1d9)
-![Git](https://img.shields.io/badge/Git-161b22?logo=git&logoColor=c9d1d9)
-![Docker](https://img.shields.io/badge/Docker-161b22?logo=docker&logoColor=c9d1d9)
-![Neovim](https://img.shields.io/badge/Neovim-161b22?logo=neovim&logoColor=c9d1d9)
-![MongoDB](https://img.shields.io/badge/MongoDB-161b22?logo=mongodb&logoColor=c9d1d9)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-161b22?logo=postgresql&logoColor=c9d1d9)
+![C](https://img.shields.io/badge/C-202625?logo=c&logoColor=B9B7A9)
+![C++](https://img.shields.io/badge/C%2B%2B-202625?logo=cplusplus&logoColor=B9B7A9)
+![Java](https://img.shields.io/badge/Java-202625?logo=openjdk&logoColor=B9B7A9)
+![Python](https://img.shields.io/badge/Python-202625?logo=python&logoColor=B9B7A9)
+![Bash](https://img.shields.io/badge/Bash-202625?logo=gnubash&logoColor=B9B7A9)
+![Lua](https://img.shields.io/badge/Lua-202625?logo=lua&logoColor=B9B7A9)
+![HTML](https://img.shields.io/badge/HTML-202625?logo=html5&logoColor=B9B7A9)
+![CSS](https://img.shields.io/badge/CSS-202625?logo=css&logoColor=B9B7A9)
+![JavaScript](https://img.shields.io/badge/JavaScript-202625?logo=javascript&logoColor=B9B7A9)
+![TypeScript](https://img.shields.io/badge/TypeScript-202625?logo=typescript&logoColor=B9B7A9)
+![Next.js](https://img.shields.io/badge/Next.js-202625?logo=nextdotjs&logoColor=B9B7A9)
+![React](https://img.shields.io/badge/React-202625?logo=react&logoColor=B9B7A9)
+![Node.js](https://img.shields.io/badge/Node.js-202625?logo=nodedotjs&logoColor=B9B7A9)
+![Linux](https://img.shields.io/badge/Linux-202625?logo=linux&logoColor=B9B7A9)
+![Tor](https://img.shields.io/badge/Tor-202625?logo=torproject&logoColor=B9B7A9)
+![Git](https://img.shields.io/badge/Git-202625?logo=git&logoColor=B9B7A9)
+![Docker](https://img.shields.io/badge/Docker-202625?logo=docker&logoColor=B9B7A9)
+![Neovim](https://img.shields.io/badge/Neovim-202625?logo=neovim&logoColor=B9B7A9)
+![MongoDB](https://img.shields.io/badge/MongoDB-202625?logo=mongodb&logoColor=B9B7A9)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-202625?logo=postgresql&logoColor=B9B7A9)
 
 ---
 
@@ -42,15 +42,26 @@ init: systemd(I admit it kind of takes over, it is tightly coupled and has a mas
 ---
 
 **Projects**  
-ASL Translator → [repo](https://github.com/Mohit-Bhole/ASL-translator)  
-Prometheus → [repo](https://github.com/ankushkhakale/Prometheus)  
-Fastfetch Atelier → [repo](https://github.com/Mohit-Bhole/fastfetch-atelier) → [website](https://mohit-bhole.github.io/fastfetch-atelier/)  
-ZÊRØDÁY COMMUNITY → [repo](https://github.com/Mohit-Bhole/zeroday-community) → [website](https://mohit-bhole.github.io/zeroday-community/)
+ASL Translator → <a href="https://github.com/Mohit-Bhole/ASL-translator"><img src="pills/repo.svg" align="middle" alt="repo"></a>  
+Prometheus → <a href="https://github.com/ankushkhakale/Prometheus"><img src="pills/repo.svg" align="middle" alt="repo"></a>  
+Fastfetch Atelier → <a href="https://github.com/Mohit-Bhole/fastfetch-atelier"><img src="pills/repo.svg" align="middle" alt="repo"></a> → <a href="https://mohit-bhole.github.io/fastfetch-atelier/"><img src="pills/website.svg" align="middle" alt="website"></a>  
+ZÊRØDÁY COMMUNITY → <a href="https://github.com/Mohit-Bhole/zeroday-community"><img src="pills/repo.svg" align="middle" alt="repo"></a> → <a href="https://mohit-bhole.github.io/zeroday-community/"><img src="pills/website.svg" align="middle" alt="website"></a>
 
 ---
 
-**Interests**  
-Philosophy, novels, manga, anime, politics, psychology, music, food, tech, and debates where the aim is to reach a conclusion and update how I think, not to prove a point.
+**Interests**
+
+<img src="pills/philosophy.svg" alt="Philosophy">
+<img src="pills/novels.svg" alt="Novels">
+<img src="pills/manga.svg" alt="Manga">
+<img src="pills/anime.svg" alt="Anime">
+<img src="pills/politics.svg" alt="Politics">
+<img src="pills/psychology.svg" alt="Psychology">
+<img src="pills/music.svg" alt="Music">
+<img src="pills/food.svg" alt="Food">
+<img src="pills/tech.svg" alt="Tech">
+<img src="pills/debates.svg" alt="Debates">
+(the ones where you are trying to reach a conclusion and update your thinking model not trying to prove a point)
 
 **Favourite anime**  
 Kaguya-sama: Love Is War, Tokyo Ghoul
@@ -63,4 +74,4 @@ Aka Akasaka - now this guy is interesting i read kaguya sama 2 to 3 times, and i
 
 ---
 
-you can contact me on this email - bholemohit32@gmail.com ^_^
+you can contact me on this email - <a href="mailto:bholemohit32@gmail.com"><img src="pills/email.svg" align="middle" alt="bholemohit32@gmail.com"></a> ^_^
